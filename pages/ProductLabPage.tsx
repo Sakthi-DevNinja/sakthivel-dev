@@ -32,20 +32,34 @@ const ProductLabPage: React.FC = () => {
             </h2>
 
             <h1 className="text-6xl md:text-8xl font-bold tracking-tighter text-gradient leading-tight mb-8">
-              System Catalog
+              My Products
             </h1>
 
             <p className="text-xl text-neutral-400 font-light max-w-2xl mx-auto">
-              A detailed technical breakdown of production systems,
-              architecture choices, and developer workflows.
+              Products I design and build on my own,
+              from idea to launch.
             </p>
 
           </div>
 
-          <ProductLab
-            products={PRODUCTS}
-            onSelectProduct={(p) => window.location.href = `/product-lab/${p.id}/`}
-          />
+          {PRODUCTS.length === 0 ? (
+            <div className="glass p-12 md:p-20 rounded-[3rem] text-center border-blue-500/10 max-w-3xl mx-auto">
+              <span className="mono text-blue-500 text-xs uppercase tracking-[0.3em] block mb-6">Coming Soon</span>
+              <h3 className="text-3xl md:text-5xl font-bold tracking-tight mb-6">Products in the making</h3>
+              <p className="text-lg text-neutral-400 font-light leading-relaxed mb-10">
+                I'm currently building my own products. They will be showcased here soon.
+                Meanwhile, explore my client and ERP work on the home page.
+              </p>
+              <a href="/#work" className="px-10 py-4 bg-white text-black font-bold rounded-full hover:scale-105 transition-all inline-block">
+                View My Work
+              </a>
+            </div>
+          ) : (
+            <ProductLab
+              products={PRODUCTS}
+              onSelectProduct={(p) => window.location.href = `/product-lab/${p.id}/`}
+            />
+          )}
 
         </main>
 
