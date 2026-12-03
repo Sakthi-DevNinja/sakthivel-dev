@@ -2,293 +2,288 @@
 import { SystemWork, ExperienceItem, CapabilityGroup, Product } from './types';
 
 export const PERSON_NAME = "Sakthivel S";
-export const HEADLINE = "Full Stack Web Developer | ERP & SaaS Products | 3 Years | PHP, MySQL, JavaScript, jQuery, React, HTML, CSS | Building Scalable Web Apps";
+export const HEADLINE = "Full Stack Developer | Frontend & UI/UX Engineer | JavaScript, React, PHP, MySQL, REST APIs | Figma | 3.7 Years in ERP & SaaS Products";
 
-export const ABOUT_TEXT = `I am a Full Stack Web Developer with 3 years of experience working on real-world ERP and SaaS products, focused on building scalable, maintainable, and user-centric web applications.
+export const ABOUT_TEXT = `I am a Full Stack Developer with a strong UI/UX and frontend focus, and 3 years 8 months of experience building real-world ERP and SaaS products. I design it, and I build it — from Figma screens to production interfaces, backed by clean APIs and optimized SQL.
 
-Currently, I work at EssEmm Technologies, a product-based company, where I contribute to OIMS (Office Integrated Management System)—an end-to-end ERP platform used for business operations, presales, service management, reporting, and internal workflows. I work across both frontend and backend, with a strong focus on UI/UX improvements and product feature enhancements.
+At EssEmm Technologies, a product-based company in Coimbatore, I worked on an enterprise ERP platform used by 25+ companies for presales, service management, reporting and internal workflows. I was the only UI developer on the team, and I grew from UI/UX into full stack development — building modules independently, from the database and APIs to the final screen.
 
-I enjoy working on complex workflows, improving usability, and translating business requirements into practical, production-ready solutions.`;
-
-export const HOW_I_WORK_old = `I approach development by first understanding business workflows and operational requirements.
-I focus on designing clear, usable UI/UX before implementing scalable backend logic.
-My process emphasizes practical solutions, maintainability, and real-world usability over theoretical complexity.
-I collaborate closely with stakeholders and team members, iterate based on feedback, and continuously improve existing systems.
-I value clean code, clear structure, and long-term stability in product environments.`;
+I enjoy turning messy manual processes (phone calls, chats, paper and spreadsheets) into simple, reliable web apps. Right now I am strengthening my skills in React, TypeScript and system design, and I am open to Full Stack, Frontend and UI/UX developer roles.`;
 
 export const HOW_I_WORK = [
-  "I approach development by first understanding business workflows and operational requirements.",
-  "I focus on designing clear, usable UI/UX before implementing scalable backend logic.",
-  "My process emphasizes practical solutions, maintainability, and real-world usability over theoretical complexity.",
-  "I collaborate closely with stakeholders and team members, iterate based on feedback, and continuously improve existing systems.",
-  "I value clean code, clear structure, and long-term stability in product environments."
-]
+  "I start by understanding the business workflow and the people who will use the screen every day.",
+  "I design clear, usable UI/UX in Figma first, then build the frontend and the backend logic behind it.",
+  "I prefer practical, maintainable solutions over theoretical complexity — what works in production matters most.",
+  "I work closely with stakeholders and team members, ship in small steps and improve based on real feedback.",
+  "I value clean code, clear structure and long-term stability in product environments."
+];
 
 
 export const TECHNICAL_CAPABILITIES = [
   {
     category: "Frontend Engineering",
     skills: [
-      "HTML5, CSS3",
-      "JavaScript",
-      "jQuery, jQuery UI",
-      "React.js",
-      "Responsive and mobile-first design"
+      "HTML5, CSS3, JavaScript (ES6+)",
+      "jQuery, AJAX, jQuery Templates",
+      "React.js, TypeScript (learning)",
+      "Bootstrap, Tailwind CSS",
+      "Responsive, mobile-first design and PWA"
     ]
   },
   {
     category: "Backend & Data",
     skills: [
-      "PHP",
-      "MySQL",
-      "REST APIs",
-      "AJAX-based workflows",
-      "Data validation and integrity"
+      "PHP (MVC architecture)",
+      "MySQL — dynamic queries and optimization",
+      "RESTful APIs with JSON responses",
+      "Server-side validation and session management",
+      "Third-party API integration (SMS, OTP, notifications)"
+    ]
+  },
+  {
+    category: "UI/UX Design",
+    skills: [
+      "Figma, Adobe XD",
+      "Design → production code",
+      "Dashboards and data-heavy interfaces",
+      "Mobile-first apps for field teams",
+      "UI revamps of legacy systems"
     ]
   },
   {
     category: "Product & ERP Systems",
     skills: [
       "ERP module development",
-      "Dashboard and reporting systems",
       "Ticketing and service workflows",
-      "Internal tools and admin panels",
-      "Role-based access control"
-    ]
-  },
-  {
-    category: "Modern Tooling",
-    skills: [
-      "Tailwind CSS",
-      "Figma",
-      "Git and version control",
-      "UI/UX best practices"
+      "Dashboards, reports and analytics",
+      "Role-based access and verification flows",
+      "Git and version control"
     ]
   }
 ];
 
 
-export const SYSTEM_THINKING_TEXT = `I approach system design by first understanding data flow, user roles, and operational constraints. I focus on building architectures that are easy to extend, debug, and maintain. Special attention is given to permission handling, data accuracy, performance, and long-term usability in ERP and SaaS products. My goal is to design systems that teams can confidently use and evolve over time.`;
-
-export const INTERNAL_TOOLS_PHILOSOPHY_TEXT_v1 = `Internal tools are used daily by operations, sales, and support teams. My focus is building tools that reduce friction, improve clarity, and support real workflows instead of adding complexity. I prioritize reliability, usability, and consistency over visual noise.`;
+export const SYSTEM_THINKING_TEXT = `I approach system design by first understanding data flow, user roles and operational constraints. I build modules on a clear MVC structure — controllers, validated inputs, dynamic queries and JSON APIs — so they are easy to extend, debug and maintain. I pay special attention to permissions, data accuracy, performance and long-term usability, so teams can confidently use and evolve the system over time.`;
 
 export const INTERNAL_TOOLS_PHILOSOPHY_TEXT = `
-Internal tools are used daily by operations, sales, and support teams, making reliability and clarity critical.
-I focus on building tools that reduce friction, support real business workflows, and simplify day-to-day operations instead of adding unnecessary complexity.
-I prioritize usability, consistency, and long-term stability over visual noise or short-term design trends.
+Internal tools are used every day by operations, sales and support teams, so reliability and clarity are critical.
+I focus on tools that reduce friction, replace manual follow-ups and simplify day-to-day work instead of adding complexity.
+I prioritize usability, consistency and long-term stability over visual noise or short-term design trends.
 `;
 
 
 export const KEY_STRENGTHS = [
-  "ERP and SaaS product development used in real operational environments",
-  "UI/UX improvements for complex and legacy business systems",
-  "Dashboard, reporting, and analytics module development for decision-making",
-  "Workflow design for ticketing, service management, and presales systems",
-  "Data accuracy, validation, and secure verification workflows",
-  "Mobile-friendly web applications for field teams and internal operations"
+  "Full stack ERP and SaaS module development used by 25+ companies",
+  "UI/UX design in Figma and pixel-perfect implementation",
+  "Dashboards, reporting and analytics for decision-making",
+  "Ticketing, service management and presales workflows",
+  "Secure OTP-based verification and data accuracy",
+  "Mobile-first web apps and PWAs for field teams"
 ];
 
-export const CONFIDENTIAL_NOTICE = "Most of the ERP and internal system work showcased in this portfolio is part of a product-based organization. Due to confidentiality and company policies, project links, internal screenshots, and source code are not publicly shared.";
+export const CONFIDENTIAL_NOTICE = "Most of the work shown here was built for B2B clients of a product-based company. Due to client confidentiality, internal product names, screenshots and source code are not shared publicly.";
 
-export const PRODUCTS: Product[] = [
-
-  // {
-  //   id: "saporitos",
-  //   name: "Saporito’s Italian Restaurant & Pizzeria",
-  //   tagline: "A Responsive Website for Modern Dining",
-  //   description: "A responsive and user-friendly restaurant website built to showcase menu offerings, restaurant information, locations, and online ordering options for Saporito’s Italian Restaurant & Pizzeria.",
-  //   problemStatement: "The restaurant needed a clean and modern website to present its menu, special offers, and online ordering options clearly while ensuring a smooth experience across desktop and mobile devices.",
-  //   solutionStatement: "Designed and developed a responsive restaurant website with structured navigation, clear call-to-action for online ordering, and visually organized content to improve customer engagement and accessibility.",
-  //   impactStatement: "Enhanced the restaurant’s online presence, improved menu visibility, and enabled customers to easily explore offerings and place online orders from any device.",
-  //   features: [
-  //     "Responsive restaurant website for desktop and mobile",
-  //     "Menu display with categories and visual hierarchy",
-  //     "Online ordering (takeout and delivery) call-to-action flow",
-  //     "Special offers and promotional content sections",
-  //     "Restaurant information including location and contact details",
-  //     "SEO-friendly structure and content layout"
-  //   ],
-  //   developerContribution: "Worked as a Full Stack Web Developer. Designed and developed the complete restaurant website, implemented menu and content sections, integrated online ordering navigation, and ensured responsive behavior and usability across devices.",
-  //   techStack: [
-  //     "HTML",
-  //     "CSS",
-  //     "JavaScript",
-  //     "jQuery",
-  //     "jQuery Template",
-  //     "PHP",
-  //     "MySQL",
-  //     "Responsive Design"
-  //   ],
-  //   organization: "EssEmm Technologies",
-  //   status: "Live",
-  //   liveLink: "https://saporitosonline.com/",
-  //   isConfidential: false,
-  //   gallery: [
-  //     "../../products/saporitos/mockup.webp",
-  //     "../../products/saporitos/home.webp",
-  //     "../../products/saporitos/menu.webp",
-  //     "../../products/saporitos/catering.webp",
-  //     "../../products/saporitos/daily.webp",
-  //     "../../products/saporitos/coupons.webp",
-  //     "../../products/saporitos/about.webp",
-  //     "../../products/saporitos/contact.webp",
-  //     "../../products/saporitos/seo.webp"
-  //   ]
-  // },
-  // {
-  //   id: "mirabella-app",
-  //   name: "Mirabella Ministry",
-  //   tagline: "A Digital Platform for Global Faith & Community Outreach",
-  //   description: "A full-stack web application built to support Mirabella Ministry, enabling the sharing of spiritual content, prayer requests, events, broadcasts, and ministry resources for a global audience.",
-  //   problemStatement: "Mirabella Ministry required a centralized digital platform to manage spiritual content, community engagement, prayer requests, and event information without relying solely on social media platforms.",
-  //   solutionStatement: "Designed and developed a custom web application that allows the ministry to publish devotionals, broadcasts, events, and resources, while enabling users worldwide to submit prayer requests and engage with the ministry online.",
-  //   impactStatement: "Enabled Mirabella Ministry to strengthen global outreach, improve community engagement, and provide structured access to spiritual resources across devices.",
-  //   features: [
-  //     "Prayer request submission and management",
-  //     "Devotionals and spiritual content publishing",
-  //     "Event listings and ministry activity updates",
-  //     "Broadcast and media sharing pages",
-  //     "Testimonies and community engagement sections",
-  //     "Structured navigation for ministry resources",
-  //     "Responsive design for mobile and desktop"
-  //   ],
-  //   developerContribution: "Worked as Project Owner and Full Stack Web Developer. Designed the application architecture, developed backend and frontend features, implemented content and prayer request modules, and ensured responsive and user-friendly experiences across devices.",
-  //   techStack: ["PHP", "MySQL", "JavaScript", "HTML", "CSS"],
-  //   organization: "EssEmm Technologies",
-  //   status: "Live",
-  //   liveLink: "https://mirabellaapp.org/",
-  //   isConfidential: false,
-  //   gallery: [
-  //     "../../products/mirabella/mockup.webp",
-  //     "../../products/mirabella/opening page.webp",
-  //     "../../products/mirabella/desktop mockup.webp"
-  //   ]
-  // }
-  // ,
-  // {
-  //   id: "service-app",
-  //   name: "Service Execution App",
-  //   tagline: "Mobile-First Field Service Management",
-  //   description: "A mobile-friendly service execution application built as an extension of the OIMS ERP system to support field engineers with real-time service tracking, reporting, and job execution.",
-  //   problemStatement: "Field engineers and service teams needed a reliable mobile solution to access service tickets, execute jobs in real time, track activities, record expenses, and close service requests with proper verification while working in the field.",
-  //   solutionStatement: "Designed and developed a mobile-first service application integrated with the OIMS ERP that enables technicians to manage service tickets, perform structured service execution, track locations, submit reports, log expenses, and securely close jobs using OTP-based verification.",
-  //   impactStatement: "Improved operational efficiency for field service teams by reducing manual paperwork, ensuring accurate service execution tracking, and enabling secure and verifiable service closures.",
-  //   features: [
-  //     "Mobile-responsive service dashboard with category-wise service counts",
-  //     "Card-based service ticket listing with detailed customer and job information",
-  //     "Tab-based service status filtering (Open, In-Progress, Closed)",
-  //     "Detailed service ticket view with service history and call logs",
-  //     "Technician scheduling and assignment",
-  //     "Structured service execution workflow with visit reports and file uploads",
-  //     "Mandatory technician checklists for service compliance",
-  //     "Geo-location tracking during job start and completion",
-  //     "Service log and timeline tracking",
-  //     "Multiple service closure methods including OTP-based verification",
-  //     "Customer feedback and rating capture on service closure",
-  //     "Expense tracking with document uploads for job-related costs"
-  //   ],
-  //   developerContribution: "Worked as UI/UX Developer and Full Stack Web Developer in the core engineering team. Designed mobile-first user interfaces, implemented service execution workflows, integrated geo-location and OTP-based verification, and developed expense tracking and service closure modules.",
-  //   techStack: ["PHP", "MySQL", "JavaScript", "jQuery", "HTML", "CSS", "AJAX"],
-  //   organization: "EssEmm Technologies",
-  //   status: "Live",
-  //   isConfidential: true,
-  //   gallery: [
-  //     "../../products/serviceapp/1.webp",
-  //     "../../products/serviceapp/2.webp",
-  //     "../../products/serviceapp/3.webp",
-  //     "../../products/serviceapp/4.webp",
-  //     "../../products/serviceapp/5.webp",
-  //     "../../products/serviceapp/6.webp",
-  //     "../../products/serviceapp/7.webp",
-  //     "../../products/serviceapp/mockup.webp",
-  //   ]
-  // }
-
-];
+// Product Lab: reserved for my own products (coming soon).
+export const PRODUCTS: Product[] = [];
 
 export const SYSTEMS: SystemWork[] = [
-  // {
-  //   id: "oims azee",
-  //   name: "OIMS AZEE – Ticket Raising Module",
-  //   objective: "Standardize and simplify internal and customer support ticket creation within ERP.",
-  //   role: "UI/UX Developer (Full Stack Web Developer)",
-  //   contribution:
-  //     "Designed a clean ticket creation interface supporting multiple request types, attachments, and mobile-friendly access with Telegram notification integration.",
-  //   technologies: ["PHP", "MySQL", "JavaScript", "jQuery", "HTML", "CSS", "AJAX"]
-  // },
-  // {
-  //   id: "ticket analyzer",
-  //   name: "OIMS Ticket Analyzer",
-  //   objective: "Centralize ticket analysis, communication history, and workflow visibility.",
-  //   role: "UI/UX Developer (Full Stack Web Developer)",
-  //   contribution:
-  //     "Developed tabular and Kanban views, advanced filters, inline editing, Telegram conversation archiving, printable reports, and analytical dashboards.",
-  //   technologies: ["PHP", "MySQL", "JavaScript", "jQuery", "HTML", "CSS", "AJAX"]
-  // },
-  // {
-  //   id: "time analyzer",
-  //   name: "OIMS Time Analyzer (Activity & Effort Tracking)",
-  //   objective: "Track, analyze, and report engineer time across tickets, services, and projects.",
-  //   role: "UI/UX Developer (Full Stack Web Developer)",
-  //   contribution:
-  //     "Designed hierarchical time tracking views, engineer-wise analysis, budget comparisons, exportable reports, and detailed activity logs.",
-  //   technologies: ["PHP", "MySQL", "JavaScript", "jQuery", "HTML", "CSS", "AJAX"]
-  // },
-  // {
-  //   id: "oims fbo",
-  //   name: "OIMS FBO – Menu Management System",
-  //   objective: "Modernize restaurant menu management while preserving existing workflows.",
-  //   role: "UI/UX Developer (Full Stack Web Developer)",
-  //   contribution:
-  //     "Rebuilt legacy menu pages, added image upload and edit features, drag-and-drop ordering, category-wise pricing, and printable menu templates.",
-  //   technologies: ["PHP", "MySQL", "JavaScript", "jQuery", "HTML", "CSS"]
-  // },
-  // {
-  //   id: "service app",
-  //   name: "Service App (Mobile-Friendly ERP Extension)",
-  //   objective: "Enable field engineers to manage service execution, tracking, and reporting on mobile devices.",
-  //   role: "UI/UX Developer (Full Stack Web Developer)",
-  //   contribution:
-  //     "Designed mobile-first service dashboards, job execution flows, OTP-based closures, geo-location tracking, expense logging, and technician checklists.",
-  //   technologies: ["PHP", "MySQL", "JavaScript", "jQuery", "HTML", "CSS", "AJAX"]
-  // },
-  
-  // {
-  //   id: "presales dashboard",
-  //   name: "Presales Kanban & Workflow Controller",
-  //   objective: "Visualize and manage presales progression across multiple workflow stages.",
-  //   role: "UI/UX Developer (Full Stack Web Developer)",
-  //   contribution:
-  //     "Designed a Kanban-based workflow controller to track cold, warm, and hot presales stages with drill-down views, document navigation, and status-based filtering for sales teams.",
-  //   technologies: ["PHP", "MySQL", "JavaScript", "jQuery", "HTML", "CSS", "AJAX"]
-  // },
-  // {
-  //   id: "contact verification",
-  //   name: "OIMS Contact Verification System",
-  //   objective: "Ensure secure and accurate customer and supplier data verification within ERP.",
-  //   role: "UI/UX Developer (Full Stack Web Developer)",
-  //   contribution:
-  //     "Built OTP-based phone and email verification workflows with prefilled data review, status tracking, and automated ERP updates.",
-  //   technologies: ["PHP", "MySQL", "JavaScript", "jQuery", "HTML", "CSS", "AJAX"]
-  // },
-  // {
-  //   id: "telecalling dashboard",
-  //   name: "Telecalling Dashboard (Presales Module)",
-  //   objective: "Centralize and manage presales telecalling activities within the ERP system.",
-  //   role: "UI/UX Developer (Full Stack Web Developer)",
-  //   contribution:
-  //     "Designed and developed a presales telecalling dashboard with structured listings, activity tracking, call logs, follow-ups, and document-based views to improve presales workflow visibility.",
-  //   technologies: ["PHP", "MySQL", "JavaScript", "jQuery", "HTML", "CSS", "AJAX"]
-  // },
-  // {
-  //   id: "contract dashboard",
-  //   name: "Contract & Service Management Dashboard",
-  //   objective: "Enhance contract management by integrating service and AMC tracking into a unified ERP view.",
-  //   role: "UI/UX Developer (Full Stack Web Developer)",
-  //   contribution:
-  //     "Designed and developed a document-based contract dashboard with integrated AMC workflows, service listings, visit history, and scheduling features.",
-  //   technologies: ["PHP", "MySQL", "JavaScript", "jQuery", "HTML", "CSS", "AJAX"]
-  // },
+  {
+    id: "ticket-management",
+    name: "Ticket Management & Support System",
+    objective: "Replace scattered chat messages, forms and spreadsheets with one system where customer issues are raised, tracked and resolved.",
+    role: "Full Stack Developer (UI/UX + Backend)",
+    contribution:
+      "Built the complete module — UI, APIs and database logic. Customers raise tickets from a simple form; the support team works on them in list and Kanban views with advanced filters, inline quick edits, activity logs, attachments (voice, video, images) and printable reports.",
+    features: [
+      "Customer ticket-raising screen with request types and attachments",
+      "List and Kanban views with advanced filters",
+      "Inline quick edits for engineer, status and priority",
+      "Activity logs for every change",
+      "Instant notifications for new and closed tickets",
+      "Printable reports and dashboards"
+    ],
+    impact: "Tickets are created automatically and nothing gets missed — no more manual tracking in chats and spreadsheets.",
+    technologies: ["PHP", "MySQL", "JavaScript", "jQuery", "AJAX", "REST APIs", "HTML", "CSS"],
+    note: "This is a B2B product. Due to client confidentiality, source code and screenshots are not shared."
+  },
+  {
+    id: "time-tracking",
+    name: "Time Tracking & Analytics Module",
+    objective: "Track and analyze the time spent by each person across tickets, services and projects.",
+    role: "Full Stack Developer (UI/UX + Backend)",
+    contribution:
+      "Designed and built the full module. Every activity is logged with time, and managers can drill down by person, customer, ticket and date, compare against budgets and export reports for daily reviews.",
+    features: [
+      "Activity-level time logs",
+      "Drill-down by person, customer and ticket",
+      "Budget vs actual comparison",
+      "Daily work reports for managers",
+      "Exportable reports"
+    ],
+    impact: "Tracked 3,900+ hours of work in 2025 and made daily reporting simple and transparent.",
+    technologies: ["PHP", "MySQL", "JavaScript", "jQuery", "AJAX", "HTML", "CSS"],
+    note: "This is a B2B product. Due to client confidentiality, source code and screenshots are not shared."
+  },
+  {
+    id: "in-ticket-chat",
+    name: "In-Ticket Chat Module",
+    objective: "Move follow-up conversations from outside messaging apps into each ticket, so the full history stays in one place.",
+    role: "Full Stack Developer (UI/UX + Backend)",
+    contribution:
+      "Built a chat view from scratch inside every ticket for internal and customer conversations — modern messaging UI with message bubbles, grouping by sender and live updates without page reload.",
+    features: [
+      "Reply, edit (with edit history) and delete",
+      "Internal and customer conversation threads",
+      "New messages appear without reload (polling)",
+      "Quick actions recorded as activities",
+      "Chat locks automatically when the ticket is closed",
+      "Notification with a direct link to the ticket"
+    ],
+    impact: "All ticket communication is now searchable and auditable in one place.",
+    technologies: ["PHP", "MySQL", "JavaScript", "jQuery", "AJAX", "HTML", "CSS"],
+    note: "This is a B2B product. Due to client confidentiality, source code and screenshots are not shared."
+  },
+  {
+    id: "field-service-app",
+    name: "Field Service Mobile Web App",
+    objective: "Help field technicians manage and complete service jobs from their phones.",
+    role: "UI/UX Developer (full UI) & Full Stack Developer (~70% of backend integration)",
+    contribution:
+      "Designed the complete mobile-first interface and built most of the backend integration — service dashboard, job execution flow, checklists, visit reports, expenses and secure job closing.",
+    features: [
+      "Service dashboard with status tabs (Open, In-Progress, Closed)",
+      "GPS check-in at job start and completion",
+      "Mandatory technician checklists",
+      "Visit reports with file uploads",
+      "Expense tracking with documents",
+      "OTP-based job closing with customer feedback and rating"
+    ],
+    impact: "Used by 100+ technicians across client companies — less paperwork and verifiable job closures.",
+    technologies: ["PHP", "MySQL", "JavaScript", "jQuery", "AJAX", "HTML", "CSS"],
+    note: "This is a B2B product. Due to client confidentiality, source code and screenshots are not shared."
+  },
+  {
+    id: "service-agreement-dashboard",
+    name: "Service Agreement & Visit Tracking Dashboard",
+    objective: "Connect service agreements with planned visits so no scheduled service is missed.",
+    role: "Full Stack Developer (UI/UX + Backend)",
+    contribution:
+      "Built a dashboard where an agreement with N visits automatically creates upcoming service tickets. Teams can view agreements by type, see the service list per agreement and plan upcoming visits into the schedule.",
+    features: [
+      "Auto-created service tickets from agreements",
+      "Dashboard by agreement type",
+      "Per-agreement service list with copy and print",
+      "Plan upcoming services into the schedule",
+      "Links sales, service and the field app"
+    ],
+    technologies: ["PHP", "MySQL", "JavaScript", "jQuery", "AJAX", "HTML", "CSS"],
+    note: "This is a B2B product. Due to client confidentiality, source code and screenshots are not shared."
+  },
+  {
+    id: "lead-follow-up-dashboard",
+    name: "Lead Follow-up & Call Tracking Dashboard",
+    objective: "Give the sales team one place to track leads, calls and follow-ups.",
+    role: "Full Stack Developer (UI/UX + Backend)",
+    contribution:
+      "Built a presales dashboard with lead stage counters and pipeline, activity logging and scheduling per lead, bulk Excel import with preview and export to Excel.",
+    features: [
+      "Lead stage counters and pipeline view",
+      "Call and activity logging per lead",
+      "Follow-up scheduling",
+      "Bulk Excel import with preview",
+      "Export to Excel"
+    ],
+    technologies: ["PHP", "MySQL", "JavaScript", "jQuery", "AJAX", "HTML", "CSS"],
+    note: "This is a B2B product. Due to client confidentiality, source code and screenshots are not shared."
+  },
+  {
+    id: "customer-verification",
+    name: "Customer Verification System",
+    objective: "Make sure customer and supplier data is accurate and verified before it is used.",
+    role: "Full Stack Developer (shared with the team)",
+    contribution:
+      "Built a secure verification flow: the customer gets an SMS link (encrypted, time-limited), reviews prefilled details, completes missing data, uploads documents, verifies mobile and email by OTP and submits — the record is then marked as verified.",
+    features: [
+      "Encrypted, expiring verification links",
+      "Prefilled data review",
+      "Document upload",
+      "OTP verification for mobile and email",
+      "Automatic status update after submission"
+    ],
+    technologies: ["PHP", "MySQL", "JavaScript", "jQuery", "AJAX", "SMS/OTP APIs"],
+    note: "This is a B2B product. Due to client confidentiality, source code and screenshots are not shared."
+  },
+  {
+    id: "management-dashboards",
+    name: "Management Analytics Dashboards",
+    objective: "Give management a clear, real-time view of the business.",
+    role: "UI/UX Developer (full UI) & Full Stack Developer",
+    contribution:
+      "Designed and built dashboards for finance (receivables and payables), business development funnel and targets, pipeline Kanban, projects, maintenance contracts and team activity, along with inventory insights and a custom report builder.",
+    features: [
+      "Finance and receivables/payables views",
+      "Sales funnel, targets and pipeline Kanban",
+      "Project and contract tracking",
+      "Team activity dashboards",
+      "Custom report builder with export"
+    ],
+    technologies: ["PHP", "MySQL", "JavaScript", "jQuery", "AJAX", "Charts", "HTML", "CSS"],
+    note: "This is a B2B product. Due to client confidentiality, source code and screenshots are not shared."
+  },
+  {
+    id: "b2b-order-app",
+    name: "B2B Order Taking App – UI Revamp (PWA)",
+    objective: "Modernize a B2B ordering app used by distributors and dealers.",
+    role: "UI/UX Developer",
+    contribution:
+      "Redesigned and rebuilt the complete UI with PWA support, without changing the existing functionality. Orders placed in the app flow directly into the ERP as sales orders.",
+    features: [
+      "Complete UI revamp",
+      "Installable PWA",
+      "Customer signup and OTP login",
+      "Product catalogue and ordering",
+      "Orders synced to the ERP"
+    ],
+    technologies: ["HTML", "CSS", "JavaScript", "jQuery", "PWA", "PHP"],
+    note: "This is a B2B product. Due to client confidentiality, source code and screenshots are not shared."
+  },
+  {
+    id: "restaurant-website",
+    name: "Restaurant Website & Menu Management System",
+    link: "https://saporitosonline.com/",
+    objective: "Give a US restaurant a fast, modern website that stays in sync with its menu admin.",
+    role: "Full Stack Developer",
+    contribution:
+      "Built the complete website and revamped the menu management admin UI — menus, daily specials and coupons are managed in the admin and appear live on the website.",
+    features: [
+      "Responsive website for desktop and mobile",
+      "Menu, specials and coupons synced live from the admin",
+      "Online ordering call-to-action flow",
+      "Menu admin with image upload and drag-and-drop ordering",
+      "Printable specials (PDF)",
+      "SEO-friendly structure"
+    ],
+    impact: "Lighthouse scores: 97 Performance, 93 Accessibility, 100 Best Practices, 100 SEO.",
+    technologies: ["PHP", "MySQL", "JavaScript", "jQuery", "jQuery Templates", "HTML", "CSS"]
+  },
+  {
+    id: "mirabella-ministry",
+    name: "Mirabella Ministry – Community PWA",
+    link: "https://mirabellaapp.org/",
+    objective: "Give a ministry its own digital platform to share content and engage its community.",
+    role: "Project Owner & Full Stack Developer",
+    contribution:
+      "Designed (24+ screens) and built the complete app — architecture, frontend and backend — as an installable PWA with OTP login.",
+    features: [
+      "OTP login and session-based access",
+      "Songs and lyrics in Tamil and English",
+      "Events and announcements",
+      "Prayer requests",
+      "Store and donations",
+      "Installable PWA for mobile and desktop"
+    ],
+    technologies: ["PHP", "MySQL", "JavaScript", "HTML", "CSS", "PWA"]
+  }
 ];
 
 export const EXPERIENCE: ExperienceItem[] = [
@@ -298,38 +293,27 @@ export const EXPERIENCE: ExperienceItem[] = [
     department: "Core Engineering",
     roles: [
       {
-        title: "UIUX Developer",
-        duration: "Jan 2024 – Present",
-        description: "Working on OIMS (Office Integrated Management Solutions), a comprehensive ERP platform designed to support and streamline end-to-end business operations, including presales, service management, reporting, and internal workflows.",
+        title: "UI/UX Developer",
+        duration: "Jan 2024 – Sep 2026",
+        description: "Worked on an enterprise ERP platform used by 25+ companies for presales, service management, reporting and internal workflows — as the only UI developer on the team, and as a full stack developer building modules independently.",
         highlights: [
-          "Designing and developing user-friendly web interfaces with a strong focus on usability, performance, and cross-browser compatibility.",
-          "Handling both frontend and backend development using HTML5, CSS3, JavaScript, jQuery, PHP, and MySQL.",
-          "Collaborating with cross-functional teams to gather requirements and deliver efficient, scalable ERP solutions.",
-          "Maintaining and enhancing existing applications by fixing issues, improving UI/UX, and implementing new features.",
-          "Actively contributing to product improvements in a production ERP environment used by real business teams."
-        ],
-        // details: [
-        //   "Custom ERP dashboards providing real-time business insights",
-        //   "Presales and telecalling dashboards with task tracking and follow-ups",
-        //   "Contract and service management workflows with AMC tracking",
-        //   "Internal ERP tools to optimize business processes and usability",
-        //   "Reports and analytics modules for business decision-making",
-        //   "Document-based ERP views for structured data handling",
-        //   "Service workflow tracking including scheduling and visit history",
-        //   "UI/UX improvements across complex and legacy ERP systems"
-        // ]
-
+          "Designed UI in Figma and built it end to end — frontend, PHP MVC APIs and MySQL logic.",
+          "Built a ticket management system, in-ticket chat and a time tracking module from scratch.",
+          "Designed the field service mobile web app used by 100+ technicians.",
+          "Built management dashboards, presales and service agreement dashboards and a customer verification system.",
+          "Revamped legacy screens and a B2B ordering app with PWA support.",
+          "Worked closely with the team lead and stakeholders to turn business requirements into production features."
+        ]
       },
       {
         title: "Junior Developer",
         duration: "Jan 2023 – Jan 2024",
         highlights: [
-          "Developed responsive web applications using HTML5, CSS3, JavaScript, and jQuery.",
-          "Implemented AJAX-based features and integrated third-party APIs to improve user interactivity.",
-          "Designed and maintained backend functionalities using PHP and MySQL.",
-          "Collaborated with team members to troubleshoot issues and resolve technical problems.",
-          "Contributed to database design and optimization to improve application performance.",
-          "Assisted in maintaining and enhancing existing web applications and internal tools."
+          "Built responsive web pages and UI components with HTML5, CSS3, JavaScript and jQuery.",
+          "Implemented AJAX-based features and integrated third-party APIs.",
+          "Worked on backend features with PHP and MySQL.",
+          "Fixed issues and improved existing applications and internal tools.",
+          "Learned the product, the codebase and real business workflows."
         ]
       }
     ]
@@ -353,15 +337,7 @@ export const EDUCATION = [
     period: "2018 – 2021",
     percentage: "79%" 
   },
-  // {
-  //   degree: "Higher Secondary Certificate (HSC)", 
-  //   university: "State Board",
-  //   institution: "",
-  //   city: "", 
-  //   period: "2016 – 2018",
-  //   percentage: "89%"
-  // }
 ];
-export const AVAILABILITY = "I am actively open to Junior to Mid-level Full Stack or Web Developer roles, especially in ERP, SaaS, or product-based teams.";
-export const CORE_TECH = ["PHP", "MySQL", "JavaScript", "jQuery", "React", "HTML", "CSS", "AJAX"];
-export const INDEPENDENT_TECH = ["React.js", "Laravel", "Tailwind CSS"];
+export const AVAILABILITY = "I am open to Full Stack, Frontend and UI/UX Developer roles — Bengaluru preferred, and open to relocation.";
+export const CORE_TECH = ["JavaScript", "PHP", "MySQL", "REST APIs", "jQuery", "HTML", "CSS", "Figma"];
+export const INDEPENDENT_TECH = ["React.js", "TypeScript", "Tailwind CSS"];
