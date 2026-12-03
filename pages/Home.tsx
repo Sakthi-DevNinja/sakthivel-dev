@@ -114,13 +114,13 @@ const Home: React.FC = () => {
           {/* Architecture & Full Stack Engineering */}
           <div className="relative z-20 flex flex-col items-center text-center mt-120 md:mt-120">
              <h2 className="text-[#3B82F6] font-bold tracking-[0.2em] md:tracking-[0.4em] mb-2 text-[0.6rem] md:text-xl drop-shadow-lg">
-               FULL STACK WEB DEVELOPER | ERP & SaaS PRODUCTS
+               FULL STACK DEVELOPER | FRONTEND & UI/UX
              </h2>
              <h1 className="text-5xl md:text-9xl lg:text-[10rem] font-bold tracking-widest leading-none uppercase select-none metallic-text whitespace-nowrap">
                 {PERSON_NAME}
              </h1>
 
-              <p className="text-[#9d9d9d] text-[0.6rem] font-bold tracking-widest md:tracking-[0.2em] mt-2 text-md md:text-[1rem]">3 Years | PHP, MySQL, JavaScript, jQuery, React, HTML, CSS</p>    
+              <p className="text-[#9d9d9d] text-[0.6rem] font-bold tracking-widest md:tracking-[0.2em] mt-2 text-md md:text-[1rem]">3.7 Years | JavaScript, React, PHP, MySQL, REST APIs, Figma</p>    
 
               <SocialMedia className="justify-center mt-8" />
 
@@ -284,9 +284,9 @@ const Home: React.FC = () => {
               <div className="absolute top-0 left-0 w-full h-1 bg-linear-to-r from-transparent via-blue-500 to-transparent"></div>
               <div className="absolute bottom-0 left-0 w-full h-1 bg-linear-to-r from-transparent via-blue-500 to-transparent"></div>
               <div className="absolute top-0 left-0 w-full h-full bg-blue-500/5 pointer-events-none group-hover:bg-blue-500/10 transition-all duration-700"></div>
-              <h3 className="text-4xl md:text-7xl font-bold mb-10 tracking-tighter text-gradient">The Lab Ecosystem</h3>
+              <h3 className="text-4xl md:text-7xl font-bold mb-10 tracking-tighter text-gradient">My Own Products</h3>
               <p className="text-xl md:text-2xl text-neutral-400 mb-14 max-w-2xl mx-auto font-light leading-relaxed">
-                Explore a deeper technical architecture of core systems including real-time monitoring and field deployment apps.
+                A space for the products I design and build on my own, from idea to launch. The first ones are coming soon.
               </p>
               <button 
                 onClick={handleLabClick}
@@ -410,7 +410,7 @@ const Home: React.FC = () => {
                 Ready to architect reliable software systems. Let's build something that scales.
               </p>
               <div className="flex flex-col md:flex-row justify-center items-center gap-8">
-                <a href="mailto:vel8679@gmail.com" className="px-14 py-6 bg-white text-black font-bold rounded-full hover:scale-105 transition-all w-full md:w-auto text-center shadow-xl">
+                <a href="mailto:iamsakthi.dev@gmail.com" className="px-14 py-6 bg-white text-black font-bold rounded-full hover:scale-105 transition-all w-full md:w-auto text-center shadow-xl">
                   Primary Mailbox
                 </a>
                 <a href="https://linkedin.com/in/sakthivel-dev" target="_blank" rel="noopener noreferrer" className="px-14 py-6 glass rounded-full hover:bg-white/10 transition-colors w-full md:w-auto font-semibold text-center tracking-wide"
