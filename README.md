@@ -1,4 +1,3 @@
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 ## 🌐 Portfolio
 [Visit My Website](https://iamsakthi.in)
