@@ -161,6 +161,7 @@ const Home: React.FC = () => {
                    </p>
                   ))}
                  
+                  {/* Resume download hidden for now
                   <div className="flex justify-start mt-10">
                     <a
                       href="./owner/Sakthivel-full_stack_web_developer.pdf"
@@ -179,6 +180,7 @@ const Home: React.FC = () => {
                       Grab My Resume
                     </a>
                   </div>
+                  */}
 
                </div>
             </div>
