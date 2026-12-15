@@ -5,19 +5,70 @@ import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
 import { LIBRARY, LIBRARY_GROUPS, LibraryEntry, LibraryGroup } from "../library/registry";
 import { CodeBlock } from "../library/CodeBlock";
+import { usePageMeta } from "../components/usePageMeta";
 
 const isNew = (iso: string) => Date.now() - new Date(iso).getTime() < 30 * 24 * 60 * 60 * 1000;
 const formatDate = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 
+/** Full source in a modal window: the card never changes size, the code scrolls inside the window. */
+const CodeDialog: React.FC<{ entry: LibraryEntry; open: boolean; onClose: () => void }> = ({ entry, open, onClose }) => {
+  const ref = React.useRef<HTMLDialogElement>(null);
+
+  React.useEffect(() => {
+    const d = ref.current;
+    if (!d) return;
+    if (open && !d.open) d.showModal();
+    if (!open && d.open) d.close();
+  }, [open]);
+
+  // Keep the page behind still while the window is open
+  React.useEffect(() => {
+    if (!open) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { document.body.style.overflow = prev; };
+  }, [open]);
+
+  return (
+    <dialog
+      ref={ref}
+      onClose={onClose}
+      onClick={(e) => { if (e.target === ref.current) onClose(); }}
+      aria-labelledby={`${entry.id}-dialog-title`}
+      className="m-auto w-[min(64rem,calc(100vw-1.5rem))] max-h-[calc(100dvh-1.5rem)] rounded-3xl border border-line bg-neutral-950 text-ink p-0 backdrop:bg-black/75 backdrop:backdrop-blur-sm overflow-hidden"
+    >
+      {open && (
+        <div className="flex flex-col max-h-[calc(100dvh-1.5rem)]">
+          <div className="flex items-center justify-between gap-4 pl-5 pr-2 py-2 border-b border-line shrink-0">
+            <h2 id={`${entry.id}-dialog-title`} className="text-lg font-semibold truncate">{entry.name} · code</h2>
+            <button
+              type="button"
+              onClick={onClose}
+              className="min-h-11 min-w-11 px-3 rounded-full text-muted hover:text-ink hover:bg-white/5 transition-colors inline-flex items-center justify-center gap-2"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12" /></svg>
+              <span className="text-sm font-semibold">Close</span>
+            </button>
+          </div>
+          <div className="p-3 sm:p-4 space-y-4 overflow-y-auto min-h-0">
+            {entry.files!.map(f => <CodeBlock key={f.path} path={f.path} source={f.source} />)}
+          </div>
+        </div>
+      )}
+    </dialog>
+  );
+};
+
 const EntryCard: React.FC<{ entry: LibraryEntry }> = ({ entry }) => {
   const [showCode, setShowCode] = React.useState(false);
+  const opener = React.useRef<HTMLButtonElement>(null);
   const stamp = entry.updated ?? entry.added;
-  const codeId = `${entry.id}-code`;
+  const closeCode = () => { setShowCode(false); opener.current?.focus(); };
 
   return (
     <article
       id={entry.id}
-      className={`glass rounded-3xl flex flex-col ${entry.overflowVisible ? "relative z-10" : "overflow-hidden"} ${entry.wide || showCode ? "md:col-span-2" : ""}`}
+      className={`glass rounded-3xl flex flex-col min-w-0 ${entry.overflowVisible ? "relative z-10" : "overflow-hidden"} ${entry.wide ? "md:col-span-2" : ""}`}
     >
       <div className="min-h-56 grid place-items-center p-8 rounded-t-3xl bg-[radial-gradient(70%_80%_at_50%_0%,rgba(59,130,246,0.14),transparent_70%)] border-b border-line">
         {entry.preview}
@@ -38,20 +89,16 @@ const EntryCard: React.FC<{ entry: LibraryEntry }> = ({ entry }) => {
         {entry.files && entry.files.length > 0 && (
           <>
             <button
+              ref={opener}
               type="button"
-              onClick={() => setShowCode(v => !v)}
-              aria-expanded={showCode}
-              aria-controls={codeId}
+              onClick={() => setShowCode(true)}
+              aria-haspopup="dialog"
               className="self-start min-h-11 inline-flex items-center gap-2 text-accent-soft font-semibold hover:text-ink transition-colors"
             >
-              <svg className={`transition-transform ${showCode ? "rotate-90" : ""}`} width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
-              {showCode ? "Hide code" : "Show code"}
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6" /></svg>
+              Show code
             </button>
-            {showCode && (
-              <div id={codeId} className="space-y-4">
-                {entry.files.map(f => <CodeBlock key={f.path} path={f.path} source={f.source} />)}
-              </div>
-            )}
+            <CodeDialog entry={entry} open={showCode} onClose={closeCode} />
           </>
         )}
       </div>
@@ -62,6 +109,11 @@ const EntryCard: React.FC<{ entry: LibraryEntry }> = ({ entry }) => {
 const ComponentLibraryPage: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  usePageMeta({
+    title: "Component Library | Sakthivel S",
+    description: "Live UI components by Sakthivel S: the components behind this portfolio, glassmorphism, experiments and more, each with its full React and Tailwind source code.",
+    path: "/components/",
+  });
 
   const counts = Object.fromEntries(LIBRARY_GROUPS.map(g => [g.id, LIBRARY.filter(e => e.group === g.id).length])) as Record<LibraryGroup, number>;
   const fromHash = location.hash.slice(1) as LibraryGroup;

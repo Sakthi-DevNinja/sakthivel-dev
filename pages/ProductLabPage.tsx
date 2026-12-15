@@ -3,8 +3,14 @@ import { ProductLab } from "../components/ProductLab";
 import { PRODUCTS, PERSON_NAME } from "../constants";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
+import { usePageMeta } from "../components/usePageMeta";
 
 const ProductLabPage: React.FC = () => {
+  usePageMeta({
+    title: "Product Lab | Sakthivel S",
+    description: "Products and client builds Sakthivel S designs and builds end to end, including District 38 Motor Gear, an online store launching soon.",
+    path: "/product-lab/",
+  });
 
   const handleHomeClick = () => {
     window.location.href = "/";

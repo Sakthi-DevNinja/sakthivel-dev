@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { usePageMeta } from '../components/usePageMeta';
 import { Navbar } from '../components/Navbar';
 import { ProjectCard } from '../components/ProjectCard';
 import { ExperienceSection } from '../components/ExperienceSection';
@@ -46,6 +47,11 @@ const ORDERED_SYSTEMS = [
 
 const Home: React.FC = () => {
   const navigate = useNavigate();
+  usePageMeta({
+    title: "Sakthivel S | Full Stack Developer | Frontend & UI/UX",
+    description: "Sakthivel S \u2013 Full Stack Developer with a Frontend & UI/UX focus. 3.8 years building ERP and SaaS products with JavaScript, React, PHP, MySQL and Figma. Explore my portfolio and projects.",
+    path: '/',
+  });
 
   const [scrolled, setScrolled] = useState(false);
   const [expanded, setExpanded] = useState(false);

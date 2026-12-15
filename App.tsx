@@ -1,13 +1,16 @@
-import React from "react";
+import React, { lazy, Suspense } from "react";
 import { Routes, Route } from "react-router-dom";
 
 import Home from "./pages/Home";
-import ProductLabPage from "./pages/ProductLabPage";
-import ProductDetailPage from "./pages/ProductDetailPage";
-import ComponentLibraryPage from "./pages/ComponentLibraryPage";
+
+// Other pages load only when someone opens them, so the home page stays light
+const ProductLabPage = lazy(() => import("./pages/ProductLabPage"));
+const ProductDetailPage = lazy(() => import("./pages/ProductDetailPage"));
+const ComponentLibraryPage = lazy(() => import("./pages/ComponentLibraryPage"));
 
 const App: React.FC = () => {
   return (
+    <Suspense fallback={<div className="min-h-screen bg-black" />}>
     <Routes>
 
       {/* Home */}
@@ -23,6 +26,7 @@ const App: React.FC = () => {
       <Route path="/components/" element={<ComponentLibraryPage />} />
      
     </Routes>
+    </Suspense>
   );
 };
 

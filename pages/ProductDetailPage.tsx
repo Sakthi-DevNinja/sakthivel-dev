@@ -4,6 +4,7 @@ import { PRODUCTS, PERSON_NAME } from "../constants";
 import { ProductDetailView } from "../components/ProductDetailView";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
+import { usePageMeta } from "../components/usePageMeta";
 
 const ProductDetailPage: React.FC = () => {
 
@@ -11,6 +12,12 @@ const ProductDetailPage: React.FC = () => {
   const navigate = useNavigate();
 
   const product = PRODUCTS.find(p => p.id === id && !p.teaser);
+
+  usePageMeta({
+    title: product ? `${product.name} case study | Sakthivel S` : "Product Lab | Sakthivel S",
+    description: product ? `${product.tagline} ${product.description}` : "",
+    path: product ? `/product-lab/${product.id}/` : "/product-lab/",
+  });
 
   if (!product) {
     return <Navigate to="/product-lab/" replace />;

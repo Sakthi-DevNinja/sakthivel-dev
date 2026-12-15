@@ -1,13 +1,18 @@
 {
-  "name": "Sakthivel S | Full Stack Web Developer",
+  "id": "/",
+  "name": "Sakthivel S | Full Stack Developer",
   "short_name": "Sakthi",
-  "description": "Full Stack Web Developer specializing in ERP & SaaS products using PHP, MySQL, and React.",
+  "description": "Full Stack Developer with a Frontend & UI/UX focus: ERP and SaaS products, a live component library and a product lab.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#000000",
   "theme_color": "#000000",
-  "orientation": "portrait",
+  "categories": [
+    "portfolio",
+    "developer",
+    "design"
+  ],
   "icons": [
     {
       "src": "/favicons/web-app-manifest-192x192.png",
@@ -18,12 +23,6 @@
     {
       "src": "/favicons/web-app-manifest-512x512.png",
       "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/favicons/apple-touch-icon.png",
-      "sizes": "180x180",
       "type": "image/png",
       "purpose": "any"
     }

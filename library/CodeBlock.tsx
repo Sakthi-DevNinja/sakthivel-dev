@@ -42,7 +42,7 @@ export const CodeBlock: React.FC<{ path: string; source: string }> = ({ path, so
   };
 
   return (
-    <figure className="rounded-2xl border border-line bg-[#07090d] overflow-hidden">
+    <figure className="min-w-0 max-w-full rounded-2xl border border-line bg-[#07090d] overflow-hidden">
       <figcaption className="flex items-center justify-between gap-3 pl-4 pr-2 py-1.5 border-b border-line">
         <span className="mono text-sm text-neutral-300 truncate">{path}</span>
         <span className="flex items-center gap-3 shrink-0">
@@ -56,7 +56,7 @@ export const CodeBlock: React.FC<{ path: string; source: string }> = ({ path, so
           </button>
         </span>
       </figcaption>
-      <div className="max-h-[32rem] overflow-auto">
+      <div className="max-h-[70dvh] overflow-auto overscroll-contain">
         <pre className="flex text-[0.8125rem] leading-6 mono">
           <span className="select-none text-right text-neutral-600 pl-4 pr-4 border-r border-line sticky left-0 bg-[#07090d]" aria-hidden="true">
             {Array.from({ length: lines }, (_, i) => <span key={i} className="block">{i + 1}</span>)}
