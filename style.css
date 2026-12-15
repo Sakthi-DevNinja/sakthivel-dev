@@ -6,25 +6,14 @@
     --accent-glow: rgba(59, 130, 246, 0.4);
 }
 body {
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: var(--font-sans);
     background-color: #000000;
     color: #FFFFFF;
     overflow-x: hidden;
-    scroll-behavior: smooth;
 }
 .mono {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
 }
-
-/* 
-.glass {
-    background: rgba(255, 255, 255, 0.02);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
-}
-*/
 
 .glass {
     backdrop-filter: blur(20px);

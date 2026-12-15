@@ -9,25 +9,25 @@ export const Footer: React.FC = () => {
       <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
 
         <div className="flex flex-col gap-2 text-left">
-          <p className="mono text-[10px] md:text-[11px] uppercase tracking-[0.25em] text-neutral-500">
+          <p className="mono text-xs md:text-xs uppercase tracking-[0.25em] text-neutral-400">
             SAKTHIVEL S // FULL STACK WEB DEVELOPER
           </p>
 
-          <p className="mono text-[10px] tracking-[0.3em] text-neutral-700 uppercase text-center md:text-left">
+          <p className="mono text-xs tracking-[0.3em] text-neutral-400 uppercase text-center md:text-left">
             © {new Date().getFullYear()} All rights reserved
           </p>
         </div>
 
         <div className="flex gap-4">
-          <span className="text-[10px] text-neutral-700 mono tracking-widest uppercase">
+          <span className="text-xs text-neutral-400 mono tracking-widest uppercase">
             Production Systems Experience
           </span>
 
-          <span className="text-[10px] text-neutral-700 mono tracking-widest uppercase">
+          <span className="text-xs text-neutral-400 mono tracking-widest uppercase">
             //
           </span>
 
-          <span className="text-[10px] text-neutral-700 mono tracking-widest uppercase">
+          <span className="text-xs text-neutral-400 mono tracking-widest uppercase">
             ERP & SaaS Focus
           </span>
         </div>

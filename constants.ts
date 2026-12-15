@@ -6,7 +6,7 @@ export const HEADLINE = "Full Stack Developer | Frontend & UI/UX Engineer | Java
 
 export const ABOUT_TEXT = `I am a Full Stack Developer with a strong UI/UX and frontend focus, and 3 years 8 months of experience building real-world ERP and SaaS products. I design it, and I build it — from Figma screens to production interfaces, backed by clean APIs and optimized SQL.
 
-At EssEmm Technologies, a product-based company in Coimbatore, I worked on an enterprise ERP platform used by 25+ companies for presales, service management, reporting and internal workflows. I was the only UI developer on the team, and I grew from UI/UX into full stack development — building modules independently, from the database and APIs to the final screen.
+At EssEmm Technologies, a product-based company in Coimbatore, I worked on an enterprise ERP platform used by 25+ companies for presales, service management, reporting and internal workflows. I was the only UI developer on the team, and I grew from UI/UX into full stack development — designing every screen and building most of the tools I worked on end to end.
 
 I enjoy turning messy manual processes (phone calls, chats, paper and spreadsheets) into simple, reliable web apps. Right now I am strengthening my skills in React, TypeScript and system design, and I am open to Full Stack, Frontend and UI/UX developer roles.`;
 
@@ -73,11 +73,11 @@ I prioritize usability, consistency and long-term stability over visual noise or
 
 
 export const KEY_STRENGTHS = [
-  "Full stack ERP and SaaS module development used by 25+ companies",
+  "Apps and dashboards built on top of existing ERP modules",
   "UI/UX design in Figma and pixel-perfect implementation",
-  "Dashboards, reporting and analytics for decision-making",
+  "Custom dashboards and reports for existing ERP modules",
   "Ticketing, service management and presales workflows",
-  "Secure OTP-based verification and data accuracy",
+  "Secure OTP-based customer verification flows",
   "Mobile-first web apps and PWAs for field teams"
 ];
 
@@ -93,7 +93,7 @@ export const SYSTEMS: SystemWork[] = [
     objective: "Replace scattered chat messages, forms and spreadsheets with one system where customer issues are raised, tracked and resolved.",
     role: "Full Stack Developer (UI/UX + Backend)",
     contribution:
-      "Built the complete module — UI, APIs and database logic. Customers raise tickets from a simple form; the support team works on them in list and Kanban views with advanced filters, inline quick edits, activity logs, attachments (voice, video, images) and printable reports.",
+      "Built on top of the existing ERP service module, on its own server. I designed all the screens and built most of the module. Customers raise tickets from a simple form; the support team works on them in list and Kanban views with advanced filters, inline quick edits, activity logs, attachments (voice, video, images) and printable reports.",
     features: [
       "Customer ticket-raising screen with request types and attachments",
       "List and Kanban views with advanced filters",
@@ -112,7 +112,7 @@ export const SYSTEMS: SystemWork[] = [
     objective: "Track and analyze the time spent by each person across tickets, services and projects.",
     role: "Full Stack Developer (UI/UX + Backend)",
     contribution:
-      "Designed and built the full module. Every activity is logged with time, and managers can drill down by person, customer, ticket and date, compare against budgets and export reports for daily reviews.",
+      "Designed and built the time analyzer — every handled ticket's time flows into reports. Every activity is logged with time, and managers can drill down by person, customer, ticket and date, compare against budgets and export reports for daily reviews.",
     features: [
       "Activity-level time logs",
       "Drill-down by person, customer and ticket",
@@ -120,7 +120,7 @@ export const SYSTEMS: SystemWork[] = [
       "Daily work reports for managers",
       "Exportable reports"
     ],
-    impact: "Tracked 3,900+ hours of work in 2025 and made daily reporting simple and transparent.",
+    impact: "Teams use it for daily work reports instead of writing them by hand.",
     technologies: ["PHP", "MySQL", "JavaScript", "jQuery", "AJAX", "HTML", "CSS"],
     note: "This is a B2B product. Due to client confidentiality, source code and screenshots are not shared."
   },
@@ -130,7 +130,7 @@ export const SYSTEMS: SystemWork[] = [
     objective: "Move follow-up conversations from outside messaging apps into each ticket, so the full history stays in one place.",
     role: "Full Stack Developer (UI/UX + Backend)",
     contribution:
-      "Built a chat view from scratch inside every ticket for internal and customer conversations — modern messaging UI with message bubbles, grouping by sender and live updates without page reload.",
+      "Added conversations to each ticket, inspired by Telegram. I designed and built the chat interface for internal and customer conversations — modern messaging UI with message bubbles, grouping by sender and live updates without page reload.",
     features: [
       "Reply, edit (with edit history) and delete",
       "Internal and customer conversation threads",
@@ -147,9 +147,9 @@ export const SYSTEMS: SystemWork[] = [
     id: "field-service-app",
     name: "Field Service Mobile Web App",
     objective: "Help field technicians manage and complete service jobs from their phones.",
-    role: "UI/UX Developer (full UI) & Full Stack Developer (~70% of backend integration)",
+    role: "UI/UX Developer (all screens) · ~60% of backend integration",
     contribution:
-      "Designed the complete mobile-first interface and built most of the backend integration — service dashboard, job execution flow, checklists, visit reports, expenses and secure job closing.",
+      "Built on top of the existing ERP service module. I designed the complete mobile-first interface and did most of the backend integration — service dashboard, job execution flow, checklists, visit reports, expenses and secure job closing.",
     features: [
       "Service dashboard with status tabs (Open, In-Progress, Closed)",
       "GPS check-in at job start and completion",
@@ -158,7 +158,7 @@ export const SYSTEMS: SystemWork[] = [
       "Expense tracking with documents",
       "OTP-based job closing with customer feedback and rating"
     ],
-    impact: "Used by 100+ technicians across client companies — less paperwork and verifiable job closures.",
+    impact: "Used by field technicians at client companies — less paperwork and verifiable job closures.",
     technologies: ["PHP", "MySQL", "JavaScript", "jQuery", "AJAX", "HTML", "CSS"],
     note: "This is a B2B product. Due to client confidentiality, source code and screenshots are not shared."
   },
@@ -168,7 +168,7 @@ export const SYSTEMS: SystemWork[] = [
     objective: "Connect service agreements with planned visits so no scheduled service is missed.",
     role: "Full Stack Developer (UI/UX + Backend)",
     contribution:
-      "Built a dashboard where an agreement with N visits automatically creates upcoming service tickets. Teams can view agreements by type, see the service list per agreement and plan upcoming visits into the schedule.",
+      "A custom dashboard for the existing contract module, which I designed and built: an agreement with N visits automatically creates upcoming service tickets. Teams can view agreements by type, see the service list per agreement and plan upcoming visits into the schedule.",
     features: [
       "Auto-created service tickets from agreements",
       "Dashboard by agreement type",
@@ -185,7 +185,7 @@ export const SYSTEMS: SystemWork[] = [
     objective: "Give the sales team one place to track leads, calls and follow-ups.",
     role: "Full Stack Developer (UI/UX + Backend)",
     contribution:
-      "Built a presales dashboard with lead stage counters and pipeline, activity logging and scheduling per lead, bulk Excel import with preview and export to Excel.",
+      "A custom dashboard for the existing telecalling module, which I designed and built: lead stage counters and pipeline, activity logging and scheduling per lead, bulk Excel import with preview and export to Excel.",
     features: [
       "Lead stage counters and pipeline view",
       "Call and activity logging per lead",
@@ -200,9 +200,9 @@ export const SYSTEMS: SystemWork[] = [
     id: "customer-verification",
     name: "Customer Verification System",
     objective: "Make sure customer and supplier data is accurate and verified before it is used.",
-    role: "Full Stack Developer (shared with the team)",
+    role: "Full Stack Developer (all screens) · backend shared with the team",
     contribution:
-      "Built a secure verification flow: the customer gets an SMS link (encrypted, time-limited), reviews prefilled details, completes missing data, uploads documents, verifies mobile and email by OTP and submits — the record is then marked as verified.",
+      "I designed and built all the screens, and shared the backend work with the team. The flow: the customer gets an SMS link (encrypted, time-limited), reviews prefilled details, completes missing data, uploads documents, verifies mobile and email by OTP and submits — the record is then marked as verified.",
     features: [
       "Encrypted, expiring verification links",
       "Prefilled data review",
@@ -217,9 +217,9 @@ export const SYSTEMS: SystemWork[] = [
     id: "management-dashboards",
     name: "Management Analytics Dashboards",
     objective: "Give management a clear, real-time view of the business.",
-    role: "UI/UX Developer (full UI) & Full Stack Developer",
+    role: "Full Stack Developer (all screens) · logic shared with the team",
     contribution:
-      "Designed and built dashboards for finance (receivables and payables), business development funnel and targets, pipeline Kanban, projects, maintenance contracts and team activity, along with inventory insights and a custom report builder.",
+      "Designed and built all the dashboard screens, and shared the logic work with the team — dashboards for finance (receivables and payables), business development funnel and targets, pipeline Kanban, projects, maintenance contracts and team activity, along with inventory insights and a custom report builder.",
     features: [
       "Finance and receivables/payables views",
       "Sales funnel, targets and pipeline Kanban",
@@ -234,9 +234,9 @@ export const SYSTEMS: SystemWork[] = [
     id: "b2b-order-app",
     name: "B2B Order Taking App – UI Revamp (PWA)",
     objective: "Modernize a B2B ordering app used by distributors and dealers.",
-    role: "UI/UX Developer",
+    role: "UI/UX Developer · integration",
     contribution:
-      "Redesigned and rebuilt the complete UI with PWA support, without changing the existing functionality. Orders placed in the app flow directly into the ERP as sales orders.",
+      "Redesigned the complete UI and handled the integration without changing the existing functionality, and added upgrades like PWA support. Orders placed in the app flow directly into the ERP as sales orders.",
     features: [
       "Complete UI revamp",
       "Installable PWA",
@@ -254,7 +254,7 @@ export const SYSTEMS: SystemWork[] = [
     objective: "Give a US restaurant a fast, modern website that stays in sync with its menu admin.",
     role: "Full Stack Developer",
     contribution:
-      "Built the complete website and revamped the menu management admin UI — menus, daily specials and coupons are managed in the admin and appear live on the website.",
+      "Designed and built every screen of the website, including its backend AJAX handlers. For the menu management admin, I recreated the legacy UI and did the backend integration and the rebranding; a senior developer handled the core logic. Menus, daily specials and coupons are managed in the admin and appear live on the website.",
     features: [
       "Responsive website for desktop and mobile",
       "Menu, specials and coupons synced live from the admin",
@@ -273,7 +273,7 @@ export const SYSTEMS: SystemWork[] = [
     objective: "Give a ministry its own digital platform to share content and engage its community.",
     role: "Project Owner & Full Stack Developer",
     contribution:
-      "Designed (24+ screens) and built the complete app — architecture, frontend and backend — as an installable PWA with OTP login.",
+      "Designed and built the complete app — every screen (24+), the UI/UX, routing, frontend and backend — as an installable PWA. A senior developer built the authentication.",
     features: [
       "OTP login and session-based access",
       "Songs and lyrics in Tamil and English",
@@ -295,13 +295,14 @@ export const EXPERIENCE: ExperienceItem[] = [
       {
         title: "UI/UX Developer",
         duration: "Jan 2024 – Sep 2026",
-        description: "Worked on an enterprise ERP platform used by 25+ companies for presales, service management, reporting and internal workflows — as the only UI developer on the team, and as a full stack developer building modules independently.",
+        description: "Worked on an enterprise ERP platform used by 25+ companies, as the only UI developer on the team. On the core ERP, I made design updates and responsive fixes that follow the existing design. My main work was building focused apps and dashboards on top of existing ERP modules — I designed every screen and built most of them end to end.",
         highlights: [
-          "Designed UI in Figma and built it end to end — frontend, PHP MVC APIs and MySQL logic.",
-          "Built a ticket management system, in-ticket chat and a time tracking module from scratch.",
-          "Designed the field service mobile web app used by 100+ technicians.",
-          "Built management dashboards, presales and service agreement dashboards and a customer verification system.",
-          "Revamped legacy screens and a B2B ordering app with PWA support.",
+          "Designed the screens for every project listed here in Figma, and built the frontend and most of the PHP MVC APIs and MySQL logic.",
+          "Designed a field service mobile app on top of the existing ERP service module, so technicians can see their assigned service tickets and log time from their phones.",
+          "Reused that service workflow to build a ticket management system on its own server — customers raise tickets, a ticket analyzer, time reports and a Telegram-style chat inside each ticket.",
+          "Designed and built custom dashboards for existing modules: service contracts, telecalling and management reports.",
+          "Designed and built all the screens of a customer verification system, sharing the backend work with the team.",
+          "Redesigned a B2B ordering app without changing its functionality, and added upgrades such as PWA support.",
           "Worked closely with the team lead and stakeholders to turn business requirements into production features."
         ]
       },

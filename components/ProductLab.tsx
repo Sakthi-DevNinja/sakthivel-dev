@@ -40,7 +40,7 @@ export const ProductLab: React.FC<ProductLabProps> = ({ products, onSelectProduc
             {product.description}
           </p>
           
-          <div className="flex items-center gap-2 text-[10px] mono uppercase tracking-widest text-blue-500 font-bold group-hover:translate-x-2 transition-transform">
+          <div className="flex items-center gap-2 text-xs mono uppercase tracking-widest text-blue-500 font-bold group-hover:translate-x-2 transition-transform">
             Analyze Concept 
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
               <path d="M5 12h14M12 5l7 7-7 7"/>
@@ -61,7 +61,7 @@ const StatusBadge: React.FC<{ status: Product['status'] }> = ({ status }) => {
   };
 
   return (
-    <span className={`px-3 py-1 rounded-full text-[9px] mono uppercase tracking-widest border font-bold ${styles[status]}`}>
+    <span className={`px-3 py-1 rounded-full text-xs mono uppercase tracking-widest border font-bold ${styles[status]}`}>
       {status}
     </span>
   );

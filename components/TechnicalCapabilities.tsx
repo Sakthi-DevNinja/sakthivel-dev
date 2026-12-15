@@ -12,9 +12,6 @@ const TechnicalCapabilities: React.FC = () => {
           className="glass p-10 rounded-[2.5rem] border border-white/5 hover:border-blue-500/20 transition-all duration-500 group"
         >
           <header className="mb-8">
-            <span className="mono text-[10px] uppercase tracking-[0.4em] text-blue-500 font-bold block mb-2 opacity-80">
-              Domain Expertise
-            </span>
             <h3 className="text-2xl font-bold tracking-tight text-white group-hover:text-blue-400 transition-colors">
               {cap.category}
             </h3>

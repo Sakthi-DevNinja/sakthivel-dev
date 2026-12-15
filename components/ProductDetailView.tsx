@@ -61,7 +61,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({ product })
         <div className="flex-1">
           <div className="flex flex-wrap items-center gap-4 mb-4">
             <h1 className="text-5xl md:text-6xl font-bold tracking-tighter">{product.name}</h1>
-            <span className={`px-4 py-1.5 rounded-full text-[10px] mono uppercase tracking-[0.2em] border font-bold h-fit ${getStatusColor(product.status)}`}>
+            <span className={`px-4 py-1.5 rounded-full text-xs mono uppercase tracking-[0.2em] border font-bold h-fit ${getStatusColor(product.status)}`}>
               {product.status}
             </span>
           </div>
@@ -114,23 +114,23 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({ product })
           {/* Problem Solution Impact Section */}
           <section className="space-y-12">
             <div className="flex items-center gap-4 mb-8">
-              <h2 className="mono text-[10px] uppercase tracking-[0.25em] text-blue-500">Problem · Solution · Impact</h2>
+              <h2 className="mono text-xs uppercase tracking-[0.25em] text-blue-500">Problem · Solution · Impact</h2>
               <div className="h-px flex-1 bg-white/5"></div>
             </div>
             
             <div className="grid grid-cols-1 gap-10">
               <div className="space-y-2">
-                <span className="mono text-[10px] uppercase tracking-[0.3em] text-[#9d9d9d]">The Problem</span>
+                <span className="mono text-xs uppercase tracking-[0.3em] text-[#9d9d9d]">The Problem</span>
                 <p className="text-lg text-neutral-300 font-light leading-relaxed">{product.problemStatement}</p>
               </div>
               
               <div className="space-y-2">
-                <span className="mono text-[10px] uppercase tracking-[0.3em] text-blue-500">The Solution</span>
+                <span className="mono text-xs uppercase tracking-[0.3em] text-blue-500">The Solution</span>
                 <p className="text-lg text-neutral-300 font-light leading-relaxed">{product.solutionStatement || "Architecture designed to solve operational friction through optimized data flow."}</p>
               </div>
 
               <div className="space-y-2">
-                <span className="mono text-[10px] uppercase tracking-[0.3em] text-green-500">The Impact</span>
+                <span className="mono text-xs uppercase tracking-[0.3em] text-green-500">The Impact</span>
                 <p className="text-lg text-neutral-300 font-light leading-relaxed">{product.impactStatement || "Significant improvement in system reliability and user workflow transparency."}</p>
               </div>
             </div>
@@ -138,7 +138,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({ product })
 
           {/* Key Features */}
           <section>
-            <h2 className="mono text-[10px] uppercase tracking-[0.25em] text-blue-500 mb-6">System Architecture</h2>
+            <h2 className="mono text-xs uppercase tracking-[0.25em] text-blue-500 mb-6">System Architecture</h2>
             <div className="gap-6 flex flex-col items-start group hover:border-blue-500/30 transition-all">
               {product.features.map((feature, i) => (
                 <div key={i} className="flex gap-6">
@@ -152,7 +152,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({ product })
           {/* Image Gallery Feature */}
           {product.gallery && product.gallery.length > 0 && (
             <section>
-              <h2 className="mono text-[10px] uppercase tracking-[0.25em] text-blue-500 mb-10">System Visualization</h2>
+              <h2 className="mono text-xs uppercase tracking-[0.25em] text-blue-500 mb-10">System Visualization</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {product.gallery.map((img, i) => (
                   <div 
@@ -173,14 +173,14 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({ product })
                     {product.isConfidential && (
                       <div className="absolute top-4 right-4 bg-black/60 backdrop-blur-md px-3 py-1 rounded-full border border-white/10 flex items-center gap-2">
                         <div className="w-1 h-1 rounded-full bg-orange-400"></div>
-                        <span className="mono text-[8px] text-white/70 uppercase tracking-widest">Restricted</span>
+                        <span className="mono text-xs text-white/70 uppercase tracking-widest">Restricted</span>
                       </div>
                     )}
                   </div>
                 ))}
               </div>
               {product.isConfidential && (
-                <p className="mt-4 text-[11px] mono text-neutral-600 italic leading-relaxed">
+                <p className="mt-4 text-xs mono text-neutral-600 italic leading-relaxed">
                   Note: Screenshots are partial and modified for demonstration purposes to comply with internal security protocols.
                 </p>
               )}
@@ -189,7 +189,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({ product })
 
           {/* Developer Contribution */}
           <section>
-            <h2 className="mono text-[10px] uppercase tracking-[0.25em] text-blue-500 mb-8">Role & Impact</h2>
+            <h2 className="mono text-xs uppercase tracking-[0.25em] text-blue-500 mb-8">Role & Impact</h2>
             <div className="glass p-10 rounded-[2.5rem] border-blue-500/10 italic text-lg font-light leading-relaxed text-neutral-300">
               {product.developerContribution}
             </div>
@@ -199,7 +199,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({ product })
         {/* Sidebar */}
         <div className="space-y-12">
           <section>
-            <h2 className="mono text-[10px] uppercase tracking-[0.25em] text-blue-500 mb-6">Tech Stack</h2>
+            <h2 className="mono text-xs uppercase tracking-[0.25em] text-blue-500 mb-6">Tech Stack</h2>
             <div className="flex flex-wrap gap-3">
               {product.techStack.map(tech => (
                 <span key={tech} className="px-4 py-2 glass rounded-full text-xs mono text-neutral-400 border-white/5">{tech}</span>
@@ -208,7 +208,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({ product })
           </section>
 
           <section>
-            <h2 className="mono text-[10px] uppercase tracking-[0.25em] text-blue-500 mb-6">Classification</h2>
+            <h2 className="mono text-xs uppercase tracking-[0.25em] text-blue-500 mb-6">Classification</h2>
             <div className="glass p-6 rounded-2xl border-blue-500/20 bg-blue-500/5">
               <div className="flex items-center gap-4 text-sm mono text-neutral-300">
                 <div className="w-1.5 h-1.5 rounded-full bg-blue-500"></div>

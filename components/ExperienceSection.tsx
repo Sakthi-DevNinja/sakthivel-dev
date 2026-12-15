@@ -35,8 +35,8 @@ export const ExperienceSection: React.FC<{ experience: ExperienceItem }> = ({ ex
             <div className="space-y-10">
               {role.highlights && (
                 <div>
-                  <h5 className="mono text-[10px] uppercase tracking-widest text-[#9d9d9d] mb-4 flex items-center gap-4">
-                    Key Execution Points
+                  <h5 className="mono text-xs uppercase tracking-widest text-[#9d9d9d] mb-4 flex items-center gap-4">
+                    Highlights
                     <span className="h-px flex-1 bg-white/5"></span>
                   </h5>
                   <ul className="space-y-4 max-w-3xl">
@@ -52,8 +52,8 @@ export const ExperienceSection: React.FC<{ experience: ExperienceItem }> = ({ ex
 
               {role.details && (
                 <div>
-                  <h5 className="mono text-[10px] uppercase tracking-widest text-[#9d9d9d] mb-6 flex items-center gap-4">
-                    Domain Contributions & Modular Outputs
+                  <h5 className="mono text-xs uppercase tracking-widest text-[#9d9d9d] mb-6 flex items-center gap-4">
+                    Modules I worked on
                     <span className="h-px flex-1 bg-white/5"></span>
                   </h5>
                   <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
