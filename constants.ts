@@ -4,7 +4,7 @@ import { SystemWork, ExperienceItem, CapabilityGroup, Product } from './types';
 export const PERSON_NAME = "Sakthivel S";
 export const HEADLINE = "Full Stack Developer | Frontend & UI/UX Engineer | JavaScript, React, PHP, MySQL, REST APIs | Figma | 3.7 Years in ERP & SaaS Products";
 
-export const ABOUT_TEXT = `I am a Full Stack Developer with a strong UI/UX and frontend focus, and 3 years 8 months of experience building real-world ERP and SaaS products. I design it, and I build it — from Figma screens to production interfaces, backed by clean APIs and optimized SQL.
+export const ABOUT_TEXT = `I am a Full Stack Developer with a strong UI/UX and frontend focus, and 3 years 8 months of experience building real-world ERP and SaaS products. I design it, and I build it — from the first layout sketch to production interfaces, backed by clean APIs and optimized SQL.
 
 At EssEmm Technologies, a product-based company in Coimbatore, I worked on an enterprise ERP platform used by 25+ companies for presales, service management, reporting and internal workflows. I was the only UI developer on the team, and I grew from UI/UX into full stack development — designing every screen and building most of the tools I worked on end to end.
 
@@ -12,7 +12,7 @@ I enjoy turning messy manual processes (phone calls, chats, paper and spreadshee
 
 export const HOW_I_WORK = [
   "I start by understanding the business workflow and the people who will use the screen every day.",
-  "I design clear, usable UI/UX in Figma first, then build the frontend and the backend logic behind it.",
+  "I sketch the layout first, build the structure in HTML, then style and refine it with the team through review rounds. The B2B app revamp and Mirabella I designed in Figma first.",
   "I prefer practical, maintainable solutions over theoretical complexity — what works in production matters most.",
   "I work closely with stakeholders and team members, ship in small steps and improve based on real feedback.",
   "I value clean code, clear structure and long-term stability in product environments."
@@ -74,7 +74,7 @@ I prioritize usability, consistency and long-term stability over visual noise or
 
 export const KEY_STRENGTHS = [
   "Apps and dashboards built on top of existing ERP modules",
-  "UI/UX design in Figma and pixel-perfect implementation",
+  "UI/UX design and pixel-perfect implementation",
   "Custom dashboards and reports for existing ERP modules",
   "Ticketing, service management and presales workflows",
   "Secure OTP-based customer verification flows",
@@ -83,8 +83,68 @@ export const KEY_STRENGTHS = [
 
 export const CONFIDENTIAL_NOTICE = "Most of the work shown here was built for B2B clients of a product-based company. Due to client confidentiality, internal product names, screenshots and source code are not shared publicly.";
 
-// Product Lab: reserved for my own products (coming soon).
-export const PRODUCTS: Product[] = [];
+// Product Lab: products and client builds I design and build on my own.
+export const PRODUCTS: Product[] = [
+  {
+    // My own product. Name and details stay private until launch: keep this tile vague on purpose.
+    id: "unnamed",
+    name: "Unnamed project",
+    tagline: "Something new I am building on my own.",
+    organization: "My own product",
+    status: "Under Wraps",
+    teaser: true,
+    aiAssisted: true,
+    description:
+      "Designed and built end to end by me. What it is, the name and the screens stay under wraps until launch.",
+    problemStatement: "",
+    features: [],
+    developerContribution: "",
+    techStack: [],
+    isConfidential: true,
+  },
+  {
+    id: "district-38",
+    name: "District 38 Motor Gear",
+    tagline: "An online store for a motorcycle gear dealer in Trichy.",
+    organization: "Client project · District 38 Motor Gear, Trichy",
+    status: "Launching Soon",
+    purpose:
+      "District 38 is an authorised dealer for motorcycle helmets, riding gear and bike accessories in Trichy. The store wanted to sell online across India while keeping what riders trust in the shop: genuine stock, the right size and quick help.",
+    description:
+      "A complete online store for a motorcycle gear dealer: catalogue, filters, product pages, cart and payments. Designed and built by me, end to end.",
+    problemStatement:
+      "Riders choose helmets and jackets on fit and safety, so most sales happened in the store. Customers asked about sizes, stock and certification over calls and WhatsApp, and there was no single place online to see the full range, the brands and the offers.",
+    solutionStatement:
+      "I designed and built a full online store. Products are organised by category and brand, with filters for what riders actually search by. Each product page shows the safety certification, sizes and colours, stock and delivery speed up front, and checkout takes UPI, cards, net banking and wallets.",
+    impactStatement:
+      "The store is in final testing and launches soon. Until then, the demo runs with sample data.",
+    scope: [
+      "UI/UX design for every page, on desktop and mobile",
+      "Home page with a hero slider, shop-by-category and shop-by-brand sections, and a store film",
+      "Shop page with filters for category, brand, price, in stock and on sale, plus sorting",
+      "Product pages with image zoom, size and colour options, certification badges and a delivery check by pincode",
+      "Cart, wishlist, Buy now and checkout with Razorpay payments",
+      "Backend APIs for products, cart and orders, built with NestJS and PostgreSQL",
+      "Admin for managing products and orders",
+      "SEO basics: a title and description for every page and clean product URLs",
+      "Installable web app and a WhatsApp chat button for quick help",
+    ],
+    features: [
+      "Shop by category and by brand",
+      "Filters and sorting across the full catalogue",
+      "Size and colour options on each product",
+      "Delivery speed and store pickup check by pincode",
+      "UPI, cards, net banking and wallets through Razorpay",
+    ],
+    developerContribution:
+      "I did the whole project on my own: the UI/UX design, the frontend, the backend APIs, the payment integration and the admin. It is an AI-assisted project: I used AI coding tools to speed up the build, and I planned, reviewed, tested and shipped every part myself.",
+    techStack: ["React", "TypeScript", "Vite", "NestJS", "PostgreSQL", "REST APIs", "Razorpay", "PWA"],
+    aiAssisted: true,
+    liveLink: "https://d38.iamsakthi.in",
+    liveLabel: "View demo",
+    isConfidential: false,
+  },
+];
 
 export const SYSTEMS: SystemWork[] = [
   {
@@ -236,7 +296,7 @@ export const SYSTEMS: SystemWork[] = [
     objective: "Modernize a B2B ordering app used by distributors and dealers.",
     role: "UI/UX Developer · integration",
     contribution:
-      "Redesigned the complete UI and handled the integration without changing the existing functionality, and added upgrades like PWA support. Orders placed in the app flow directly into the ERP as sales orders.",
+      "Redesigned the complete UI in Figma and handled the integration without changing the existing functionality, and added upgrades like PWA support. Orders placed in the app flow directly into the ERP as sales orders.",
     features: [
       "Complete UI revamp",
       "Installable PWA",
@@ -273,7 +333,7 @@ export const SYSTEMS: SystemWork[] = [
     objective: "Give a ministry its own digital platform to share content and engage its community.",
     role: "Project Owner & Full Stack Developer",
     contribution:
-      "Designed and built the complete app — every screen (24+), the UI/UX, routing, frontend and backend — as an installable PWA. A senior developer built the authentication.",
+      "Designed and built the complete app — every screen (24+) designed in Figma, plus the UI/UX, routing, frontend and backend — as an installable PWA. A senior developer built the authentication.",
     features: [
       "OTP login and session-based access",
       "Songs and lyrics in Tamil and English",
@@ -297,12 +357,12 @@ export const EXPERIENCE: ExperienceItem[] = [
         duration: "Jan 2024 – Sep 2026",
         description: "Worked on an enterprise ERP platform used by 25+ companies, as the only UI developer on the team. On the core ERP, I made design updates and responsive fixes that follow the existing design. My main work was building focused apps and dashboards on top of existing ERP modules — I designed every screen and built most of them end to end.",
         highlights: [
-          "Designed the screens for every project listed here in Figma, and built the frontend and most of the PHP MVC APIs and MySQL logic.",
+          "Designed the screens for every project listed here — from pencil sketch to HTML structure, styling and team reviews — and built the frontend and most of the PHP MVC APIs and MySQL logic.",
           "Designed a field service mobile app on top of the existing ERP service module, so technicians can see their assigned service tickets and log time from their phones.",
           "Reused that service workflow to build a ticket management system on its own server — customers raise tickets, a ticket analyzer, time reports and a Telegram-style chat inside each ticket.",
           "Designed and built custom dashboards for existing modules: service contracts, telecalling and management reports.",
           "Designed and built all the screens of a customer verification system, sharing the backend work with the team.",
-          "Redesigned a B2B ordering app without changing its functionality, and added upgrades such as PWA support.",
+          "Redesigned a B2B ordering app in Figma without changing its functionality, and added upgrades such as PWA support.",
           "Worked closely with the team lead and stakeholders to turn business requirements into production features."
         ]
       },

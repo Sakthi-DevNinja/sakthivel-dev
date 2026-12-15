@@ -6,10 +6,10 @@ interface SocialMediaProps {
 
 export const SocialMedia: React.FC<SocialMediaProps> = ({ className }) => {
   const baseStyle =
-    "w-11 h-11 rounded-full bg-blue-500/10 flex items-center justify-center border border-blue-500/20 text-blue-500 hover:bg-blue-500/20 hover:scale-110 transition-all duration-300";
+    "glass w-11 h-11 rounded-full flex items-center justify-center text-muted hover:text-ink hover:border-accent-soft/50 hover:-translate-y-0.5 transition-[color,border-color,translate] duration-200";
 
   return (
-    <div className={`flex gap-4 ${className}`}>
+    <div className={`flex gap-3 ${className ?? ''}`}>
       
       
       {/* WhatsApp */}

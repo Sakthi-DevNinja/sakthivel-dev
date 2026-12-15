@@ -38,6 +38,7 @@ export const Navbar: React.FC<NavbarProps> = ({ scrolled, name, onHomeClick, onL
       'technical-capabilities': 'skills',
       'lab-teaser': 'product-lab',
       'product-lab-detailed': 'product-lab',
+      'library-teaser': 'components',
       'education': '',
       'contact': ''
     };
@@ -72,6 +73,10 @@ export const Navbar: React.FC<NavbarProps> = ({ scrolled, name, onHomeClick, onL
       setActiveSection("product-lab");
     }
 
+    if (location.pathname.startsWith("/components")) {
+      setActiveSection("components");
+    }
+
     if (location.pathname === "/") {
       setActiveSection("");
     }
@@ -84,7 +89,8 @@ export const Navbar: React.FC<NavbarProps> = ({ scrolled, name, onHomeClick, onL
     { id: 'experience', label: 'Experience', href: '#experience' },
     { id: 'about', label: 'About', href: '#about' },
     { id: 'skills', label: 'Skills', href: '#technical-capabilities' },
-    { id: 'product-lab', label: 'Product Lab', href: '#lab-teaser' }
+    { id: 'product-lab', label: 'Product Lab', href: '#lab-teaser' },
+    { id: 'components', label: 'Components', href: '/components/' }
   ];
 
   const handleNavClick = (e: React.MouseEvent, link: typeof links[number]) => {
@@ -97,6 +103,16 @@ export const Navbar: React.FC<NavbarProps> = ({ scrolled, name, onHomeClick, onL
       return;
     }
 
+    // Component Library page
+    if (link.id === "components") {
+      e.preventDefault();
+      if (window.gtag) {
+        window.gtag('event', 'component_library_access', { event_category: 'engagement', event_label: 'Nav link', value: 1 });
+      }
+      navigate("/components/");
+      return;
+    }
+
     // If not on home page, redirect first
     if (location.pathname !== "/") {
       e.preventDefault();
@@ -106,32 +122,30 @@ export const Navbar: React.FC<NavbarProps> = ({ scrolled, name, onHomeClick, onL
   };
 
   return (
-    <nav className={`fixed top-8 left-1/2 -translate-x-1/2 z-50 transition-all duration-700 ease-in-out ${scrolled ? 'w-[90%] md:w-auto' : 'w-[95%] md:w-[85%]'}`}>
+    <nav aria-label="Main" className="fixed top-5 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-6xl">
       
-      <div className={`glass px-4 min-[360px]:px-5 md:px-8 py-5 rounded-full flex items-center justify-between md:justify-center gap-3 md:gap-8 lg:gap-12 shadow-2xl transition-all duration-500 ${scrolled ? 'bg-black/40 py-4 scale-95' : 'scale-100'}`}>
+      <div className={`glass rounded-full flex items-center justify-between gap-1.5 min-[360px]:gap-3 pl-4 min-[360px]:pl-5 pr-2 py-2 shadow-2xl transition-colors duration-500 ${scrolled ? 'bg-black/70!' : 'bg-black/45!'}`}>
         
-        <button onClick={onHomeClick} className="flex items-center gap-2 sm:gap-3 group min-w-0">
-          <div className="w-2 h-2 rounded-full bg-blue-500 group-hover:animate-ping"></div>
-          <span className="mono text-sm sm:text-lg font-bold tracking-wide min-[360px]:tracking-wider sm:tracking-widest uppercase truncate">{name}</span>
+        <button onClick={onHomeClick} aria-label="Back to top" className="flex items-center gap-2 sm:gap-3 group min-w-0 min-h-11">
+          <div className="w-2 h-2 rounded-full bg-accent shadow-[0_0_12px_var(--color-accent)]"></div>
+          <span className="text-sm min-[360px]:text-base sm:text-lg font-bold tracking-normal min-[360px]:tracking-wide uppercase truncate">{name}</span>
         </button>
 
-        <div className="hidden lg:flex gap-8">
+        <div className="hidden lg:flex gap-1">
           {links.map(link => (
             <a
               key={link.id}
               href={link.href}
               onClick={(e) => handleNavClick(e, link)}
-              className={`text-[12px] uppercase tracking-[0.3em] mono font-medium cursor-pointer whitespace-nowrap transition-all 
+              className={`text-[0.95rem] px-3.5 py-2 rounded-full cursor-pointer whitespace-nowrap transition-colors
                 ${activeSection === link.id
-                  ? 'text-blue-400'
-                  : 'text-[#9d9d9d] hover:text-blue-400'}`}
+                  ? 'text-ink bg-white/8'
+                  : 'text-muted hover:text-ink hover:bg-white/5'}`}
             >
               {link.label}
             </a>
           ))}
         </div>
-
-        <div className="h-4 w-px bg-white/10 hidden lg:block"></div>
 
         <a
           href="#contact"
@@ -142,7 +156,7 @@ export const Navbar: React.FC<NavbarProps> = ({ scrolled, name, onHomeClick, onL
               navigate("/#contact");
             }
           }}
-          className="text-xs uppercase tracking-[0.15em] sm:tracking-[0.3em] text-white hover:text-blue-300 transition-colors mono font-bold bg-blue-600/20 px-3 sm:px-4 md:px-6 py-2 rounded-full shrink-0 relative before:absolute before:content-[''] before:-inset-y-1.5 before:inset-x-0 ml-auto md:ml-0 border border-blue-500/30"
+          className="inline-flex items-center min-h-11 px-4 min-[360px]:px-5 rounded-full bg-accent text-white font-semibold text-[0.95rem] hover:brightness-110 transition-[filter] shrink-0 ml-auto lg:ml-0"
         >
           Connect
         </a>
@@ -154,7 +168,7 @@ export const Navbar: React.FC<NavbarProps> = ({ scrolled, name, onHomeClick, onL
           aria-label={menuOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={menuOpen}
           aria-controls="mobile-nav"
-          className="lg:hidden w-9 h-9 flex flex-col items-center justify-center gap-1.5 rounded-full relative before:absolute before:content-[''] before:-inset-1 hover:bg-white/5 transition-colors shrink-0"
+          className="lg:hidden w-11 h-11 flex flex-col items-center justify-center gap-1.5 rounded-full hover:bg-white/5 transition-colors shrink-0"
         >
           <span className={`block h-px w-5 bg-white transition-transform duration-300 ${menuOpen ? 'translate-y-[3.5px] rotate-45' : ''}`}></span>
           <span className={`block h-px w-5 bg-white transition-transform duration-300 ${menuOpen ? '-translate-y-[3.5px] -rotate-45' : ''}`}></span>
@@ -173,10 +187,10 @@ export const Navbar: React.FC<NavbarProps> = ({ scrolled, name, onHomeClick, onL
             href={link.href}
             tabIndex={menuOpen ? 0 : -1}
             onClick={(e) => handleNavClick(e, link)}
-            className={`block px-5 py-3.5 rounded-2xl text-[12px] uppercase tracking-[0.3em] mono font-medium transition-colors
+            className={`block px-5 py-3.5 rounded-2xl text-base transition-colors
               ${activeSection === link.id
-                ? 'text-blue-400 bg-blue-500/10'
-                : 'text-[#9d9d9d] hover:text-blue-400 hover:bg-white/5'}`}
+                ? 'text-ink bg-white/8'
+                : 'text-muted hover:text-ink hover:bg-white/5'}`}
           >
             {link.label}
           </a>

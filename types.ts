@@ -26,7 +26,17 @@ export interface Product {
   features: string[];
   developerContribution: string;
   techStack: string[];
-  status: 'Live' | 'In Production' | 'Internal Tool' | 'MVP / In Progress';
+  status: 'Live' | 'In Production' | 'Internal Tool' | 'MVP / In Progress' | 'Launching Soon' | 'Under Wraps';
+  /** Why the project exists, in a few sentences */
+  purpose?: string;
+  /** What I delivered, as a list */
+  scope?: string[];
+  /** Text for the live/demo button, e.g. "View demo" */
+  liveLabel?: string;
+  /** Built with help from AI coding tools; shown as a label */
+  aiAssisted?: boolean;
+  /** A teaser tile only: no case study page, no links, details hidden until launch */
+  teaser?: boolean;
   organization: string;
   liveLink?: string;
   githubLink?: string;

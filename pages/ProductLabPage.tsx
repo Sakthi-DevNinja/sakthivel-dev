@@ -23,24 +23,17 @@ const ProductLabPage: React.FC = () => {
           onLabClick={handleLabClick}
         />
 
-        <main className="max-w-6xl mx-auto py-40 px-6 grow">
+        <main id="main" className="w-full max-w-6xl mx-auto pt-40 pb-24 px-6 grow">
 
-          <div className="text-center mb-24">
-
-            <h2 className="mono text-blue-500 text-sm uppercase tracking-[0.25em] mb-8">
-              The Product Lab
-            </h2>
-
-            <h1 className="text-6xl md:text-8xl font-bold tracking-tighter text-gradient leading-tight mb-8">
-              My Products
+          <header className="mb-16 max-w-3xl">
+            <p className="mono text-accent-soft text-sm mb-6">Product Lab</p>
+            <h1 className="text-5xl md:text-7xl font-bold tracking-tight metallic-text leading-[1.05] mb-6">
+              Products I design and build
             </h1>
-
-            <p className="text-xl text-neutral-400 font-light max-w-2xl mx-auto">
-              Products I design and build on my own,
-              from idea to launch.
+            <p className="text-lg md:text-xl text-muted leading-relaxed">
+              Products and client builds I take from idea to launch on my own: the design, the frontend, the backend and everything in between.
             </p>
-
-          </div>
+          </header>
 
           {PRODUCTS.length === 0 ? (
             <div className="glass p-12 md:p-20 rounded-[3rem] text-center border-blue-500/10 max-w-3xl mx-auto">

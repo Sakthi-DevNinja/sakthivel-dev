@@ -9,26 +9,25 @@ const TechnicalCapabilities: React.FC = () => {
       {TECHNICAL_CAPABILITIES.map((cap) => (
         <div 
           key={cap.category} 
-          className="glass p-10 rounded-[2.5rem] border border-white/5 hover:border-blue-500/20 transition-all duration-500 group"
+          className="glass p-7 md:p-9 rounded-3xl hover:border-accent/35 hover:-translate-y-0.5 transition-[translate,border-color] duration-300"
         >
-          <header className="mb-8">
-            <h3 className="text-2xl font-bold tracking-tight text-white group-hover:text-blue-400 transition-colors">
+          <header className="mb-6">
+            <h3 className="text-2xl font-semibold tracking-tight text-ink">
               {cap.category}
             </h3>
           </header>
 
           <ul className="space-y-4">
             {cap.skills.map((skill, idx) => (
-              <li key={idx} className="flex items-start gap-4 text-neutral-400 group-hover:text-neutral-300 transition-colors">
-                <span className="w-1.5 h-px bg-blue-500/50 mt-2.5 shrink-0"></span>
-                <span className="text-base font-light leading-relaxed tracking-wide">
+              <li key={idx} className="flex items-start gap-4 text-neutral-300">
+                <span className="w-3 h-px bg-accent mt-3 shrink-0" aria-hidden="true"></span>
+                <span className="text-base leading-relaxed">
                   {skill}
                 </span>
               </li>
             ))}
           </ul>
           
-          <div className="mt-10 h-px w-full bg-linear-to-r from-white/5 via-white/10 to-transparent"></div>
         </div>
       ))}
     </div>

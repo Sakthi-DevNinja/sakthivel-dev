@@ -1,5 +1,5 @@
 import React from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate, Navigate } from "react-router-dom";
 import { PRODUCTS, PERSON_NAME } from "../constants";
 import { ProductDetailView } from "../components/ProductDetailView";
 import { Navbar } from "../components/Navbar";
@@ -10,10 +10,10 @@ const ProductDetailPage: React.FC = () => {
   const { id } = useParams();
   const navigate = useNavigate();
 
-  const product = PRODUCTS.find(p => p.id === id);
+  const product = PRODUCTS.find(p => p.id === id && !p.teaser);
 
   if (!product) {
-    return <div className="text-white p-20">Product not found</div>;
+    return <Navigate to="/product-lab/" replace />;
   }
 
   return (

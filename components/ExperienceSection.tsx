@@ -9,9 +9,9 @@ export const ExperienceSection: React.FC<{ experience: ExperienceItem }> = ({ ex
       
       <header className="mb-12">
         <h3 className="text-3xl font-bold mb-2 tracking-tight">{experience.company}</h3>
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm mono text-[#9d9d9d] uppercase tracking-widest">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-base text-muted">
           <span>{experience.location}</span>
-          <span className="text-blue-500/50">|</span>
+          <span className="text-accent-soft/60" aria-hidden="true">·</span>
           <span>{experience.department}</span>
         </div>
       </header>
@@ -23,11 +23,11 @@ export const ExperienceSection: React.FC<{ experience: ExperienceItem }> = ({ ex
             
             <div className="flex flex-col md:flex-row md:items-baseline justify-between mb-8 gap-4">
               <h4 className="text-2xl font-semibold text-blue-400">{role.title}</h4>
-              <span className="mono text-xs text-neutral-300 bg-blue-600/20 px-4 py-2 rounded-full border border-white/5">{role.duration}</span>
+              <span className="mono text-sm text-neutral-300 glass px-4 py-1.5 rounded-full self-start">{role.duration}</span>
             </div>
 
             {role.description && (
-              <p className="text-lg font-light text-neutral-300 mb-8 leading-relaxed italic max-w-3xl">
+              <p className="text-lg text-neutral-300 mb-8 leading-relaxed max-w-3xl">
                 {role.description}
               </p>
             )}
@@ -35,14 +35,14 @@ export const ExperienceSection: React.FC<{ experience: ExperienceItem }> = ({ ex
             <div className="space-y-10">
               {role.highlights && (
                 <div>
-                  <h5 className="mono text-xs uppercase tracking-widest text-[#9d9d9d] mb-4 flex items-center gap-4">
+                  <h5 className="text-sm text-muted mb-4 flex items-center gap-4">
                     Highlights
                     <span className="h-px flex-1 bg-white/5"></span>
                   </h5>
                   <ul className="space-y-4 max-w-3xl">
                     {role.highlights.map((h, i) => (
-                      <li key={i} className="flex gap-4 text-neutral-400 leading-relaxed font-light">
-                        <span className="text-blue-500 shrink-0 mt-1.5 opacity-50">•</span>
+                      <li key={i} className="flex gap-4 text-neutral-300 leading-relaxed">
+                        <span className="w-3 h-px bg-accent shrink-0 mt-3" aria-hidden="true"></span>
                         {h}
                       </li>
                     ))}
@@ -52,7 +52,7 @@ export const ExperienceSection: React.FC<{ experience: ExperienceItem }> = ({ ex
 
               {role.details && (
                 <div>
-                  <h5 className="mono text-xs uppercase tracking-widest text-[#9d9d9d] mb-6 flex items-center gap-4">
+                  <h5 className="text-sm text-muted mb-6 flex items-center gap-4">
                     Modules I worked on
                     <span className="h-px flex-1 bg-white/5"></span>
                   </h5>

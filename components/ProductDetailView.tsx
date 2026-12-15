@@ -1,261 +1,167 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { Product } from '../types';
 import { useNavigate } from "react-router-dom";
+import { LabVisual } from './LabVisual';
+import { StatusBadge, AiBadge } from './ProductLab';
 
 interface ProductDetailViewProps {
   product: Product;
 }
 
-export const ProductDetailView: React.FC<ProductDetailViewProps> = ({ product }) => {
+const Block: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => (
+  <section>
+    <h2 className="text-2xl md:text-3xl font-semibold tracking-tight">{title}</h2>
+    <div className="mt-3 mb-6 h-px w-full bg-linear-to-r from-accent/60 via-line to-transparent" aria-hidden="true"></div>
+    {children}
+  </section>
+);
 
+export const ProductDetailView: React.FC<ProductDetailViewProps> = ({ product }) => {
   const navigate = useNavigate();
 
-  const [selectedImage, setSelectedImage] = useState<string | null>(null);
+  React.useEffect(() => { window.scrollTo(0, 0); }, []);
 
-  // Handle ESC key to close modal
-  useEffect(() => {
-    const handleEsc = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setSelectedImage(null);
-      }
-    };
-
-    window.addEventListener('keydown', handleEsc);
-    return () => window.removeEventListener('keydown', handleEsc);
-  }, []);
-
-  const handleBack = () => {
-    navigate("/product-lab/");
-  };
-
-  const getStatusColor = (status: Product['status']) => {
-    switch (status) {
-      case 'Live': return 'border-green-500/30 text-green-400 bg-green-500/5';
-      case 'In Production': return 'border-purple-500/30 text-purple-400 bg-purple-500/5';
-      case 'Internal Tool': return 'border-orange-500/30 text-orange-400 bg-orange-500/5';
-      case 'MVP / In Progress': return 'border-blue-500/30 text-blue-400 bg-blue-500/5';
-      default: return 'border-neutral-500/30 text-neutral-400 bg-neutral-500/5';
+  const trackLive = () => {
+    if (window.gtag) {
+      window.gtag('event', 'project_live_view', { event_category: 'engagement', event_label: product.name || product.id, project_id: product.id });
     }
   };
 
   return (
-    <div className="max-w-5xl mx-auto py-32 px-6">
-
-      <button 
-        onClick={handleBack}
-        className="flex items-center gap-2 text-[#9d9d9d] hover:text-white transition-colors mono text-xs uppercase tracking-widest mb-12 mt-4"
+    <div className="max-w-6xl mx-auto pt-36 pb-24 px-6">
+      <a
+        href="/product-lab/"
+        onClick={(e) => { e.preventDefault(); navigate("/product-lab/"); }}
+        className="inline-flex items-center gap-2 min-h-11 text-muted hover:text-ink transition-colors mb-10"
       >
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-          <path d="M19 12H5M12 19l-7-7 7-7"/>
-        </svg>
-        Back to Hub
-      </button>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
+        Back to Product Lab
+      </a>
 
-      {/* Hero Section */}
-      <div className="flex flex-col md:flex-row gap-12 items-start mb-24">
-        <div className="w-24 h-24 rounded-3xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center shrink-0">
-          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" strokeWidth="1">
-            <path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/>
-          </svg>
-        </div>
-        <div className="flex-1">
-          <div className="flex flex-wrap items-center gap-4 mb-4">
-            <h1 className="text-5xl md:text-6xl font-bold tracking-tighter">{product.name}</h1>
-            <span className={`px-4 py-1.5 rounded-full text-xs mono uppercase tracking-[0.2em] border font-bold h-fit ${getStatusColor(product.status)}`}>
-              {product.status}
-            </span>
+      {/* Hero */}
+      <header className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-10 items-center mb-20">
+        <div>
+          <div className="flex flex-wrap items-center gap-3 mb-5">
+            <StatusBadge status={product.status} />
+            {product.aiAssisted && <AiBadge />}
+            {product.organization && <span className="text-sm text-muted">{product.organization}</span>}
           </div>
-          <p className="text-2xl text-blue-400 font-light mb-8 italic">{product.tagline}</p>
-          
-          <div className="flex flex-wrap gap-4">
+          <h1 className="text-5xl md:text-6xl font-bold tracking-tight metallic-text leading-[1.05] pb-1">{product.name}</h1>
+          <p className="mt-5 text-xl text-neutral-300 leading-relaxed max-w-[42ch]">{product.tagline}</p>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
             {product.liveLink && (
-              <a href={product.liveLink} target="_blank" rel="noopener noreferrer" className="px-8 py-4 bg-white text-black font-bold rounded-full hover:scale-105 transition-transform flex items-center gap-2"
-                onClick={() => {
-                  if (window.gtag) {
-                    window.gtag('event', 'project_live_view', {
-                      event_category: 'engagement',
-                      event_label: product.name || product.id,
-                      project_id: product.id
-                    });
-                  }
-                }}
+              <a
+                href={product.liveLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={trackLive}
+                className="inline-flex items-center gap-2 min-h-12 px-6 rounded-full bg-white text-black font-semibold hover:-translate-y-0.5 transition-transform"
               >
-                View Live
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+                {product.liveLabel ?? 'View live'}
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" /></svg>
+                <span className="sr-only">(opens in a new tab)</span>
               </a>
             )}
             {product.githubLink && (
-              <a href={product.githubLink} target="_blank" rel="noopener noreferrer" className="px-8 py-4 glass rounded-full hover:bg-white/10 transition-colors font-semibold"
-                 onClick={() => {
-                  if (window.gtag) {
-                    window.gtag('event', 'project_github_click', {
-                      event_category: 'engagement',
-                      event_label: product.name || product.id,
-                      project_id: product.id
-                    });
-                  }
-                }}
-              >
-                GitHub Repo
+              <a href={product.githubLink} target="_blank" rel="noopener noreferrer" className="glass inline-flex items-center min-h-12 px-6 rounded-full font-semibold hover:border-accent/50 transition-colors">
+                GitHub repo
               </a>
             )}
-            {product.isConfidential && (
-              <div className="px-8 py-4 glass border-blue-500/20 text-blue-400 rounded-full italic font-medium">
-                Demo available on request
-              </div>
+            {product.status === 'Launching Soon' && product.liveLink && (
+              <span className="text-sm text-muted">The demo runs with sample data until launch.</span>
             )}
           </div>
         </div>
-      </div>
+        <div className="glass rounded-[2rem] p-6 sm:p-10 grid place-items-center bg-[radial-gradient(80%_80%_at_50%_0%,rgba(59,130,246,0.18),transparent_70%)]! bg-[#050505]!">
+          <LabVisual id={product.id} />
+        </div>
+      </header>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-16">
-        <div className="lg:col-span-2 space-y-24">
-          
-          {/* Problem Solution Impact Section */}
-          <section className="space-y-12">
-            <div className="flex items-center gap-4 mb-8">
-              <h2 className="mono text-xs uppercase tracking-[0.25em] text-blue-500">Problem · Solution · Impact</h2>
-              <div className="h-px flex-1 bg-white/5"></div>
-            </div>
-            
-            <div className="grid grid-cols-1 gap-10">
-              <div className="space-y-2">
-                <span className="mono text-xs uppercase tracking-[0.3em] text-[#9d9d9d]">The Problem</span>
-                <p className="text-lg text-neutral-300 font-light leading-relaxed">{product.problemStatement}</p>
-              </div>
-              
-              <div className="space-y-2">
-                <span className="mono text-xs uppercase tracking-[0.3em] text-blue-500">The Solution</span>
-                <p className="text-lg text-neutral-300 font-light leading-relaxed">{product.solutionStatement || "Architecture designed to solve operational friction through optimized data flow."}</p>
-              </div>
+      <div className="grid lg:grid-cols-3 gap-14">
+        <div className="lg:col-span-2 space-y-16">
+          {product.purpose && (
+            <Block title="Project purpose">
+              <p className="text-lg text-neutral-300 leading-relaxed">{product.purpose}</p>
+            </Block>
+          )}
 
-              <div className="space-y-2">
-                <span className="mono text-xs uppercase tracking-[0.3em] text-green-500">The Impact</span>
-                <p className="text-lg text-neutral-300 font-light leading-relaxed">{product.impactStatement || "Significant improvement in system reliability and user workflow transparency."}</p>
+          <Block title="Case study">
+            <dl className="space-y-8">
+              <div>
+                <dt className="text-sm font-semibold text-muted mb-2">The problem</dt>
+                <dd className="text-lg text-neutral-300 leading-relaxed">{product.problemStatement}</dd>
               </div>
-            </div>
-          </section>
-
-          {/* Key Features */}
-          <section>
-            <h2 className="mono text-xs uppercase tracking-[0.25em] text-blue-500 mb-6">System Architecture</h2>
-            <div className="gap-6 flex flex-col items-start group hover:border-blue-500/30 transition-all">
-              {product.features.map((feature, i) => (
-                <div key={i} className="flex gap-6">
-                  <div className="w-2 h-2 rounded-full bg-blue-500 mt-2 shrink-0 group-hover:animate-ping"></div>
-                  <p className="text-neutral-300 leading-relaxed">{feature}</p>
+              {product.solutionStatement && (
+                <div>
+                  <dt className="text-sm font-semibold text-accent-soft mb-2">What I built</dt>
+                  <dd className="text-lg text-neutral-300 leading-relaxed">{product.solutionStatement}</dd>
                 </div>
+              )}
+              {product.impactStatement && (
+                <div>
+                  <dt className="text-sm font-semibold text-emerald-300 mb-2">Where it stands</dt>
+                  <dd className="text-lg text-neutral-300 leading-relaxed">{product.impactStatement}</dd>
+                </div>
+              )}
+            </dl>
+          </Block>
+
+          {product.scope && product.scope.length > 0 && (
+            <Block title="Scope of work">
+              <ul className="grid sm:grid-cols-2 gap-3">
+                {product.scope.map(item => (
+                  <li key={item} className="glass rounded-2xl p-4 flex gap-3 text-neutral-300 leading-relaxed">
+                    <svg className="mt-1 shrink-0 text-accent-soft" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </Block>
+          )}
+
+          <Block title="My role">
+            <p className="text-lg text-neutral-300 leading-relaxed">{product.developerContribution}</p>
+          </Block>
+        </div>
+
+        <aside className="space-y-10 lg:sticky lg:top-32 self-start">
+          <section>
+            <h2 className="text-lg font-semibold mb-4">Tech stack</h2>
+            <ul className="flex flex-wrap gap-2">
+              {product.techStack.map(tech => (
+                <li key={tech} className="px-2.5 py-1 rounded-md border border-line bg-surface text-sm mono text-neutral-300">{tech}</li>
               ))}
-            </div>
+            </ul>
           </section>
 
-          {/* Image Gallery Feature */}
-          {product.gallery && product.gallery.length > 0 && (
+          {product.features.length > 0 && (
             <section>
-              <h2 className="mono text-xs uppercase tracking-[0.25em] text-blue-500 mb-10">System Visualization</h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {product.gallery.map((img, i) => (
-                  <div 
-                    key={i} 
-                    onClick={() => setSelectedImage(img)}
-                    className="relative aspect-video glass rounded-2xl overflow-hidden cursor-pointer group border-white/5 hover:border-blue-500/30 transition-all"
-                  >
-                    <img 
-                      src={img} 
-                      alt={`${product.name} Visualization ${i + 1}`} 
-                      className={`w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 ${product.isConfidential ? 'blur-[2px] brightness-75' : ''}`} 
-                    />
-                    <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2">
-                        <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
-                      </svg>
-                    </div>
-                    {product.isConfidential && (
-                      <div className="absolute top-4 right-4 bg-black/60 backdrop-blur-md px-3 py-1 rounded-full border border-white/10 flex items-center gap-2">
-                        <div className="w-1 h-1 rounded-full bg-orange-400"></div>
-                        <span className="mono text-xs text-white/70 uppercase tracking-widest">Restricted</span>
-                      </div>
-                    )}
-                  </div>
+              <h2 className="text-lg font-semibold mb-4">Key features</h2>
+              <ul className="space-y-2.5">
+                {product.features.map(f => (
+                  <li key={f} className="flex items-start gap-3 text-neutral-300 leading-relaxed">
+                    <span className="mt-3 h-px w-3 shrink-0 bg-accent" aria-hidden="true" />
+                    {f}
+                  </li>
                 ))}
-              </div>
-              {product.isConfidential && (
-                <p className="mt-4 text-xs mono text-neutral-600 italic leading-relaxed">
-                  Note: Screenshots are partial and modified for demonstration purposes to comply with internal security protocols.
-                </p>
-              )}
+              </ul>
             </section>
           )}
 
-          {/* Developer Contribution */}
-          <section>
-            <h2 className="mono text-xs uppercase tracking-[0.25em] text-blue-500 mb-8">Role & Impact</h2>
-            <div className="glass p-10 rounded-[2.5rem] border-blue-500/10 italic text-lg font-light leading-relaxed text-neutral-300">
-              {product.developerContribution}
-            </div>
+          <section className="glass rounded-2xl p-5">
+            <h2 className="text-lg font-semibold mb-2">Status</h2>
+            <StatusBadge status={product.status} />
+            {product.liveLink && (
+              <p className="mt-3 text-muted leading-relaxed">
+                Demo:{' '}
+                <a href={product.liveLink} target="_blank" rel="noopener noreferrer" onClick={trackLive} className="text-accent-soft underline underline-offset-4 hover:text-ink break-all">
+                  {product.liveLink.replace(/^https?:\/\//, '')}
+                </a>
+              </p>
+            )}
           </section>
-        </div>
-
-        {/* Sidebar */}
-        <div className="space-y-12">
-          <section>
-            <h2 className="mono text-xs uppercase tracking-[0.25em] text-blue-500 mb-6">Tech Stack</h2>
-            <div className="flex flex-wrap gap-3">
-              {product.techStack.map(tech => (
-                <span key={tech} className="px-4 py-2 glass rounded-full text-xs mono text-neutral-400 border-white/5">{tech}</span>
-              ))}
-            </div>
-          </section>
-
-          <section>
-            <h2 className="mono text-xs uppercase tracking-[0.25em] text-blue-500 mb-6">Classification</h2>
-            <div className="glass p-6 rounded-2xl border-blue-500/20 bg-blue-500/5">
-              <div className="flex items-center gap-4 text-sm mono text-neutral-300">
-                <div className="w-1.5 h-1.5 rounded-full bg-blue-500"></div>
-                Type: {product.isConfidential ? 'Confidential Enterprise' : 'Public SaaS'}
-              </div>
-              <div className="flex items-center gap-4 text-sm mono text-neutral-300 mt-2">
-                <div className="w-1.5 h-1.5 rounded-full bg-blue-500"></div>
-                Environment: Production
-              </div>
-            </div>
-          </section>
-
-          {product.isConfidential && (
-            <div className="p-6 bg-red-500/5 rounded-2xl border border-red-500/10 text-xs text-[#9d9d9d] leading-relaxed italic mono">
-              Access restricted due to organization compliance policies. Source code and live environments are private.
-            </div>
-          )}
-        </div>
+        </aside>
       </div>
-
-      {/* Image Preview Modal */}
-      {selectedImage && (
-        <div 
-          className="fixed inset-0 z-100 flex items-center justify-center p-4 bg-black/90 backdrop-blur-xl animate-in fade-in duration-300"
-          onClick={() => setSelectedImage(null)}
-        >
-          <button 
-            className="absolute top-8 right-8 text-white/50 hover:text-white transition-colors z-100"
-            onClick={() => setSelectedImage(null)}
-          >
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M18 6L6 18M6 6l12 12"/>
-            </svg>
-          </button>
-          
-          <div 
-            className="relative max-w-7xl w-full h-full flex items-center justify-center p-4"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <img 
-              src={selectedImage} 
-              alt="System Full Preview" 
-              className="max-w-full max-h-full object-contain rounded-xl shadow-2xl border border-white/5 animate-in zoom-in-95 duration-300"
-            />
-          </div>
-        </div>
-      )}
     </div>
   );
 };

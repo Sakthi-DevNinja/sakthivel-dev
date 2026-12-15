@@ -1,9 +1,15 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Navbar } from '../components/Navbar';
 import { ProjectCard } from '../components/ProjectCard';
 import { ExperienceSection } from '../components/ExperienceSection';
 import TechnicalCapabilities from '../components/TechnicalCapabilities';
 import { SectionHeader } from '../components/SectionHeader';
+import { StrengthsBento } from '../components/StrengthsBento';
+import { TechOrbit } from '../components/TechOrbit';
+import { StatusPill } from '../components/ui/StatusPill';
+import { ButtonLink } from '../components/ui/Button';
+import { InfoChip } from '../components/ui/InfoChip';
 import {
   PERSON_NAME,
   ABOUT_TEXT,
@@ -31,7 +37,15 @@ const WHATSAPP_URL = "https://wa.me/919585909130?text=Hi%20Sakthivel,%20I%20visi
 
 const INITIAL_COUNT = 4;
 
+// Show a mix first: two confidential tools and the two public client projects.
+const FEATURED_FIRST = ['ticket-management', 'restaurant-website', 'field-service-app', 'mirabella-ministry'];
+const ORDERED_SYSTEMS = [
+  ...FEATURED_FIRST.map(id => SYSTEMS.find(s => s.id === id)).filter((s): s is typeof SYSTEMS[number] => Boolean(s)),
+  ...SYSTEMS.filter(s => !FEATURED_FIRST.includes(s.id)),
+];
+
 const Home: React.FC = () => {
+  const navigate = useNavigate();
 
   const [scrolled, setScrolled] = useState(false);
   const [expanded, setExpanded] = useState(false);
@@ -105,41 +119,69 @@ const Home: React.FC = () => {
       <main id="main" tabIndex={-1} className="grow focus:outline-none">
 
         {/* ===== Hero ===== */}
-        <section id="home" className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-black px-6">
+        <section id="home" className="relative min-h-screen flex items-center overflow-hidden px-6 pt-32 pb-16 lg:pt-28">
+          {/* faint blueprint grid, strongest behind the photo */}
+          <div
+            className="absolute inset-0 pointer-events-none [background-image:linear-gradient(var(--color-line)_1px,transparent_1px),linear-gradient(90deg,var(--color-line)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:radial-gradient(ellipse_70%_60%_at_70%_45%,#000_20%,transparent_75%)]"
+            aria-hidden="true"
+          ></div>
 
-          {/* Glow Effect absolute center */}
-          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-136 h-136 rounded-full bg-blue-800/20 blur-[140px] z-0"></div>
-
-          <div className="absolute inset-0 flex items-center justify-center pt-28 md:pt-40">
-             <img
-               src={PROFILE_IMAGE}
-               alt={`${PERSON_NAME} – Professional Portrait`}
-               fetchPriority="high"
-               className="enter-fade h-full w-auto max-h-[90vh] object-contain pointer-events-none select-none"
-               style={{
-                 maskImage: 'linear-gradient(to bottom, black 30%, transparent 80%)',
-                 WebkitMaskImage: 'linear-gradient(to bottom, black 30%, transparent 80%)'
-               }}
-             />
-          </div>
-
-          <div className="relative z-20 flex flex-col items-center text-center mt-120 md:mt-120">
-             <p className="enter-rise mb-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/60 backdrop-blur px-4 py-1.5 text-xs md:text-sm text-neutral-200">
-               <span className="w-2 h-2 rounded-full bg-emerald-400" aria-hidden="true"></span>
-               Open to new roles
-             </p>
-             <p className="enter-rise text-[#3B82F6] font-bold tracking-[0.12em] min-[380px]:tracking-[0.2em] md:tracking-[0.4em] mb-2 text-xs md:text-xl drop-shadow-lg">
-               FULL STACK DEVELOPER | FRONTEND & UI/UX
-             </p>
-             <h1 className="enter-rise text-[2.6rem] min-[360px]:text-5xl md:text-9xl lg:text-[10rem] font-bold tracking-widest leading-none uppercase select-none metallic-text whitespace-nowrap">
+          <div className="relative max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] gap-10 items-center">
+            <div>
+              <StatusPill className="enter-rise">Open to new roles</StatusPill>
+              <p className="enter-rise mt-7 mono text-sm text-accent-soft tracking-wide">Full Stack Developer · Frontend &amp; UI/UX</p>
+              <h1 className="enter-rise mt-3 text-[3.4rem] min-[400px]:text-7xl md:text-8xl lg:text-[7.4rem] font-bold leading-[0.92] tracking-[-0.045em] metallic-text pb-2">
                 {PERSON_NAME}
-             </h1>
+              </h1>
+              <p className="enter-rise mt-6 max-w-[40ch] text-lg md:text-xl text-neutral-300 leading-relaxed">
+                I design the screens and build them for real: the interface, the APIs and the database behind it.
+              </p>
+              <ul className="enter-rise mt-6 flex flex-wrap gap-2" aria-label="Experience and main skills">
+                <li className="glass rounded-lg px-2.5 py-1 mono text-sm text-white border-accent/45! bg-accent/12!">3.8 years</li>
+                {['JavaScript', 'React', 'PHP', 'MySQL', 'REST APIs', 'Figma'].map(t => (
+                  <li key={t} className="glass rounded-lg px-2.5 py-1 mono text-sm text-neutral-300">{t}</li>
+                ))}
+              </ul>
+              <div className="enter-rise mt-8 flex flex-wrap gap-3">
+                <ButtonLink href="#work">See my work</ButtonLink>
+                <ButtonLink
+                  variant="glass"
+                  href={`mailto:${EMAIL}`}
+                  onClick={() => { if (window.gtag) window.gtag('event', 'email_click', { event_category: 'contact', event_label: 'Hero Email Button' }); }}
+                >
+                  Email me
+                </ButtonLink>
+              </div>
+              <SocialMedia className="enter-rise mt-7" />
+            </div>
 
-              <p className="enter-rise text-[#9d9d9d] text-xs font-bold tracking-wider min-[380px]:tracking-widest md:tracking-[0.2em] mt-2 md:text-base">3.8 Years | JavaScript, React, PHP, MySQL, REST APIs, Figma</p>
-
-              <SocialMedia className="enter-rise justify-center mt-8" />
-
-         </div>
+            <div className="relative h-[420px] sm:h-[520px] lg:h-[min(78vh,680px)] flex items-end justify-center">
+              <div className="absolute top-[12%] w-[78%] aspect-square rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.45),transparent_65%)] blur-2xl" aria-hidden="true"></div>
+              <TechOrbit />
+              <img
+                src={PROFILE_IMAGE}
+                alt={`${PERSON_NAME}, Full Stack Developer`}
+                width={791}
+                height={1215}
+                fetchPriority="high"
+                className="enter-fade relative z-20 h-full w-auto object-contain grayscale contrast-105 [mask-image:linear-gradient(to_bottom,#000_62%,transparent_98%)]"
+              />
+              <InfoChip
+                className="enter-rise absolute z-30 left-0 lg:-left-6 top-[54%]"
+                aria-hidden="true"
+                icon={<path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z" />}
+                title="Every screen"
+                sub="sketched, built, refined"
+              />
+              <InfoChip
+                className="enter-rise absolute z-30 right-0 bottom-[12%]"
+                aria-hidden="true"
+                icon={<path d="M16 18l6-6-6-6M8 6l-6 6 6 6" />}
+                title="Built end to end"
+                sub="UI, APIs, MySQL"
+              />
+            </div>
+          </div>
         </section>
 
         {/* ===== What I bring ===== */}
@@ -147,14 +189,7 @@ const Home: React.FC = () => {
           <div className="max-w-6xl mx-auto">
             <SectionHeader title="What I bring" />
 
-            <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-5">
-                {KEY_STRENGTHS.map((strength, idx) => (
-                  <li key={idx} className="flex items-start gap-4 text-neutral-300 text-base md:text-lg font-light leading-relaxed">
-                    <span className="w-4 h-px bg-accent mt-3.5 shrink-0" aria-hidden="true"></span>
-                    {strength}
-                  </li>
-                ))}
-            </ul>
+            <StrengthsBento strengths={KEY_STRENGTHS} />
           </div>
         </section>
 
@@ -180,14 +215,14 @@ const Home: React.FC = () => {
             </p>
 
             <div className="flex flex-col gap-8">
-              {SYSTEMS
-                .slice(0, expanded ? SYSTEMS.length : INITIAL_COUNT)
-                .map(system => (
-                  <ProjectCard key={system.id} project={system} />
+              {ORDERED_SYSTEMS
+                .slice(0, expanded ? ORDERED_SYSTEMS.length : INITIAL_COUNT)
+                .map((system, idx) => (
+                  <ProjectCard key={system.id} project={system} flip={idx % 2 === 1} />
                 ))}
             </div>
 
-            {SYSTEMS.length > INITIAL_COUNT && (
+            {ORDERED_SYSTEMS.length > INITIAL_COUNT && (
               <div className="flex justify-center mt-12">
                 <button
                   type="button"
@@ -198,7 +233,7 @@ const Home: React.FC = () => {
                   }}
                   className="min-h-11 px-8 rounded-full border border-line text-sm text-ink hover:text-accent-soft hover:border-accent/50 transition-colors"
                 >
-                  {expanded ? "Show fewer projects" : `Show all ${SYSTEMS.length} projects`}
+                  {expanded ? "Show fewer projects" : `Show all ${ORDERED_SYSTEMS.length} projects`}
                 </button>
               </div>
             )}
@@ -329,9 +364,10 @@ const Home: React.FC = () => {
             <div className="glass p-8 md:p-12 rounded-[2.5rem] relative overflow-hidden border-blue-500/10 flex flex-col md:flex-row md:items-center justify-between gap-8">
               <div className="absolute top-0 left-0 w-full h-px bg-linear-to-r from-transparent via-blue-500 to-transparent" aria-hidden="true"></div>
               <div className="max-w-2xl">
-                <h3 className="text-2xl md:text-4xl font-semibold tracking-tight mb-4">My own products</h3>
+                <p className="mb-4 flex flex-wrap gap-2"><span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-sm font-semibold border bg-amber-400/12 text-amber-300 border-amber-400/30"><span className="w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse motion-reduce:animate-none" aria-hidden="true" />Launching soon</span> <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-semibold border bg-accent/12 text-accent-soft border-accent/30">AI-assisted</span></p>
+                <h3 className="text-2xl md:text-4xl font-semibold tracking-tight mb-4">District 38 Motor Gear</h3>
                 <p className="text-lg md:text-xl text-neutral-400 font-light leading-relaxed">
-                  A space for the products I design and build on my own, from idea to launch. The first ones are coming soon.
+                  An online store I designed and built end to end for a motorcycle gear dealer in Trichy. Read the case study and try the demo.
                 </p>
               </div>
               <button
@@ -344,6 +380,36 @@ const Home: React.FC = () => {
           </div>
         </section>
 
+        {/* ===== Component Library teaser ===== */}
+        <section id="library-teaser" className="py-24 px-6">
+          <div className="max-w-6xl mx-auto">
+            <SectionHeader title="Component Library" />
+
+            <div className="glass p-8 md:p-12 rounded-[2.5rem] relative overflow-hidden border-blue-500/10 flex flex-col md:flex-row md:items-center justify-between gap-8">
+              <div className="absolute top-0 left-0 w-full h-px bg-linear-to-r from-transparent via-blue-500 to-transparent" aria-hidden="true"></div>
+              <div className="max-w-2xl">
+                <h3 className="text-2xl md:text-4xl font-semibold tracking-tight mb-4">UI components I design and build</h3>
+                <p className="text-lg md:text-xl text-neutral-400 font-light leading-relaxed">
+                  Everyday UI, glassmorphism, new ideas and pieces from my own product, live and ready to try, starting with the ones behind this website.
+                </p>
+              </div>
+              <a
+                href="/components/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  if (window.gtag) {
+                    window.gtag('event', 'component_library_access', { event_category: 'engagement', event_label: 'Home teaser', value: 1 });
+                  }
+                  navigate("/components/");
+                }}
+                className="shrink-0 inline-flex items-center justify-center min-h-11 px-8 py-4 glass border-blue-500/40 text-blue-400 font-semibold rounded-full hover:bg-blue-500/20 transition-all"
+              >
+                See the library
+              </a>
+            </div>
+          </div>
+        </section>
+
         {/* ===== Education ===== */}
         <section id="education" className="py-24 px-6">
           <div className="max-w-6xl mx-auto">
@@ -352,10 +418,10 @@ const Home: React.FC = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               {EDUCATION.map((edu, idx) => (
                 <div key={idx} className="glass p-8 md:p-12 rounded-[2.5rem] group hover:border-blue-500/40 transition-all duration-500">
-                  <span className="mono text-blue-500 text-xs uppercase tracking-widest block mb-4 font-bold">{edu.period}</span>
+                  <span className="mono text-accent-soft text-sm block mb-4">{edu.period}</span>
                   <h3 className="text-2xl font-bold mb-3 group-hover:text-blue-400 transition-colors tracking-tight">{edu.degree}</h3>
-                  <p className="text-[#9d9d9d] mb-3 font-light italic text-lg">{edu.university}</p>
-                  <p className="text-lg text-[#9d9d9d] font-light italic">{edu.institution} - {edu.city}</p>
+                  <p className="text-neutral-300 mb-2 text-lg">{edu.university}</p>
+                  <p className="text-base text-muted">{edu.institution}, {edu.city}</p>
                 </div>
               ))}
             </div>
