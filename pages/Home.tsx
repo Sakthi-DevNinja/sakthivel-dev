@@ -29,7 +29,6 @@ import { SocialMedia } from "../components/SocialMedia";
 import { Footer } from "../components/Footer";
 
 const PROFILE_IMAGE = "/owner/sakthi.webp";
-const ABOUT_IMAGE = "/owner/about-sakthi.webp";
 
 const EMAIL = "iamsakthi.dev@gmail.com";
 const LINKEDIN_URL = "https://linkedin.com/in/sakthivel-dev";
@@ -269,14 +268,15 @@ const Home: React.FC = () => {
 
                <div className="absolute right-0 top-0 translate-x-1/2 -translate-y-1/2 w-[20rem] h-80 rounded-full bg-blue-800/20 blur-[140px] z-0" aria-hidden="true"></div>
 
-               <div className="relative w-full max-w-sm aspect-square rounded-4xl overflow-hidden border border-blue-500/20 bg-black shadow-2xl">
+               <div className="relative w-full max-w-sm aspect-square rounded-4xl overflow-hidden border border-blue-500/20 bg-neutral-950 bg-[radial-gradient(70%_70%_at_50%_35%,rgba(37,99,235,0.35),transparent_70%)] shadow-2xl">
+                  {/* Same cut-out photo as the hero, on a soft blue glow */}
                   <img
-                    src={ABOUT_IMAGE}
+                    src={PROFILE_IMAGE}
                     alt={PERSON_NAME}
                     loading="lazy"
-                    width={1024}
-                    height={1024}
-                    className="w-full h-full object-cover grayscale [.light_&]:grayscale-0"
+                    width={791}
+                    height={1215}
+                    className="w-full h-full object-cover object-top grayscale [.light_&]:grayscale-0"
                   />
                </div>
 
