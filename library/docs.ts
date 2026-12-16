@@ -1,0 +1,253 @@
+/**
+ * Usage notes for each Component Library entry, shown on its own page (/components/:id/).
+ * Keyed by the entry id in registry.tsx. Keep examples in sync with the real component props.
+ */
+
+export interface PropDoc {
+  name: string;
+  type: string;
+  /** Default value, or "required" */
+  default?: string;
+  note: string;
+}
+
+export interface ComponentDocs {
+  /** The import line to copy */
+  importLine: string;
+  /** A small, ready-to-paste example */
+  example: string;
+  props: PropDoc[];
+  /** Practical tips: when to use it, how to change it, accessibility */
+  tips: string[];
+}
+
+export const DOCS: Record<string, ComponentDocs> = {
+  'nav-pill': {
+    importLine: `import { Navbar } from './components/Navbar';`,
+    example: `<Navbar
+  scrolled={scrolled}
+  name="Sakthivel S"
+  onHomeClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+  onLabClick={() => navigate('/product-lab/')}
+/>`,
+    props: [
+      { name: 'scrolled', type: 'boolean', default: 'required', note: 'Makes the glass darker once the page has scrolled, so the links stay readable over content.' },
+      { name: 'name', type: 'string', default: 'required', note: 'The name shown on the left. It truncates on very small phones.' },
+      { name: 'onHomeClick', type: '() => void', default: 'required', note: 'Runs when the name is clicked, usually a scroll to the top.' },
+      { name: 'onLabClick', type: '() => void', default: 'required', note: 'Runs for the Product Lab link.' },
+    ],
+    tips: [
+      'Render it once, at the top of the page. It is fixed, so it stays in view while the page scrolls.',
+      'Edit the links array inside the file to change the menu. Each link points at a section id, like #work.',
+      'The link of the section in view lights up. Map your section ids in sectionToLink so the right link is active.',
+      'Below 1024px the links fold into a menu. It closes on Escape, on a tap outside, on a link click and on a route change.',
+      'Give each section a scroll-margin-top so a jump lands below the bar and not behind it.',
+      'The light and dark switch lives in the bar on tablets and desktops, and inside the menu on small phones.',
+    ],
+  },
+
+  'status-pill': {
+    importLine: `import { StatusPill } from './components/ui/StatusPill';`,
+    example: `<StatusPill>Open to new roles</StatusPill>`,
+    props: [
+      { name: 'children', type: 'ReactNode', default: 'required', note: 'The status text.' },
+      { name: 'className', type: 'string', default: "''", note: 'Extra classes, for example spacing.' },
+    ],
+    tips: [
+      'Keep the text to two to four words, so it reads at a glance.',
+      'The green dot means "available". For another state, change bg-emerald-400 and the ring colour in the file.',
+      'The dot is decorative and hidden from screen readers. The text carries the meaning.',
+      'Use one status pill per screen, near the top, so it does not compete with the main heading.',
+    ],
+  },
+
+  buttons: {
+    importLine: `import { ButtonLink } from './components/ui/Button';`,
+    example: `<ButtonLink href="#work">See my work</ButtonLink>
+<ButtonLink variant="glass" href="mailto:me@example.com">Email me</ButtonLink>`,
+    props: [
+      { name: 'variant', type: "'primary' | 'glass'", default: "'primary'", note: 'Primary is the solid button for the main action; glass is the quieter second action.' },
+      { name: 'href', type: 'string', default: '—', note: 'Where the link goes. All normal anchor attributes work: target, rel, onClick and more.' },
+      { name: 'className', type: 'string', default: "''", note: 'Extra classes, for example w-full on phones.' },
+    ],
+    tips: [
+      'It renders an <a>, so use it for navigation. For an action that does not change the page, like submitting a form, use a <button> with the same classes.',
+      'Use one primary button per screen. Pair it with a glass button for the second choice.',
+      'It is 48px tall, a comfortable tap size on phones.',
+      'Write the label as a verb and an object, like "See my work", not "Click here".',
+      'For a link that opens a new tab, add target="_blank" and rel="noreferrer".',
+    ],
+  },
+
+  'glass-chip': {
+    importLine: `import { InfoChip } from './components/ui/InfoChip';`,
+    example: `<InfoChip
+  icon={<path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z" />}
+  title="Every screen"
+  sub="sketched, built, refined"
+  className="absolute left-0 top-1/2"
+/>`,
+    props: [
+      { name: 'icon', type: 'ReactNode', default: 'required', note: 'The inside of a 24×24 stroke SVG: one or more <path>, <rect> or <circle> elements. The chip draws the <svg> around them.' },
+      { name: 'title', type: 'string', default: 'required', note: 'The bold first line.' },
+      { name: 'sub', type: 'string', default: 'required', note: 'The muted second line.' },
+      { name: 'className', type: 'string', default: "''", note: 'Position and spacing. Any other div attribute works too, like style or aria-hidden.' },
+    ],
+    tips: [
+      'Made to float over a photo or a visual. Position it with absolute classes from the parent.',
+      'Keep both lines short. Two to four words each reads best.',
+      'Icon paths from icon sets like Lucide or Feather fit straight in, because they use the same 24×24 grid.',
+      'If the chip only repeats what the page already says, add aria-hidden so screen readers skip it.',
+    ],
+  },
+
+  'tech-orbit': {
+    importLine: `import { TechOrbit } from './components/TechOrbit';`,
+    example: `<div className="relative w-full max-w-md h-96">
+  <TechOrbit />
+  <img src="/me.webp" alt="..." className="relative z-20 h-full mx-auto" />
+</div>`,
+    props: [],
+    tips: [
+      'It fills its parent, so give the parent position: relative and a real height.',
+      'Edit the TECH array to change the icons, and ORBITS to change the size, tilt and speed of each path.',
+      'CENTER sets the middle of the orbits as a fraction of the box. 0.33 tall sits around the head of a portrait photo.',
+      'It is decorative and hidden from screen readers. Put the meaning in real text elsewhere.',
+      'It pauses when it scrolls off screen, and stands still for people who turn on reduced motion.',
+      'Put the photo above it with a higher z-index, so the far side of each orbit passes behind.',
+    ],
+  },
+
+  'section-header': {
+    importLine: `import { SectionHeader } from './components/SectionHeader';`,
+    example: `<section id="work">
+  <SectionHeader title="Selected work" intro="Screens and systems I designed and built." />
+  {/* section content */}
+</section>`,
+    props: [
+      { name: 'title', type: 'string', default: 'required', note: 'The section heading. It renders as an <h2>.' },
+      { name: 'intro', type: 'string', default: '—', note: 'An optional one-line intro under the heading.' },
+      { name: 'className', type: 'string', default: "''", note: 'Extra classes, for example a smaller bottom margin.' },
+    ],
+    tips: [
+      'Use it as the first thing inside each section, so every section starts the same way.',
+      'It renders an <h2>. Keep the page\'s single <h1> in the hero, so the heading order stays correct.',
+      'Name the thing in the title, like "Selected work", not a slogan.',
+      'The blue line fades out to the right, so it lines up with left-aligned content.',
+    ],
+  },
+
+  'bento-tile': {
+    importLine: `import { StrengthsBento } from './components/StrengthsBento';`,
+    example: `<StrengthsBento
+  strengths={[
+    'UI/UX design and pixel-perfect implementation',
+    'Custom dashboards and reports',
+    'Mobile-first web apps and PWAs',
+  ]}
+/>`,
+    props: [
+      { name: 'strengths', type: 'string[]', default: 'required', note: 'One heading per tile. The item that mentions UI/UX becomes the large lead tile; the rest fill the smaller tiles.' },
+    ],
+    tips: [
+      'The grid has six columns on desktop: the lead tile takes half the width, the next two take half each, and the rest take a third.',
+      'Each small tile picks an icon from words in its text (dashboard, OTP, mobile, ticket). Edit pickIcon to change the matching.',
+      'Change the story and the Sketch → HTML → Style → Review → Live steps inside the file to tell your own process.',
+      'Tiles lift slightly on hover. They are not links, so do not add a pointer cursor.',
+      'On phones the tiles stack in one column.',
+    ],
+  },
+
+  'social-icons': {
+    importLine: `import { SocialMedia } from './components/SocialMedia';`,
+    example: `<SocialMedia className="justify-center" />`,
+    props: [
+      { name: 'className', type: 'string', default: '—', note: 'Extra classes for the row, for example justify-center.' },
+    ],
+    tips: [
+      'Change the href of each link to your own profiles. Remove the ones you do not use.',
+      'Every button has an aria-label, because the icons have no visible text. Keep it when you add a new one.',
+      'Links open in a new tab with rel="noreferrer".',
+      'Each button is 44px, the smallest comfortable tap size. Keep at least 12px between them.',
+    ],
+  },
+
+  'phone-mockup': {
+    importLine: `import { Phone } from './components/ui/DeviceFrames';`,
+    example: `<Phone>
+  <div className="p-4">
+    <p className="font-semibold">My jobs</p>
+    {/* your screen: plain HTML and Tailwind */}
+  </div>
+</Phone>`,
+    props: [
+      { name: 'children', type: 'ReactNode', default: 'required', note: 'The screen content, drawn inside the phone below the status bar.' },
+      { name: 'className', type: 'string', default: "''", note: 'Extra classes, for example a rotation or a different width.' },
+    ],
+    tips: [
+      'Build the screen in HTML instead of using a screenshot. It stays sharp at any size and keeps client data private.',
+      'The phone keeps real proportions (9:19). Change w-64 sm:w-72 for a bigger or smaller phone.',
+      'The keep-dark class keeps the screen dark in the light theme too, like a real app.',
+      'Use short, realistic sample data. Never put real customer names or numbers in a mockup.',
+      'The same file exports Browser for desktop screens.',
+    ],
+  },
+
+  'browser-mockup': {
+    importLine: `import { Browser } from './components/ui/DeviceFrames';`,
+    example: `<Browser>
+  <div className="p-4 grid grid-cols-3 gap-2">
+    {/* your screen: plain HTML and Tailwind */}
+  </div>
+</Browser>`,
+    props: [
+      { name: 'children', type: 'ReactNode', default: 'required', note: 'The page content, drawn under the window bar.' },
+    ],
+    tips: [
+      'Show one clear idea per mockup, like a board or a report, not a whole crowded app.',
+      'It grows to max-w-lg. Wrap it in a smaller box if you need it narrower.',
+      'Small text inside a mockup is decorative. Put the real explanation next to it as page text.',
+      'The keep-dark class keeps it a dark app window in the light theme too.',
+      'The same file exports Phone for mobile screens.',
+    ],
+  },
+
+  'features-disclosure': {
+    importLine: `import { FeaturesDisclosure } from './components/ui/FeaturesDisclosure';`,
+    example: `<FeaturesDisclosure
+  features={[
+    'Drag-and-drop ticket board',
+    'Status changes with history',
+  ]}
+/>`,
+    props: [
+      { name: 'features', type: 'string[]', default: 'required', note: 'The list items. The count is shown in the toggle, like "Features (3)".' },
+      { name: 'className', type: 'string', default: "''", note: 'Extra classes for the wrapper.' },
+    ],
+    tips: [
+      'It uses the native <details> element: it opens with a click, Enter or Space, and screen readers announce it, with no JavaScript.',
+      'Use it to keep long lists out of the way on cards. Show the most important point in normal text above it.',
+      'The arrow turns when it opens. The named group (group/f) keeps it from clashing with other group classes.',
+      'Browser find (Ctrl + F) can open it to show a match in Chrome.',
+    ],
+  },
+
+  'tech-tags': {
+    importLine: `import { TechTags } from './components/ui/TechTags';`,
+    example: `<TechTags items={['React', 'TypeScript', 'NestJS', 'PostgreSQL']} />`,
+    props: [
+      { name: 'items', type: 'string[]', default: 'required', note: 'One tag per technology, shown in the given order.' },
+      { name: 'className', type: 'string', default: "''", note: 'Extra classes, for example a top margin.' },
+    ],
+    tips: [
+      'Put the main language or framework first. People read the first two or three tags.',
+      'It renders a list with aria-label "Technologies", so screen readers announce how many there are.',
+      'Write names the way the tool writes them: TypeScript, PostgreSQL, Node.js.',
+      'Tags wrap onto new lines on small screens, so long lists stay inside the card.',
+    ],
+  },
+};
+
+/** Shown on every component page */
+export const SETUP_NOTE =
+  'These components are React and TypeScript, styled with Tailwind CSS v4. They use a few design tokens from index.css: text-ink, text-muted, border-line, bg-surface, the accent colours and the .glass utility. Copy those tokens along with the component.';

@@ -47,7 +47,7 @@ export interface LibraryEntry {
   description: string;
   /** Live, interactive preview of the component */
   preview: React.ReactNode;
-  /** Full source files shown under "Show code" */
+  /** Full source files shown on the component page (/components/:id/) */
   files?: { path: string; source: string }[];
   /** "Used in real work" or "Experiment" */
   usage: 'real-work' | 'experiment';

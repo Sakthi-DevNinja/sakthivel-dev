@@ -7,6 +7,7 @@ import Home from "./pages/Home";
 const ProductLabPage = lazy(() => import("./pages/ProductLabPage"));
 const ProductDetailPage = lazy(() => import("./pages/ProductDetailPage"));
 const ComponentLibraryPage = lazy(() => import("./pages/ComponentLibraryPage"));
+const ComponentDetailPage = lazy(() => import("./pages/ComponentDetailPage"));
 
 const App: React.FC = () => {
   return (
@@ -24,6 +25,7 @@ const App: React.FC = () => {
 
       {/* Component Library */}
       <Route path="/components/" element={<ComponentLibraryPage />} />
+      <Route path="/components/:id" element={<ComponentDetailPage />} />
      
     </Routes>
     </Suspense>

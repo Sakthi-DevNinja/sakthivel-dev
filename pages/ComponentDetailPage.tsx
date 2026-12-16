@@ -1,0 +1,211 @@
+import React from "react";
+import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
+import { PERSON_NAME } from "../constants";
+import { Navbar } from "../components/Navbar";
+import { Footer } from "../components/Footer";
+import { usePageMeta } from "../components/usePageMeta";
+import { LIBRARY, LIBRARY_GROUPS } from "../library/registry";
+import { DOCS, SETUP_NOTE } from "../library/docs";
+import { CodeBlock } from "../library/CodeBlock";
+
+const formatDate = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+
+const SectionTitle: React.FC<{ id: string; children: React.ReactNode }> = ({ id, children }) => (
+  <h2 id={id} className="scroll-mt-28 text-2xl md:text-3xl font-semibold tracking-tight mb-5">{children}</h2>
+);
+
+/** One component: live preview, how to use it, props, tips and its full source. */
+const ComponentDetailPage: React.FC = () => {
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const entry = LIBRARY.find(e => e.id === id);
+  const docs = entry ? DOCS[entry.id] : undefined;
+
+  usePageMeta({
+    title: entry ? `${entry.name}: code and usage | Sakthivel S` : "Component Library | Sakthivel S",
+    description: entry ? `${entry.description} Live preview, props, usage tips and the full React and Tailwind source.` : "",
+    path: entry ? `/components/${entry.id}/` : "/components/",
+  });
+
+  React.useEffect(() => { window.scrollTo(0, 0); }, [id]);
+
+  if (!entry) return <Navigate to="/components/" replace />;
+
+  const group = LIBRARY_GROUPS.find(g => g.id === entry.group)!;
+  const siblings = LIBRARY.filter(e => e.group === entry.group);
+  const at = siblings.findIndex(e => e.id === entry.id);
+  const prev = siblings[at - 1];
+  const next = siblings[at + 1];
+
+  const toc = [
+    { id: "preview", label: "Preview" },
+    docs && { id: "usage", label: "How to use" },
+    docs && docs.props.length > 0 && { id: "props", label: "Props" },
+    docs && { id: "tips", label: "Tips" },
+    entry.files?.length && { id: "source", label: "Full source" },
+  ].filter(Boolean) as { id: string; label: string }[];
+
+  return (
+    <div className="relative z-10 min-h-screen flex flex-col bg-black">
+      <Navbar
+        scrolled={true}
+        name={PERSON_NAME}
+        onHomeClick={() => navigate("/")}
+        onLabClick={() => { window.location.href = "/product-lab/"; }}
+      />
+
+      <main id="main" className="w-full max-w-6xl mx-auto pt-36 md:pt-40 pb-24 px-6 grow">
+        <Link
+          to={`/components/#${entry.group}`}
+          className="inline-flex items-center gap-2 min-h-11 text-sm text-muted hover:text-ink transition-colors mb-6"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+          {group.name}
+        </Link>
+
+        <header className="max-w-3xl mb-10">
+          <p className="mono text-accent-soft text-sm mb-4">Component Library</p>
+          <h1 className="text-4xl md:text-6xl font-bold tracking-tight metallic-text leading-[1.05] mb-5">{entry.name}</h1>
+          <p className="text-lg md:text-xl text-muted leading-relaxed">{entry.description}</p>
+          <p className="text-sm text-muted mt-4">
+            {entry.usage === "real-work" ? "Used in real work" : "Experiment"} · {entry.updated ? "Updated" : "Added"} {formatDate(entry.updated ?? entry.added)}
+          </p>
+        </header>
+
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_13rem] lg:gap-14 items-start">
+          <div className="min-w-0 space-y-16">
+
+            {/* Live preview */}
+            <section aria-labelledby="preview">
+              <SectionTitle id="preview">Preview</SectionTitle>
+              <div className={`glass rounded-3xl min-h-64 grid place-items-center p-6 sm:p-10 bg-[radial-gradient(70%_80%_at_50%_0%,rgba(59,130,246,0.14),transparent_70%)] ${entry.overflowVisible ? "relative z-10" : "overflow-hidden"}`}>
+                {entry.preview}
+              </div>
+            </section>
+
+            {docs && (
+              <section aria-labelledby="usage">
+                <SectionTitle id="usage">How to use</SectionTitle>
+                <div className="glass rounded-2xl p-5 mb-6 flex gap-3 text-muted leading-relaxed">
+                  <svg className="shrink-0 mt-1 text-accent-soft" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4M12 8h.01" /></svg>
+                  <p><b className="text-ink font-semibold">Before you start. </b>{SETUP_NOTE}</p>
+                </div>
+                <ol className="space-y-6">
+                  <li>
+                    <h3 className="font-semibold mb-3">1. Import it</h3>
+                    <CodeBlock path="Import" source={docs.importLine} />
+                  </li>
+                  <li>
+                    <h3 className="font-semibold mb-3">2. Use it</h3>
+                    <CodeBlock path="Example" source={docs.example} />
+                  </li>
+                </ol>
+              </section>
+            )}
+
+            {docs && docs.props.length > 0 && (
+              <section aria-labelledby="props">
+                <SectionTitle id="props">Props</SectionTitle>
+                {/* Phones: one card per prop */}
+                <ul className="md:hidden space-y-3">
+                  {docs.props.map(p => (
+                    <li key={p.name} className="glass rounded-2xl p-4">
+                      <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                        <span className="mono text-accent-soft">{p.name}</span>
+                        <span className="mono text-sm text-neutral-300">{p.type}</span>
+                      </p>
+                      <p className="mono text-xs text-muted mt-1">Default: {p.default ?? "—"}</p>
+                      <p className="text-sm text-muted leading-relaxed mt-2">{p.note}</p>
+                    </li>
+                  ))}
+                </ul>
+                <div className="hidden md:block glass rounded-2xl overflow-x-auto">
+                  <table className="w-full min-w-[36rem] text-left text-sm">
+                    <thead className="text-muted border-b border-line">
+                      <tr>
+                        <th scope="col" className="px-5 py-3 font-semibold">Prop</th>
+                        <th scope="col" className="px-5 py-3 font-semibold">Type</th>
+                        <th scope="col" className="px-5 py-3 font-semibold">Default</th>
+                        <th scope="col" className="px-5 py-3 font-semibold">What it does</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {docs.props.map(p => (
+                        <tr key={p.name} className="border-b border-line last:border-0 align-top">
+                          <td className="px-5 py-4 mono text-accent-soft whitespace-nowrap">{p.name}</td>
+                          <td className="px-5 py-4 mono text-neutral-300 whitespace-nowrap">{p.type}</td>
+                          <td className="px-5 py-4 mono text-muted whitespace-nowrap">{p.default ?? "—"}</td>
+                          <td className="px-5 py-4 text-muted leading-relaxed">{p.note}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            )}
+
+            {docs && (
+              <section aria-labelledby="tips">
+                <SectionTitle id="tips">Tips</SectionTitle>
+                <ul className="space-y-3">
+                  {docs.tips.map(t => (
+                    <li key={t} className="flex gap-3 text-muted leading-relaxed">
+                      <svg className="shrink-0 mt-1 text-accent-soft" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
+                      <span>{t}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
+            {entry.files && entry.files.length > 0 && (
+              <section aria-labelledby="source">
+                <SectionTitle id="source">Full source</SectionTitle>
+                <p className="text-muted mb-5">The exact file this website uses, read straight from the project.</p>
+                <div className="space-y-4">
+                  {entry.files.map(f => <CodeBlock key={f.path} path={f.path} source={f.source} />)}
+                </div>
+              </section>
+            )}
+
+            {/* Previous / next in the same category */}
+            {(prev || next) && (
+              <nav aria-label="More components" className="grid gap-4 sm:grid-cols-2 pt-4">
+                {prev ? (
+                  <Link to={`/components/${prev.id}/`} className="glass rounded-2xl p-5 min-h-11 hover:-translate-y-0.5 hover:border-accent/40 transition-[translate,border-color]">
+                    <span className="block text-sm text-muted mb-1">Previous</span>
+                    <span className="font-semibold">{prev.name}</span>
+                  </Link>
+                ) : <span className="hidden sm:block" />}
+                {next && (
+                  <Link to={`/components/${next.id}/`} className="glass rounded-2xl p-5 min-h-11 text-right hover:-translate-y-0.5 hover:border-accent/40 transition-[translate,border-color]">
+                    <span className="block text-sm text-muted mb-1">Next</span>
+                    <span className="font-semibold">{next.name}</span>
+                  </Link>
+                )}
+              </nav>
+            )}
+          </div>
+
+          {/* On this page (desktop) */}
+          <aside className="hidden lg:block sticky top-32" aria-label="On this page">
+            <p className="text-sm font-semibold mb-3">On this page</p>
+            <ul className="space-y-1 border-l border-line">
+              {toc.map(t => (
+                <li key={t.id}>
+                  <a href={`#${t.id}`} className="block -ml-px border-l border-transparent hover:border-accent pl-4 py-1.5 text-sm text-muted hover:text-ink transition-colors">
+                    {t.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </aside>
+        </div>
+      </main>
+
+      <Footer />
+    </div>
+  );
+};
+
+export default ComponentDetailPage;
