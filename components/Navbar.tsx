@@ -17,12 +17,21 @@ export const Navbar: React.FC<NavbarProps> = ({ scrolled, name, onHomeClick, onL
   const [activeSection, setActiveSection] = React.useState<string>('');
   const [menuOpen, setMenuOpen] = React.useState(false);
 
-  // Close the mobile menu on Escape or when the route changes
+  const navRef = React.useRef<HTMLElement>(null);
+
+  // Close the mobile menu on Escape, on a tap or click outside the navbar, or when the route changes
   React.useEffect(() => {
     if (!menuOpen) return;
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setMenuOpen(false); };
+    const onOutside = (e: PointerEvent) => {
+      if (navRef.current && !navRef.current.contains(e.target as Node)) setMenuOpen(false);
+    };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    document.addEventListener('pointerdown', onOutside);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.removeEventListener('pointerdown', onOutside);
+    };
   }, [menuOpen]);
 
   React.useEffect(() => { setMenuOpen(false); }, [location.pathname]);
@@ -123,7 +132,7 @@ export const Navbar: React.FC<NavbarProps> = ({ scrolled, name, onHomeClick, onL
   };
 
   return (
-    <nav aria-label="Main" className="fixed top-5 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-6xl">
+    <nav ref={navRef} aria-label="Main" className="fixed top-5 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-6xl">
       
       <div className={`glass rounded-full flex items-center justify-between gap-1.5 min-[360px]:gap-3 pl-4 min-[360px]:pl-5 pr-2 py-2 shadow-2xl transition-colors duration-500 ${scrolled ? 'bg-black/70!' : 'bg-black/45!'}`}>
         
