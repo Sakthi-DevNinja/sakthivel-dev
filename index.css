@@ -17,7 +17,7 @@
 @layer utilities {
   .glass {
     border: 1px solid var(--color-line);
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+    box-shadow: var(--glass-shadow, 0 8px 32px 0 rgba(0, 0, 0, 0.8));
     background: var(--color-surface);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
@@ -90,4 +90,91 @@ section[id] {
 .enter-rise {
   animation: enter-rise 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
   animation-delay: 250ms;
+}
+
+/* ===== Light theme: the site stays dark by default; the navbar switch adds .light to <html> =====
+   Tailwind draws white, black and the greys from these variables, so flipping them here
+   turns every bg-black / text-white / text-neutral-300 into its light-page twin. */
+html.light {
+  color-scheme: light;
+  --color-ink: #0b0f17;
+  --color-muted: #4b5563;
+  --color-line: rgb(12 20 33 / 0.1);
+  --color-surface: rgb(255 255 255 / 0.72);
+  --color-accent: #2563eb;
+  --color-accent-soft: #1d4ed8;
+
+  --color-white: #0b0f17;
+  --color-black: #f4f6f9;
+  --color-neutral-50: oklch(20.5% 0 0);
+  --color-neutral-100: oklch(26.9% 0 0);
+  --color-neutral-200: oklch(30% 0 0);
+  --color-neutral-300: oklch(37% 0 0);
+  --color-neutral-400: oklch(45% 0 0);
+  --color-neutral-500: oklch(52% 0 0);
+  --color-neutral-600: oklch(70.8% 0 0);
+  --color-neutral-700: oklch(85% 0 0);
+  --color-neutral-800: oklch(90% 0 0);
+  --color-neutral-900: oklch(95% 0 0);
+  --color-neutral-950: oklch(98.5% 0 0);
+
+  --glass-shadow: 0 1px 2px rgb(15 23 42 / 0.05), 0 16px 40px -18px rgb(15 23 42 / 0.22);
+  --metal: linear-gradient(180deg, #0b0f17 35%, #5b6475 100%);
+  --metal-shadow: none;
+  --scroll-track: #eef1f5;
+  --scroll-thumb: #c7cdd6;
+
+  /* Pale tints read on black but fade on white: darker shades of the same hues */
+  --color-blue-300: #1d4ed8;
+  --color-blue-400: #1d4ed8;
+  --color-blue-500: #2563eb;
+  --color-sky-400: #0369a1;
+  --color-emerald-300: #047857;
+  --color-emerald-400: #047857;
+  --color-amber-300: #92400e;
+  --color-orange-400: #c2410c;
+}
+
+/* Smooth colour change when the switch is pressed (not on first paint) */
+html.theme-anim,
+html.theme-anim * {
+  transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease !important;
+}
+
+/* Keeps a colour fixed in both themes: white text on the blue accent, brand icons, code */
+.fixed-white { color: #fff !important; }
+
+/* Device mockups and code stay a dark screen in both themes, like a real app window */
+html.light .keep-dark {
+  color-scheme: dark;
+  --color-ink: #ffffff;
+  --color-muted: #a3a3a3;
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-surface: rgb(255 255 255 / 0.03);
+  --color-accent: #3b82f6;
+  --color-accent-soft: #60a5fa;
+  --color-white: #fff;
+  --color-black: #000;
+  --color-neutral-50: oklch(98.5% 0 0);
+  --color-neutral-100: oklch(97% 0 0);
+  --color-neutral-200: oklch(92.2% 0 0);
+  --color-neutral-300: oklch(87% 0 0);
+  --color-neutral-400: oklch(70.8% 0 0);
+  --color-neutral-500: oklch(55.6% 0 0);
+  --color-neutral-600: oklch(43.9% 0 0);
+  --color-neutral-700: oklch(37.1% 0 0);
+  --color-neutral-800: oklch(26.9% 0 0);
+  --color-neutral-900: oklch(20.5% 0 0);
+  --color-neutral-950: oklch(14.5% 0 0);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+
+  --color-blue-300: oklch(80.9% 0.105 251.813);
+  --color-blue-400: oklch(70.7% 0.165 254.624);
+  --color-blue-500: oklch(62.3% 0.214 259.815);
+  --color-sky-400: oklch(74.6% 0.16 232.661);
+  --color-emerald-300: oklch(84.5% 0.143 164.978);
+  --color-emerald-400: oklch(76.5% 0.177 163.223);
+  --color-amber-300: oklch(87.9% 0.169 91.605);
+  --color-orange-400: oklch(75% 0.183 55.934);
+  color: #fff;
 }

@@ -146,8 +146,8 @@ const ComponentLibraryPage: React.FC = () => {
               UI components I design and build
             </h1>
             <p className="text-lg md:text-xl text-muted leading-relaxed">
-              A growing set of components: the ones behind this website, everyday UI, glassmorphism, new ideas, and pieces
-              from my own product. Pick a category, try each one live, and open its full code.
+              A growing set of components: the ones behind this website, everyday UI, glassmorphism and
+              new ideas. Pick a category, try each one live, and open its full code.
             </p>
           </header>
 

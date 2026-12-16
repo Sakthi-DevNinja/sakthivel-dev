@@ -37,7 +37,7 @@ const ProductLabPage: React.FC = () => {
               Products I design and build
             </h1>
             <p className="text-lg md:text-xl text-muted leading-relaxed">
-              Products and client builds I take from idea to launch on my own: the design, the frontend, the backend and everything in between.
+              Client builds I take from idea to launch: the design, the frontend, the backend and everything in between.
             </p>
           </header>
 
@@ -46,7 +46,7 @@ const ProductLabPage: React.FC = () => {
               <span className="mono text-blue-500 text-xs uppercase tracking-[0.3em] block mb-6">Coming Soon</span>
               <h3 className="text-3xl md:text-5xl font-bold tracking-tight mb-6">Products in the making</h3>
               <p className="text-lg text-neutral-400 font-light leading-relaxed mb-10">
-                I'm currently building my own products. They will be showcased here soon.
+                New builds will be showcased here soon.
                 Meanwhile, explore my client and ERP work on the home page.
               </p>
               <a href="/#work" className="px-10 py-4 bg-white text-black font-bold rounded-full hover:scale-105 transition-all inline-block">

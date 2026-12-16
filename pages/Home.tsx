@@ -396,7 +396,7 @@ const Home: React.FC = () => {
               <div className="max-w-2xl">
                 <h3 className="text-2xl md:text-4xl font-semibold tracking-tight mb-4">UI components I design and build</h3>
                 <p className="text-lg md:text-xl text-neutral-400 font-light leading-relaxed">
-                  Everyday UI, glassmorphism, new ideas and pieces from my own product, live and ready to try, starting with the ones behind this website.
+                  Everyday UI, glassmorphism and new ideas, live and ready to try, starting with the ones behind this website.
                 </p>
               </div>
               <a

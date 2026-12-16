@@ -39,35 +39,10 @@ const StoreMockup = () => (
   </Browser>
 );
 
-/* Unnamed project: an abstract locked panel that says nothing about what the product is */
-const UnderWraps = () => (
-  <div className="relative w-full max-w-lg aspect-[16/10] rounded-xl border border-neutral-800 bg-[#0b0b0b] overflow-hidden">
-    <div className="absolute inset-0 blur-2xl opacity-70" aria-hidden="true">
-      <span className="absolute -left-10 top-6 w-48 h-48 rounded-full bg-blue-600/50" />
-      <span className="absolute right-0 bottom-0 w-56 h-40 rounded-full bg-sky-400/30" />
-      <span className="absolute left-1/3 top-1/2 w-32 h-32 rounded-full bg-white/10" />
-    </div>
-    <div className="absolute inset-0 [background-image:linear-gradient(var(--color-line)_1px,transparent_1px),linear-gradient(90deg,var(--color-line)_1px,transparent_1px)] [background-size:28px_28px]" aria-hidden="true" />
-    <div className="absolute inset-0 grid place-items-center">
-      <div className="glass bg-black/70! rounded-2xl px-5 py-4 flex items-center gap-3 shadow-2xl">
-        <span className="w-10 h-10 rounded-xl grid place-items-center bg-white/10 text-white">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 018 0v4" /></svg>
-        </span>
-        <span>
-          <b className="block text-white">Under wraps</b>
-          <span className="text-sm text-muted">Revealed at launch</span>
-        </span>
-      </div>
-    </div>
-  </div>
-);
-
 export const LabVisual: React.FC<{ id: string }> = ({ id }) => {
   switch (id) {
     case 'district-38':
       return <StoreMockup />;
-    case 'unnamed':
-      return <UnderWraps />;
     default:
       return null;
   }

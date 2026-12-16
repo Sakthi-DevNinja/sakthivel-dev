@@ -3,7 +3,7 @@ import React from 'react';
 /** Coded device frames for showing screens: a phone with notch, status bar and home bar, and a browser window. */
 
 export const Phone: React.FC<{ children: React.ReactNode; className?: string }> = ({ children, className = '' }) => (
-  <div className={`w-64 sm:w-72 aspect-[9/19] rounded-[2.8rem] p-2.5 bg-neutral-900 border border-neutral-700/70 shadow-[0_40px_80px_-30px_rgba(37,99,235,0.55)] ${className}`}>
+  <div className={`keep-dark w-64 sm:w-72 aspect-[9/19] rounded-[2.8rem] p-2.5 bg-neutral-900 border border-neutral-700/70 shadow-[0_40px_80px_-30px_rgba(37,99,235,0.55)] ${className}`}>
     <div className="relative h-full rounded-[2.2rem] bg-[#0b0b0b] border border-neutral-800 overflow-hidden text-[0.8125rem] flex flex-col">
       <div className="flex items-center justify-between px-6 pt-3 pb-2 text-xs text-neutral-300" aria-hidden="true">
         <span className="font-semibold">9:41</span>
@@ -20,7 +20,7 @@ export const Phone: React.FC<{ children: React.ReactNode; className?: string }> 
 );
 
 export const Browser: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <div className="w-full max-w-lg rounded-xl bg-[#0b0b0b] border border-neutral-800 overflow-hidden shadow-[0_40px_80px_-30px_rgba(37,99,235,0.55)] text-xs">
+  <div className="keep-dark w-full max-w-lg rounded-xl bg-[#0b0b0b] border border-neutral-800 overflow-hidden shadow-[0_40px_80px_-30px_rgba(37,99,235,0.55)] text-xs">
     <div className="flex gap-1.5 px-3 py-2.5 border-b border-neutral-800" aria-hidden="true">
       <i className="w-2.5 h-2.5 rounded-full bg-neutral-700" /><i className="w-2.5 h-2.5 rounded-full bg-neutral-700" /><i className="w-2.5 h-2.5 rounded-full bg-neutral-700" />
     </div>

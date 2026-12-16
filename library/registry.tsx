@@ -31,14 +31,13 @@ import techTagsSrc from '../components/ui/TechTags.tsx?raw';
  * A group with no entries is listed under "Coming next".
  */
 
-export type LibraryGroup = 'portfolio' | 'core' | 'glass' | 'experimental' | 'product';
+export type LibraryGroup = 'portfolio' | 'core' | 'glass' | 'experimental';
 
 export const LIBRARY_GROUPS: { id: LibraryGroup; name: string; about: string }[] = [
   { id: 'portfolio', name: 'Portfolio components', about: 'The components I designed and built for this website.' },
   { id: 'core', name: 'Core', about: 'Everyday building blocks: buttons, inputs, cards, tabs and dialogs.' },
   { id: 'glass', name: 'Glass', about: 'Glassmorphism components with blur, depth and soft light.' },
   { id: 'experimental', name: 'Experimental', about: 'New kinds of components I am trying out.' },
-  { id: 'product', name: 'From my product', about: 'Components I designed and built for my own product.' },
 ];
 
 export interface LibraryEntry {

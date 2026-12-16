@@ -162,7 +162,7 @@ const Restaurant = () => (
         </div>
       </div>
     </Browser>
-    <div className="absolute -right-2 sm:-right-6 -bottom-2 sm:-bottom-8 w-52 rounded-xl bg-[#0b0b0b] border border-blue-500/40 shadow-2xl shadow-black/60 p-3 text-xs">
+    <div className="absolute -right-2 sm:-right-6 -bottom-2 sm:-bottom-8 keep-dark w-52 rounded-xl bg-[#0b0b0b] border border-blue-500/40 shadow-2xl shadow-black/60 p-3 text-xs">
       <p className="text-neutral-400 mb-2">Menu admin · Daily specials</p>
       {[['Margherita pizza', '$12.99'], ['Baked ziti', '$14.50'], ['Tiramisu', '$6.99']].map(([n, pr], i) => (
         <div key={n} className={`flex items-center gap-2 rounded-md px-2 py-1.5 mb-1 ${i === 1 ? 'bg-blue-500/15 border border-blue-500/40' : 'bg-neutral-900'}`}>

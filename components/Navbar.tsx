@@ -1,5 +1,6 @@
 import React from 'react';
 import { useLocation, useNavigate } from "react-router-dom";
+import { ThemeToggle } from './ui/ThemeToggle';
 
 interface NavbarProps {
   scrolled: boolean;
@@ -147,6 +148,8 @@ export const Navbar: React.FC<NavbarProps> = ({ scrolled, name, onHomeClick, onL
           ))}
         </div>
 
+        <ThemeToggle className="hidden sm:grid ml-auto lg:ml-0" />
+
         <a
           href="#contact"
           onClick={(e) => {
@@ -156,7 +159,7 @@ export const Navbar: React.FC<NavbarProps> = ({ scrolled, name, onHomeClick, onL
               navigate("/#contact");
             }
           }}
-          className="inline-flex items-center min-h-11 px-4 min-[360px]:px-5 rounded-full bg-accent text-white font-semibold text-[0.95rem] hover:brightness-110 transition-[filter] shrink-0 ml-auto lg:ml-0"
+          className="inline-flex items-center min-h-11 px-4 min-[360px]:px-5 rounded-full bg-accent fixed-white font-semibold text-[0.95rem] hover:brightness-110 transition-[filter] shrink-0 ml-auto sm:ml-0"
         >
           Connect
         </a>
@@ -195,6 +198,9 @@ export const Navbar: React.FC<NavbarProps> = ({ scrolled, name, onHomeClick, onL
             {link.label}
           </a>
         ))}
+        <div className="sm:hidden border-t border-line mt-2 pt-2">
+          <ThemeToggle withLabel tabIndex={menuOpen ? 0 : -1} />
+        </div>
       </div>
 
     </nav>

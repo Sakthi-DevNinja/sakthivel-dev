@@ -83,25 +83,8 @@ export const KEY_STRENGTHS = [
 
 export const CONFIDENTIAL_NOTICE = "Most of the work shown here was built for B2B clients of a product-based company. Due to client confidentiality, internal product names, screenshots and source code are not shared publicly.";
 
-// Product Lab: products and client builds I design and build on my own.
+// Product Lab: client builds I design and build end to end.
 export const PRODUCTS: Product[] = [
-  {
-    // My own product. Name and details stay private until launch: keep this tile vague on purpose.
-    id: "unnamed",
-    name: "Unnamed project",
-    tagline: "Something new I am building on my own.",
-    organization: "My own product",
-    status: "Under Wraps",
-    teaser: true,
-    aiAssisted: true,
-    description:
-      "Designed and built end to end by me. What it is, the name and the screens stay under wraps until launch.",
-    problemStatement: "",
-    features: [],
-    developerContribution: "",
-    techStack: [],
-    isConfidential: true,
-  },
   {
     id: "district-38",
     name: "District 38 Motor Gear",

@@ -72,7 +72,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({ product })
             )}
           </div>
         </div>
-        <div className="glass rounded-[2rem] p-6 sm:p-10 grid place-items-center bg-[radial-gradient(80%_80%_at_50%_0%,rgba(59,130,246,0.18),transparent_70%)]! bg-[#050505]!">
+        <div className="glass rounded-[2rem] p-6 sm:p-10 grid place-items-center bg-[radial-gradient(80%_80%_at_50%_0%,rgba(59,130,246,0.18),transparent_70%)]! bg-neutral-950!">
           <LabVisual id={product.id} />
         </div>
       </header>

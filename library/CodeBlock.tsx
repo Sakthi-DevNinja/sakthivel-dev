@@ -42,7 +42,7 @@ export const CodeBlock: React.FC<{ path: string; source: string }> = ({ path, so
   };
 
   return (
-    <figure className="min-w-0 max-w-full rounded-2xl border border-line bg-[#07090d] overflow-hidden">
+    <figure className="keep-dark min-w-0 max-w-full rounded-2xl border border-line bg-[#07090d] overflow-hidden">
       <figcaption className="flex items-center justify-between gap-3 pl-4 pr-2 py-1.5 border-b border-line">
         <span className="mono text-sm text-neutral-300 truncate">{path}</span>
         <span className="flex items-center gap-3 shrink-0">

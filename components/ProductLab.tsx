@@ -47,7 +47,7 @@ export const ProductLab: React.FC<ProductLabProps> = ({ products, onSelectProduc
           key={product.id}
           className="glass rounded-[2rem] overflow-hidden grid lg:grid-cols-2 transition-[translate,border-color] duration-300 hover:-translate-y-0.5 hover:border-accent/35"
         >
-          <div className="p-6 sm:p-10 grid place-items-center bg-[radial-gradient(80%_80%_at_50%_0%,rgba(59,130,246,0.18),transparent_70%)] bg-[#050505]">
+          <div className="p-6 sm:p-10 grid place-items-center bg-[radial-gradient(80%_80%_at_50%_0%,rgba(59,130,246,0.18),transparent_70%)] bg-neutral-950">
             <LabVisual id={product.id} />
           </div>
 
