@@ -170,7 +170,7 @@ const Home: React.FC = () => {
                 width={791}
                 height={1215}
                 fetchPriority="high"
-                className="enter-fade relative z-20 h-full w-auto object-contain grayscale contrast-105 [mask-image:linear-gradient(to_bottom,#000_62%,transparent_98%)]"
+                className="enter-fade relative z-20 h-full w-auto object-contain grayscale contrast-105 [.light_&]:grayscale-0 [.light_&]:contrast-100 [mask-image:linear-gradient(to_bottom,#000_62%,transparent_98%)]"
               />
               <InfoChip
                 className="enter-rise absolute z-30 left-0 lg:-left-6 top-[54%]"
@@ -276,7 +276,7 @@ const Home: React.FC = () => {
                     loading="lazy"
                     width={1024}
                     height={1024}
-                    className="w-full h-full object-cover grayscale"
+                    className="w-full h-full object-cover grayscale [.light_&]:grayscale-0"
                   />
                </div>
 
