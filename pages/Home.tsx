@@ -362,6 +362,30 @@ const Home: React.FC = () => {
           </div>
         </section>
 
+        {/* ===== Product Lab teaser (empty until the first build is ready) ===== */}
+        <section id="lab-teaser" className="py-24 px-6">
+          <div className="max-w-6xl mx-auto">
+            <SectionHeader title="Product Lab" />
+
+            <div className="glass p-8 md:p-12 rounded-[2.5rem] relative overflow-hidden border-blue-500/10 flex flex-col md:flex-row md:items-center justify-between gap-8">
+              <div className="absolute top-0 left-0 w-full h-px bg-linear-to-r from-transparent via-blue-500 to-transparent" aria-hidden="true"></div>
+              <div className="max-w-2xl">
+                <p className="mb-4"><span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-sm font-semibold border bg-accent/12 text-accent-soft border-accent/30"><span className="w-1.5 h-1.5 rounded-full bg-accent-soft animate-pulse motion-reduce:animate-none" aria-hidden="true" />Coming soon</span></p>
+                <h3 className="text-2xl md:text-4xl font-semibold tracking-tight mb-4">Tools I build to try new ideas</h3>
+                <p className="text-lg md:text-xl text-neutral-400 font-light leading-relaxed">
+                  Small tools and products I design and build end to end, to test new ideas and show how I work. The first one is on its way.
+                </p>
+              </div>
+              <button
+                onClick={handleLabClick}
+                className="shrink-0 px-8 py-4 glass border-blue-500/40 text-blue-400 font-semibold rounded-full hover:bg-blue-500/20 transition-all"
+              >
+                Visit Product Lab
+              </button>
+            </div>
+          </div>
+        </section>
+
         {/* ===== Component Library teaser ===== */}
         <section id="library-teaser" className="py-24 px-6">
           <div className="max-w-6xl mx-auto">

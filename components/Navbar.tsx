@@ -6,8 +6,7 @@ interface NavbarProps {
   scrolled: boolean;
   name: string;
   onHomeClick: () => void;
-  /** For a Product Lab link; the link is hidden while the lab has no projects */
-  onLabClick?: () => void;
+  onLabClick: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({ scrolled, name, onHomeClick, onLabClick }) => {
@@ -47,6 +46,7 @@ export const Navbar: React.FC<NavbarProps> = ({ scrolled, name, onHomeClick, onL
       'about': 'about',
       'how-i-work': 'about',
       'technical-capabilities': 'skills',
+      'lab-teaser': 'product-lab',
       'product-lab-detailed': 'product-lab',
       'library-teaser': 'components',
       'education': '',
@@ -99,6 +99,7 @@ export const Navbar: React.FC<NavbarProps> = ({ scrolled, name, onHomeClick, onL
     { id: 'experience', label: 'Experience', href: '#experience' },
     { id: 'about', label: 'About', href: '#about' },
     { id: 'skills', label: 'Skills', href: '#technical-capabilities' },
+    { id: 'product-lab', label: 'Product Lab', href: '#lab-teaser' },
     { id: 'components', label: 'Components', href: '/components/' }
   ];
 
@@ -108,7 +109,7 @@ export const Navbar: React.FC<NavbarProps> = ({ scrolled, name, onHomeClick, onL
     // Product Lab
     if (link.id === "product-lab") {
       e.preventDefault();
-      onLabClick?.();
+      onLabClick();
       return;
     }
 

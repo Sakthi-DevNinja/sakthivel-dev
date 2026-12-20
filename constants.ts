@@ -83,8 +83,7 @@ export const KEY_STRENGTHS = [
 
 export const CONFIDENTIAL_NOTICE = "Most of the work shown here was built for B2B clients of a product-based company. Due to client confidentiality, internal product names, screenshots and source code are not shared publicly.";
 
-// Product Lab: client builds I design and build end to end. Empty for now: the page shows "Coming soon"
-// and the lab is hidden from the navbar and the home page until it has a project again.
+// Product Lab: tools and products I build to show my skills. Empty for now: the page and the home section say "Coming soon".
 export const PRODUCTS: Product[] = [];
 
 export const SYSTEMS: SystemWork[] = [

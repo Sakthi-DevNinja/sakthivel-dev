@@ -28,12 +28,13 @@ export const DOCS: Record<string, ComponentDocs> = {
   scrolled={scrolled}
   name="Sakthivel S"
   onHomeClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+  onLabClick={() => navigate('/product-lab/')}
 />`,
     props: [
       { name: 'scrolled', type: 'boolean', default: 'required', note: 'Makes the glass darker once the page has scrolled, so the links stay readable over content.' },
       { name: 'name', type: 'string', default: 'required', note: 'The name shown on the left. It truncates on very small phones.' },
       { name: 'onHomeClick', type: '() => void', default: 'required', note: 'Runs when the name is clicked, usually a scroll to the top.' },
-      { name: 'onLabClick', type: '() => void', default: '—', note: 'Optional. Runs for a Product Lab link, if you add one to the links array.' },
+      { name: 'onLabClick', type: '() => void', default: 'required', note: 'Runs for the Product Lab link.' },
     ],
     tips: [
       'Render it once, at the top of the page. It is fixed, so it stays in view while the page scrolls.',
