@@ -8,7 +8,7 @@ import { usePageMeta } from "../components/usePageMeta";
 const ProductLabPage: React.FC = () => {
   usePageMeta({
     title: "Product Lab | Sakthivel S",
-    description: "Products and client builds Sakthivel S designs and builds end to end, including District 38 Motor Gear, an online store launching soon.",
+    description: "Client builds Sakthivel S designs and builds end to end. New builds coming soon.",
     path: "/product-lab/",
   });
 

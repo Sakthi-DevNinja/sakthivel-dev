@@ -83,51 +83,9 @@ export const KEY_STRENGTHS = [
 
 export const CONFIDENTIAL_NOTICE = "Most of the work shown here was built for B2B clients of a product-based company. Due to client confidentiality, internal product names, screenshots and source code are not shared publicly.";
 
-// Product Lab: client builds I design and build end to end.
-export const PRODUCTS: Product[] = [
-  {
-    id: "district-38",
-    name: "District 38 Motor Gear",
-    tagline: "An online store for a motorcycle gear dealer in Trichy.",
-    organization: "Client project · District 38 Motor Gear, Trichy",
-    status: "Launching Soon",
-    purpose:
-      "District 38 is an authorised dealer for motorcycle helmets, riding gear and bike accessories in Trichy. The store wanted to sell online across India while keeping what riders trust in the shop: genuine stock, the right size and quick help.",
-    description:
-      "A complete online store for a motorcycle gear dealer: catalogue, filters, product pages, cart and payments. Designed and built by me, end to end.",
-    problemStatement:
-      "Riders choose helmets and jackets on fit and safety, so most sales happened in the store. Customers asked about sizes, stock and certification over calls and WhatsApp, and there was no single place online to see the full range, the brands and the offers.",
-    solutionStatement:
-      "I designed and built a full online store. Products are organised by category and brand, with filters for what riders actually search by. Each product page shows the safety certification, sizes and colours, stock and delivery speed up front, and checkout takes UPI, cards, net banking and wallets.",
-    impactStatement:
-      "The store is in final testing and launches soon. Until then, the demo runs with sample data.",
-    scope: [
-      "UI/UX design for every page, on desktop and mobile",
-      "Home page with a hero slider, shop-by-category and shop-by-brand sections, and a store film",
-      "Shop page with filters for category, brand, price, in stock and on sale, plus sorting",
-      "Product pages with image zoom, size and colour options, certification badges and a delivery check by pincode",
-      "Cart, wishlist, Buy now and checkout with Razorpay payments",
-      "Backend APIs for products, cart and orders, built with NestJS and PostgreSQL",
-      "Admin for managing products and orders",
-      "SEO basics: a title and description for every page and clean product URLs",
-      "Installable web app and a WhatsApp chat button for quick help",
-    ],
-    features: [
-      "Shop by category and by brand",
-      "Filters and sorting across the full catalogue",
-      "Size and colour options on each product",
-      "Delivery speed and store pickup check by pincode",
-      "UPI, cards, net banking and wallets through Razorpay",
-    ],
-    developerContribution:
-      "I did the whole project on my own: the UI/UX design, the frontend, the backend APIs, the payment integration and the admin. It is an AI-assisted project: I used AI coding tools to speed up the build, and I planned, reviewed, tested and shipped every part myself.",
-    techStack: ["React", "TypeScript", "Vite", "NestJS", "PostgreSQL", "REST APIs", "Razorpay", "PWA"],
-    aiAssisted: true,
-    liveLink: "https://d38.iamsakthi.in",
-    liveLabel: "View demo",
-    isConfidential: false,
-  },
-];
+// Product Lab: client builds I design and build end to end. Empty for now: the page shows "Coming soon"
+// and the lab is hidden from the navbar and the home page until it has a project again.
+export const PRODUCTS: Product[] = [];
 
 export const SYSTEMS: SystemWork[] = [
   {
