@@ -250,26 +250,34 @@ export const DOCS: Record<string, ComponentDocs> = {
   },
 
   'delete-with-undo': {
-    setup: 'This one is React, GSAP and plain CSS, with no Tailwind. Download the zip and run npm install, then npm run dev. To use it in your own project, install gsap and copy the files below.',
-    importLine: `import DeleteWithUndo from './DeleteWithUndo.jsx';
-import './styles.css';`,
-    example: `<DeleteWithUndo
-  files={[{ id: '1', name: 'report.pdf', size: 1200000, kind: 'pdf' }]}
-  onDelete={(ids) => deleteOnServer(ids)}
+    setup: 'You need React and one package: npm install gsap. Then copy the component folder from the zip into your project. The styles load by themselves, and you do not need Tailwind.',
+    importLine: `import DeleteWithUndo from './component/DeleteWithUndo.jsx';`,
+    example: `const [files, setFiles] = useState([
+  { id: '1', name: 'report.pdf', size: 1200000 },
+  { id: '2', name: 'holiday.png', size: 8400000 },
+]);
+
+<DeleteWithUndo
+  files={files}
+  onDelete={(ids) => setFiles(files.filter((file) => !ids.includes(file.id)))}
 />`,
     props: [
-      { name: 'files', type: 'File[]', default: 'required', note: 'Each file needs an id, a name, a size in bytes and a kind: image, video, pdf or zip.' },
-      { name: 'onDelete', type: '(ids) => void', default: '—', note: 'Runs once the undo time is over. Delete the files on your server here, then remove them from files.' },
+      { name: 'files', type: '{ id, name, size }[]', default: 'required', note: 'Your files. The size is in bytes, and the picture comes from the end of the name, like .pdf or .png.' },
+      { name: 'onDelete', type: '(ids) => void', default: '—', note: 'Runs once the undo time is over. Delete the files on your server here, and remove them from files.' },
       { name: 'undoSeconds', type: 'number', default: '5', note: 'How long the files wait in the bin.' },
       { name: 'title', type: 'string', default: "'Clean up downloads'", note: 'The heading of the card.' },
-      { name: 'onReset', type: '() => void', default: '—', note: 'Shows a link that brings the sample files back when the list is empty. Leave it out in a real app.' },
+      { name: 'vibration', type: 'boolean', default: 'true', note: 'Small vibrations on Android phones when a file is picked, lands in the bin or comes back.' },
+      { name: 'whenEmpty', type: 'ReactNode', default: '—', note: 'A button or text to show when no files are left.' },
     ],
     tips: [
+      'To change the colours, edit the list at the top of DeleteWithUndo.css.',
+      'To change the words, the language, the sounds or the vibrations, edit settings.js.',
       'Nothing is deleted until the time runs out, so Undo never has to call your server.',
       'If someone closes the page during the wait, onDelete does not run and the files stay.',
       'Ctrl + Z, or Cmd + Z on a Mac, works as well as the Undo button.',
       'Some people need more than five seconds to react. Raise undoSeconds when the files matter.',
-      'styles.css uses short class names like .card and .row. Rename them if your project already has the same ones.',
+      'Every style name starts with dwu-, so it does not change the rest of your page.',
+      'iPhones do not let websites vibrate, so the sounds and movement carry the same message there.',
       'With reduced motion turned on, the files move straight to their place without the flight.',
     ],
   },

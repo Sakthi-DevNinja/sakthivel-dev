@@ -23,11 +23,15 @@ import socialSrc from '../components/SocialMedia.tsx?raw';
 import deviceFramesSrc from '../components/ui/DeviceFrames.tsx?raw';
 import featuresSrc from '../components/ui/FeaturesDisclosure.tsx?raw';
 import techTagsSrc from '../components/ui/TechTags.tsx?raw';
-import deleteUndoSrc from '../reels/delete-with-undo/src/DeleteWithUndo.jsx?raw';
-import deleteUndoBinSrc from '../reels/delete-with-undo/src/Bin.jsx?raw';
-import deleteUndoTileSrc from '../reels/delete-with-undo/src/FileTile.jsx?raw';
-import deleteUndoSoundSrc from '../reels/delete-with-undo/src/sound.js?raw';
-import deleteUndoCssSrc from '../reels/delete-with-undo/src/styles.css?raw';
+import deleteUndoCardSrc from '../reels/delete-with-undo/component/DeleteWithUndo.jsx?raw';
+import deleteUndoCssSrc from '../reels/delete-with-undo/component/DeleteWithUndo.css?raw';
+import deleteUndoSettingsSrc from '../reels/delete-with-undo/component/settings.js?raw';
+import deleteUndoStepsSrc from '../reels/delete-with-undo/component/useDeleteWithUndo.js?raw';
+import deleteUndoAnimationsSrc from '../reels/delete-with-undo/component/animations.js?raw';
+import deleteUndoBinSrc from '../reels/delete-with-undo/component/Bin.jsx?raw';
+import deleteUndoPictureSrc from '../reels/delete-with-undo/component/FilePicture.jsx?raw';
+import deleteUndoFeedbackSrc from '../reels/delete-with-undo/component/feedback.js?raw';
+import deleteUndoFilesSrc from '../reels/delete-with-undo/component/files.js?raw';
 
 /**
  * Component Library registry.
@@ -267,13 +271,17 @@ export const LIBRARY: LibraryEntry[] = [
         className="w-full rounded-2xl"
       />
     ),
-    download: { href: '/downloads/delete-with-undo.zip', note: 'Free, MIT licence. React and GSAP.' },
+    download: { href: '/downloads/delete-with-undo.zip', note: 'Free, MIT licence. Open open-me.html to try it without installing.' },
     files: [
-      { path: 'src/DeleteWithUndo.jsx', source: deleteUndoSrc },
-      { path: 'src/Bin.jsx', source: deleteUndoBinSrc },
-      { path: 'src/FileTile.jsx', source: deleteUndoTileSrc },
-      { path: 'src/sound.js', source: deleteUndoSoundSrc },
-      { path: 'src/styles.css', source: deleteUndoCssSrc },
+      { path: 'component/DeleteWithUndo.jsx', source: deleteUndoCardSrc },
+      { path: 'component/DeleteWithUndo.css', source: deleteUndoCssSrc },
+      { path: 'component/settings.js', source: deleteUndoSettingsSrc },
+      { path: 'component/useDeleteWithUndo.js', source: deleteUndoStepsSrc },
+      { path: 'component/animations.js', source: deleteUndoAnimationsSrc },
+      { path: 'component/Bin.jsx', source: deleteUndoBinSrc },
+      { path: 'component/FilePicture.jsx', source: deleteUndoPictureSrc },
+      { path: 'component/feedback.js', source: deleteUndoFeedbackSrc },
+      { path: 'component/files.js', source: deleteUndoFilesSrc },
     ],
   },
 ];

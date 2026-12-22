@@ -1,0 +1,318 @@
+/* Every class starts with dwu- (delete with undo), so nothing here changes the rest of your site.
+   The font comes from your page. */
+
+.dwu {
+  /* Change the colours here */
+  --dwu-glow: #ff3d57;                    /* the bin and the light around it */
+  --dwu-glow-done: #17b364;               /* the same, after deleting */
+  --dwu-text: #12101a;
+  --dwu-text-soft: #625e70;
+  --dwu-edge: rgb(40 14 30 / 0.08);
+  --dwu-link: #c4122f;
+  --dwu-delete: linear-gradient(#ff5b70, #e71d3c);
+  --dwu-selected: linear-gradient(#ff6d80, #ef2643);
+  --dwu-wait: linear-gradient(#2c2835, #17141e);
+  --dwu-done: linear-gradient(#24965a, #137a43);
+}
+
+/* Lets the browser fade the bin from one colour to the other */
+@property --dwu-glow { syntax: '<color>'; inherits: true; initial-value: #ff3d57; }
+
+/* ---------- Card ---------- */
+
+.dwu {
+  position: relative;
+  box-sizing: border-box;
+  width: min(100%, 392px);
+  padding: 22px;
+  border-radius: 34px;
+  color: var(--dwu-text);
+  background: linear-gradient(#fff, #fbf8fa);
+  box-shadow:
+    0 0 0 1px rgb(70 14 34 / 0.05),
+    inset 0 1px 0 #fff,
+    0 2px 4px rgb(70 14 34 / 0.04),
+    0 14px 26px -12px rgb(90 16 40 / 0.14),
+    0 50px 80px -30px rgb(130 20 50 / 0.36);
+  text-align: left;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: --dwu-glow 500ms;
+}
+.dwu[data-step='deleted'] { --dwu-glow: var(--dwu-glow-done); }
+.dwu * { box-sizing: border-box; margin: 0; }
+:where(.dwu) :is(button, input) { padding: 0; border: 0; background: none; color: inherit; font: inherit; }
+
+/* ---------- Top: title and sound ---------- */
+
+.dwu-top { display: flex; justify-content: space-between; align-items: center; height: 46px; }
+.dwu-title { color: inherit; font-size: 21px; font-weight: 700; letter-spacing: -0.028em; line-height: 1.2; }
+.dwu-summary { margin-top: 3px; color: var(--dwu-text-soft); font-size: 14px; font-variant-numeric: tabular-nums; }
+.dwu-sound {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--dwu-text-soft);
+  box-shadow: 0 0 0 1px var(--dwu-edge), 0 6px 12px -6px rgb(70 14 34 / 0.2);
+  cursor: pointer;
+}
+.dwu-sound svg {
+  width: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Bin ---------- */
+
+.dwu-stage {
+  height: 206px;
+  margin-top: 16px;
+  border-radius: 24px;
+  background:
+    radial-gradient(48% 46% at 50% 46%, #fff, transparent),
+    radial-gradient(60% 26% at 50% 92%, color-mix(in srgb, var(--dwu-glow) 34%, transparent), transparent),
+    linear-gradient(175deg, color-mix(in srgb, var(--dwu-glow) 7%, #fff), color-mix(in srgb, var(--dwu-glow) 21%, #fff));
+  box-shadow:
+    inset 0 2px 5px rgb(90 16 40 / 0.08),
+    inset 0 14px 24px -18px rgb(90 16 40 / 0.2),
+    inset 0 -1px 0 #fff;
+}
+.dwu-layer { position: absolute; inset: 0; pointer-events: none; }
+.dwu-bin { position: absolute; top: 107px; left: 50%; width: 150px; margin-left: -75px; overflow: visible; }
+.dwu-bin-shadow { fill: color-mix(in srgb, var(--dwu-glow) 55%, #3a0010); opacity: 0.36; filter: blur(5px); }
+.dwu-bin-check { stroke-dasharray: 1; stroke-dashoffset: 1; filter: drop-shadow(0 2px 2px rgb(0 60 30 / 0.3)); }
+
+/* ---------- List of files ---------- */
+
+.dwu-list { min-height: 312px; }
+.dwu-choose {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 44px;
+  margin-top: 4px;
+  color: var(--dwu-text-soft);
+  font-size: 14px;
+  font-weight: 500;
+}
+.dwu-link { height: 44px; padding: 0 6px; margin-right: -6px; color: var(--dwu-link); font-weight: 600; cursor: pointer; }
+.dwu-link:disabled { opacity: 0.4; cursor: default; }
+
+.dwu-row { display: block; height: 58px; margin-bottom: 8px; cursor: pointer; } /* also in animations.js */
+.dwu-file {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  height: 58px;
+  padding: 0 14px 0 8px;
+  border-radius: 17px;
+  background: #f7f5f8;
+  box-shadow: inset 0 0 0 1px var(--dwu-edge);
+  transition: background 200ms, box-shadow 200ms;
+}
+.dwu-row:hover .dwu-file { background: #f3f0f5; }
+.dwu-row[data-selected='true'] .dwu-file {
+  background: #fff1f3;
+  box-shadow: inset 0 0 0 1.5px #ff8b9b, 0 8px 16px -12px rgb(220 20 60 / 0.5);
+}
+.dwu-text { flex: 1; min-width: 0; }
+.dwu-name {
+  display: block;
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dwu-size { display: block; margin-top: 2px; color: var(--dwu-text-soft); font-size: 13px; }
+
+/* The real checkbox covers the whole row, and .dwu-mark is what you see */
+.dwu-checkbox { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.dwu-mark {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px #aaa3b5;
+  transition: background 160ms, box-shadow 160ms, scale 320ms cubic-bezier(0.3, 1.9, 0.5, 1);
+}
+.dwu-mark svg { width: 17px; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.dwu-row[data-selected='true'] .dwu-mark {
+  scale: 1.08;
+  background: var(--dwu-selected);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5), 0 4px 8px -2px rgb(230 20 60 / 0.5);
+}
+
+.dwu-empty { display: grid; justify-items: center; gap: 4px; padding-top: 104px; color: var(--dwu-text-soft); font-size: 14px; }
+.dwu-empty strong { color: var(--dwu-text); font-size: 18px; letter-spacing: -0.02em; }
+
+/* ---------- File picture ---------- */
+
+.dwu-picture {
+  position: relative;
+  flex: none;
+  display: block;
+  width: 40px;
+  height: 50px;
+  overflow: hidden;
+  border-radius: 9px;
+  background: linear-gradient(#fff, #f1eff5);
+  box-shadow:
+    0 0 0 1px rgb(30 14 40 / 0.09),
+    0 1px 2px rgb(30 14 40 / 0.1),
+    0 8px 12px -7px rgb(40 14 50 / 0.42);
+}
+.dwu-picture:is([data-type='picture'], [data-type='video']) {
+  box-shadow: 0 0 0 2px #fff, 0 0 0 3px rgb(30 14 40 / 0.09), 0 8px 12px -5px rgb(40 14 50 / 0.42);
+}
+.dwu-row .dwu-picture { scale: 0.84; }
+.dwu-flying { position: absolute; top: 0; left: 0; will-change: transform; }
+
+.dwu-scene { display: block; width: 100%; height: 100%; }
+.dwu-writing {
+  position: absolute;
+  inset: 9px 8px auto;
+  height: 16px;
+  border-radius: 1px;
+  background: repeating-linear-gradient(#d3cfdd 0 3px, transparent 3px 6.5px);
+}
+.dwu-play {
+  position: absolute;
+  top: 10px;
+  left: 11px;
+  width: 18px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.32);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.7);
+}
+.dwu-type {
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  translate: -50% 0;
+  padding: 2px 4px;
+  border-radius: 4px;
+  background: rgb(20 14 34 / 0.62);
+  color: #fff;
+  font-size: 8px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+[data-type='pdf'] > .dwu-type { background: #e5253d; }
+[data-type='other'] > .dwu-type { background: #7a5af0; }
+
+/* ---------- Bottom bar: Delete, then Undo, then "freed" ---------- */
+
+.dwu-bottom { margin-top: 6px; }
+.dwu .dwu-bar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 62px;
+  border-radius: 22px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.012em;
+}
+
+.dwu-delete {
+  background: var(--dwu-delete);
+  box-shadow:
+    inset 0 1.5px 0 rgb(255 255 255 / 0.5),
+    inset 0 -2px 4px rgb(120 0 24 / 0.24),
+    0 16px 26px -12px rgb(231 29 60 / 0.75);
+  text-shadow: 0 1px 1px rgb(120 0 24 / 0.3);
+  cursor: pointer;
+  transition: scale 160ms;
+}
+.dwu-delete:active:enabled { scale: 0.975; }
+.dwu .dwu-delete:disabled {
+  background: #eeebf0;
+  color: #77717f;
+  box-shadow: inset 0 0 0 1px var(--dwu-edge);
+  text-shadow: none;
+  cursor: default;
+}
+.dwu-amount {
+  padding: 4px 9px;
+  border-radius: 9px;
+  background: rgb(110 0 24 / 0.3);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.dwu .dwu-wait {
+  justify-content: space-between;
+  padding: 0 8px 0 18px;
+  background: var(--dwu-wait);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 18px 28px -14px rgb(20 10 30 / 0.7);
+}
+.dwu-wait-title { display: block; font-size: 15px; font-weight: bolder; }
+.dwu-wait-text { display: block; margin-top: 2px; color: #bdb7c9; font-size: 12px; font-weight: 450; letter-spacing: 0; }
+.dwu-undo {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 16px 0 7px;
+  border-radius: 16px;
+  background: linear-gradient(#fff, #ece9f1);
+  color: var(--dwu-text);
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 200ms, scale 160ms;
+}
+.dwu-undo:active { scale: 0.96; }
+.dwu-undo:disabled { opacity: 0.5; cursor: default; }
+.dwu-ring { position: relative; display: grid; place-items: center; width: 32px; height: 32px; }
+.dwu-ring svg { position: absolute; inset: 0; rotate: -90deg; fill: none; stroke: #d6d1de; stroke-width: 3.2; }
+.dwu-ring-left { stroke: #e71d3c; stroke-linecap: round; stroke-dasharray: 1; }
+.dwu-seconds { font-size: 13px; font-variant-numeric: tabular-nums; }
+
+.dwu-done {
+  background: var(--dwu-done);
+  box-shadow: inset 0 1.5px 0 rgb(255 255 255 / 0.5), 0 16px 26px -12px rgb(14 140 74 / 0.75);
+}
+
+.dwu-wait, .dwu-done { animation: dwu-arrive 360ms cubic-bezier(0.2, 1.3, 0.4, 1); }
+@keyframes dwu-arrive { from { opacity: 0; transform: translateY(8px) scale(0.97); } }
+
+/* ---------- Keyboard, screen readers, small screens, less motion ---------- */
+
+.dwu-row:has(:focus-visible) .dwu-file,
+.dwu-sound:focus-visible,
+.dwu-link:focus-visible,
+.dwu-delete:focus-visible { outline: 3px solid var(--dwu-text); outline-offset: 2px; }
+.dwu-undo:focus-visible { outline: 3px solid #ff8b9b; outline-offset: 2px; }
+
+.dwu-spoken { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Short phones: a smaller bin area keeps the button on screen */
+@media (max-height: 740px) {
+  .dwu { padding: 16px 18px; }
+  .dwu-stage { height: 172px; margin-top: 10px; }
+  .dwu-bin { top: 78px; }
+  .dwu-list { min-height: 300px; }
+  .dwu-choose { margin-top: 0; }
+  .dwu .dwu-bar { height: 56px; }
+  .dwu-bottom { margin-top: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dwu, .dwu * { transition-duration: 1ms !important; animation: none !important; }
+}
