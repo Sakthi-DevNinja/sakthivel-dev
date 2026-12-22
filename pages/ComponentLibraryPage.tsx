@@ -35,7 +35,7 @@ const EntryCard: React.FC<{ entry: LibraryEntry }> = ({ entry }) => {
         <p className="text-sm text-muted mt-auto">
           {USAGE_LABEL[entry.usage]} · {formatDate(stamp)}
         </p>
-        {entry.files && entry.files.length > 0 && (
+        {(entry.download || (entry.files && entry.files.length > 0)) && (
           <Link
             to={`/components/${entry.id}/`}
             className="group/l self-start min-h-11 inline-flex items-center gap-2 text-accent-soft font-semibold hover:text-ink transition-colors"

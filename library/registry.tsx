@@ -23,15 +23,6 @@ import socialSrc from '../components/SocialMedia.tsx?raw';
 import deviceFramesSrc from '../components/ui/DeviceFrames.tsx?raw';
 import featuresSrc from '../components/ui/FeaturesDisclosure.tsx?raw';
 import techTagsSrc from '../components/ui/TechTags.tsx?raw';
-import deleteUndoCardSrc from '../reels/delete-with-undo/component/DeleteWithUndo.jsx?raw';
-import deleteUndoCssSrc from '../reels/delete-with-undo/component/DeleteWithUndo.css?raw';
-import deleteUndoSettingsSrc from '../reels/delete-with-undo/component/settings.js?raw';
-import deleteUndoStepsSrc from '../reels/delete-with-undo/component/useDeleteWithUndo.js?raw';
-import deleteUndoAnimationsSrc from '../reels/delete-with-undo/component/animations.js?raw';
-import deleteUndoBinSrc from '../reels/delete-with-undo/component/Bin.jsx?raw';
-import deleteUndoPictureSrc from '../reels/delete-with-undo/component/FilePicture.jsx?raw';
-import deleteUndoFeedbackSrc from '../reels/delete-with-undo/component/feedback.js?raw';
-import deleteUndoFilesSrc from '../reels/delete-with-undo/component/files.js?raw';
 
 /**
  * Component Library registry.
@@ -70,7 +61,7 @@ export interface LibraryEntry {
   cover?: React.ReactNode;
   /** A ready-to-run project in public/downloads/ */
   download?: { href: string; note: string };
-  /** Full source files shown on the component page (/components/:id/) */
+  /** Full source files shown on the component page. Leave out when there is a download: the zip has them. */
   files?: { path: string; source: string }[];
   /** How it came about, shown as USAGE_LABEL */
   usage: 'real-work' | 'experiment' | 'ai-assisted';
@@ -272,16 +263,5 @@ export const LIBRARY: LibraryEntry[] = [
       />
     ),
     download: { href: '/downloads/delete-with-undo.zip', note: 'Free, MIT licence. Open open-me.html to try it without installing.' },
-    files: [
-      { path: 'component/DeleteWithUndo.jsx', source: deleteUndoCardSrc },
-      { path: 'component/DeleteWithUndo.css', source: deleteUndoCssSrc },
-      { path: 'component/settings.js', source: deleteUndoSettingsSrc },
-      { path: 'component/useDeleteWithUndo.js', source: deleteUndoStepsSrc },
-      { path: 'component/animations.js', source: deleteUndoAnimationsSrc },
-      { path: 'component/Bin.jsx', source: deleteUndoBinSrc },
-      { path: 'component/FilePicture.jsx', source: deleteUndoPictureSrc },
-      { path: 'component/feedback.js', source: deleteUndoFeedbackSrc },
-      { path: 'component/files.js', source: deleteUndoFilesSrc },
-    ],
   },
 ];

@@ -29,7 +29,7 @@ const ComponentDetailPage: React.FC = () => {
 
   usePageMeta(entry ? {
     title: `Sakthivel S | ${entry.name}: code and usage`,
-    description: shortDescription(`${entry.description} Live preview, props, tips and full React source.`),
+    description: shortDescription(`${entry.description} ${entry.download ? "Live demo, props, tips and a free download." : "Live preview, props, tips and full React source."}`),
     path: `/components/${entry.id}/`,
   } : null);
 
@@ -176,7 +176,7 @@ const ComponentDetailPage: React.FC = () => {
             {entry.files && entry.files.length > 0 && (
               <section aria-labelledby="source">
                 <SectionTitle id="source">Full source</SectionTitle>
-                <p className="text-muted mb-5">{entry.download ? "The same files as in the zip." : "The exact file this website uses, read straight from the project."}</p>
+                <p className="text-muted mb-5">The exact file this website uses, read straight from the project.</p>
                 <div className="space-y-4">
                   {entry.files.map(f => <CodeBlock key={f.path} path={f.path} source={f.source} />)}
                 </div>
