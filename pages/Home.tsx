@@ -147,7 +147,7 @@ const Home: React.FC = () => {
                 I design the screens and build them for real: the interface, the APIs and the database behind it.
               </p>
               <ul className="enter-rise mt-6 flex flex-wrap gap-2" aria-label="Experience and main skills">
-                <li className="glass rounded-lg px-2.5 py-1 mono text-sm text-white border-accent/45! bg-accent/12!">3.7 years</li>
+                <li className="glass rounded-lg px-2.5 py-1 mono text-sm text-white border-accent/45! bg-accent/12!">3 years 8 months</li>
                 {['JavaScript', 'React', 'PHP', 'MySQL', 'REST APIs', 'Figma'].map(t => (
                   <li key={t} className="glass rounded-lg px-2.5 py-1 mono text-sm text-neutral-300">{t}</li>
                 ))}
