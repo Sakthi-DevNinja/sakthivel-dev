@@ -3,7 +3,7 @@ import { useNavigate, useLocation, Link } from "react-router-dom";
 import { PERSON_NAME } from "../constants";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
-import { LIBRARY, LIBRARY_GROUPS, LibraryEntry, LibraryGroup } from "../library/registry";
+import { LIBRARY, LIBRARY_GROUPS, USAGE_LABEL, LibraryEntry, LibraryGroup } from "../library/registry";
 import { usePageMeta } from "../components/usePageMeta";
 import { useHydrated } from "../components/useHydrated";
 
@@ -20,7 +20,7 @@ const EntryCard: React.FC<{ entry: LibraryEntry }> = ({ entry }) => {
       className={`glass rounded-3xl flex flex-col min-w-0 ${entry.overflowVisible ? "relative z-10" : "overflow-hidden"} ${entry.wide ? "md:col-span-2" : ""}`}
     >
       <div className="min-h-56 grid place-items-center p-8 rounded-t-3xl bg-[radial-gradient(70%_80%_at_50%_0%,rgba(59,130,246,0.14),transparent_70%)] border-b border-line">
-        {entry.preview}
+        {entry.cover ?? entry.preview}
       </div>
       <div className="p-6 flex flex-col gap-3 grow">
         <div className="flex flex-wrap items-center gap-2">
@@ -33,7 +33,7 @@ const EntryCard: React.FC<{ entry: LibraryEntry }> = ({ entry }) => {
         </div>
         <p className="text-muted leading-relaxed">{entry.description}</p>
         <p className="text-sm text-muted mt-auto">
-          {entry.usage === "real-work" ? "Used in real work" : "Experiment"} · {formatDate(stamp)}
+          {USAGE_LABEL[entry.usage]} · {formatDate(stamp)}
         </p>
         {entry.files && entry.files.length > 0 && (
           <Link
@@ -41,7 +41,7 @@ const EntryCard: React.FC<{ entry: LibraryEntry }> = ({ entry }) => {
             className="group/l self-start min-h-11 inline-flex items-center gap-2 text-accent-soft font-semibold hover:text-ink transition-colors"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6" /></svg>
-            Code and usage
+            {entry.download ? "Try it and download" : "Code and usage"}
             <svg className="transition-transform group-hover/l:translate-x-0.5" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
             <span className="sr-only">for {entry.name}</span>
           </Link>
@@ -114,7 +114,7 @@ const ComponentLibraryPage: React.FC = () => {
                       <span className="text-lg font-semibold text-ink leading-snug">{g.name}</span>
                       <span className="text-sm text-muted leading-relaxed grow">{g.about}</span>
                       <span className={`text-sm font-semibold ${counts[g.id] ? "text-accent-soft" : "text-muted"}`}>
-                        {counts[g.id] ? `${counts[g.id]} components` : "Coming soon"}
+                        {counts[g.id] ? `${counts[g.id]} ${counts[g.id] === 1 ? "component" : "components"}` : "Coming soon"}
                       </span>
                     </button>
                   </li>

@@ -12,6 +12,8 @@ export interface PropDoc {
 }
 
 export interface ComponentDocs {
+  /** Replaces SETUP_NOTE when a component has its own setup */
+  setup?: string;
   /** The import line to copy */
   importLine: string;
   /** A small, ready-to-paste example */
@@ -244,6 +246,31 @@ export const DOCS: Record<string, ComponentDocs> = {
       'It renders a list with aria-label "Technologies", so screen readers announce how many there are.',
       'Write names the way the tool writes them: TypeScript, PostgreSQL, Node.js.',
       'Tags wrap onto new lines on small screens, so long lists stay inside the card.',
+    ],
+  },
+
+  'delete-with-undo': {
+    setup: 'This one is React, GSAP and plain CSS, with no Tailwind. Download the zip and run npm install, then npm run dev. To use it in your own project, install gsap and copy the files below.',
+    importLine: `import DeleteWithUndo from './DeleteWithUndo.jsx';
+import './styles.css';`,
+    example: `<DeleteWithUndo
+  files={[{ id: '1', name: 'report.pdf', size: 1200000, kind: 'pdf' }]}
+  onDelete={(ids) => deleteOnServer(ids)}
+/>`,
+    props: [
+      { name: 'files', type: 'File[]', default: 'required', note: 'Each file needs an id, a name, a size in bytes and a kind: image, video, pdf or zip.' },
+      { name: 'onDelete', type: '(ids) => void', default: '—', note: 'Runs once the undo time is over. Delete the files on your server here, then remove them from files.' },
+      { name: 'undoSeconds', type: 'number', default: '5', note: 'How long the files wait in the bin.' },
+      { name: 'title', type: 'string', default: "'Clean up downloads'", note: 'The heading of the card.' },
+      { name: 'onReset', type: '() => void', default: '—', note: 'Shows a link that brings the sample files back when the list is empty. Leave it out in a real app.' },
+    ],
+    tips: [
+      'Nothing is deleted until the time runs out, so Undo never has to call your server.',
+      'If someone closes the page during the wait, onDelete does not run and the files stay.',
+      'Ctrl + Z, or Cmd + Z on a Mac, works as well as the Undo button.',
+      'Some people need more than five seconds to react. Raise undoSeconds when the files matter.',
+      'styles.css uses short class names like .card and .row. Rename them if your project already has the same ones.',
+      'With reduced motion turned on, the files move straight to their place without the flight.',
     ],
   },
 };

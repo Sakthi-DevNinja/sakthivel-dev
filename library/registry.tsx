@@ -23,22 +23,37 @@ import socialSrc from '../components/SocialMedia.tsx?raw';
 import deviceFramesSrc from '../components/ui/DeviceFrames.tsx?raw';
 import featuresSrc from '../components/ui/FeaturesDisclosure.tsx?raw';
 import techTagsSrc from '../components/ui/TechTags.tsx?raw';
+import deleteUndoSrc from '../reels/delete-with-undo/src/DeleteWithUndo.jsx?raw';
+import deleteUndoBinSrc from '../reels/delete-with-undo/src/Bin.jsx?raw';
+import deleteUndoTileSrc from '../reels/delete-with-undo/src/FileTile.jsx?raw';
+import deleteUndoSoundSrc from '../reels/delete-with-undo/src/sound.js?raw';
+import deleteUndoCssSrc from '../reels/delete-with-undo/src/styles.css?raw';
 
 /**
  * Component Library registry.
  * To add a component: build it, then add one entry to LIBRARY below.
  * The /components/ page groups and renders everything from this list.
  * A group with no entries is listed under "Coming next".
+ *
+ * Components from reels/ are separate small apps. Run `npm run publish-reel -- <id>` to copy
+ * the demo and the zip into public/, then use <ReelDemo> as the preview.
  */
 
-export type LibraryGroup = 'portfolio' | 'core' | 'glass' | 'experimental';
+export type LibraryGroup = 'portfolio' | 'animated' | 'core' | 'glass' | 'experimental';
 
 export const LIBRARY_GROUPS: { id: LibraryGroup; name: string; about: string }[] = [
   { id: 'portfolio', name: 'Portfolio components', about: 'The components I designed and built for this website.' },
+  { id: 'animated', name: 'Animated', about: 'Ready-to-use components from my Instagram reels, free to download.' },
   { id: 'core', name: 'Core', about: 'Everyday building blocks: buttons, inputs, cards, tabs and dialogs.' },
   { id: 'glass', name: 'Glass', about: 'Glassmorphism components with blur, depth and soft light.' },
   { id: 'experimental', name: 'Experimental', about: 'New kinds of components I am trying out.' },
 ];
+
+export const USAGE_LABEL = {
+  'real-work': 'Used in real work',
+  experiment: 'Experiment',
+  'ai-assisted': 'My idea, built with AI-assisted development',
+} as const;
 
 export interface LibraryEntry {
   id: string;
@@ -47,10 +62,14 @@ export interface LibraryEntry {
   description: string;
   /** Live, interactive preview of the component */
   preview: React.ReactNode;
+  /** A lighter stand-in for the preview on the /components/ page */
+  cover?: React.ReactNode;
+  /** A ready-to-run project in public/downloads/ */
+  download?: { href: string; note: string };
   /** Full source files shown on the component page (/components/:id/) */
   files?: { path: string; source: string }[];
-  /** "Used in real work" or "Experiment" */
-  usage: 'real-work' | 'experiment';
+  /** How it came about, shown as USAGE_LABEL */
+  usage: 'real-work' | 'experiment' | 'ai-assisted';
   /** ISO date, e.g. 2026-12-16 */
   added: string;
   updated?: string;
@@ -61,6 +80,16 @@ export interface LibraryEntry {
 }
 
 const PORTFOLIO_DATE = '2026-12-16';
+
+/** A component from reels/, running in its own frame so its styles never mix with the site's */
+const ReelDemo: React.FC<{ id: string; name: string }> = ({ id, name }) => (
+  <iframe
+    src={`/demos/${id}/index.html`}
+    title={`${name}, live demo`}
+    loading="lazy"
+    className="block -mx-4 w-[calc(100%+2rem)] sm:mx-0 sm:w-full h-[46rem] rounded-2xl border-0 bg-white"
+  />
+);
 
 
 export const LIBRARY: LibraryEntry[] = [
@@ -219,5 +248,32 @@ export const LIBRARY: LibraryEntry[] = [
     added: PORTFOLIO_DATE,
     preview: <TechTags items={['PHP', 'MySQL', 'JavaScript', 'jQuery', 'HTML', 'CSS']} />,
     files: [{ path: 'components/ui/TechTags.tsx', source: techTagsSrc }],
+  },
+  {
+    id: 'delete-with-undo',
+    name: 'Delete with undo',
+    group: 'animated',
+    description: 'Deleted files drop into a glass bin and wait there for five seconds. Undo puts each one back in its place.',
+    usage: 'ai-assisted',
+    added: '2026-12-23',
+    preview: <ReelDemo id="delete-with-undo" name="Delete with undo" />,
+    cover: (
+      <img
+        src="/demos/covers/delete-with-undo.jpg"
+        alt="Three deleted files inside a red glass bin"
+        width={577}
+        height={328}
+        loading="lazy"
+        className="w-full rounded-2xl"
+      />
+    ),
+    download: { href: '/downloads/delete-with-undo.zip', note: 'Free, MIT licence. React and GSAP.' },
+    files: [
+      { path: 'src/DeleteWithUndo.jsx', source: deleteUndoSrc },
+      { path: 'src/Bin.jsx', source: deleteUndoBinSrc },
+      { path: 'src/FileTile.jsx', source: deleteUndoTileSrc },
+      { path: 'src/sound.js', source: deleteUndoSoundSrc },
+      { path: 'src/styles.css', source: deleteUndoCssSrc },
+    ],
   },
 ];

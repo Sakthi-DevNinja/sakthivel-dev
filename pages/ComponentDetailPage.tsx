@@ -5,9 +5,10 @@ import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
 import NotFoundPage from "./NotFoundPage";
 import { usePageMeta } from "../components/usePageMeta";
-import { LIBRARY, LIBRARY_GROUPS } from "../library/registry";
+import { LIBRARY, LIBRARY_GROUPS, USAGE_LABEL } from "../library/registry";
 import { DOCS, SETUP_NOTE } from "../library/docs";
 import { CodeBlock } from "../library/CodeBlock";
+import { ButtonLink } from "../components/ui/Button";
 
 const formatDate = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 
@@ -73,8 +74,17 @@ const ComponentDetailPage: React.FC = () => {
           <h1 className="text-4xl md:text-6xl font-bold tracking-tight metallic-text leading-[1.05] mb-5">{entry.name}</h1>
           <p className="text-lg md:text-xl text-muted leading-relaxed">{entry.description}</p>
           <p className="text-sm text-muted mt-4">
-            {entry.usage === "real-work" ? "Used in real work" : "Experiment"} · {entry.updated ? "Updated" : "Added"} {formatDate(entry.updated ?? entry.added)}
+            {USAGE_LABEL[entry.usage]} · {entry.updated ? "Updated" : "Added"} {formatDate(entry.updated ?? entry.added)}
           </p>
+          {entry.download && (
+            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+              <ButtonLink href={entry.download.href} download>
+                <svg className="mr-2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14" /></svg>
+                Download zip
+              </ButtonLink>
+              <p className="text-sm text-muted">{entry.download.note}</p>
+            </div>
+          )}
         </header>
 
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_13rem] lg:gap-14 items-start">
@@ -93,7 +103,7 @@ const ComponentDetailPage: React.FC = () => {
                 <SectionTitle id="usage">How to use</SectionTitle>
                 <div className="glass rounded-2xl p-5 mb-6 flex gap-3 text-muted leading-relaxed">
                   <svg className="shrink-0 mt-1 text-accent-soft" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4M12 8h.01" /></svg>
-                  <p><b className="text-ink font-semibold">Before you start. </b>{SETUP_NOTE}</p>
+                  <p><b className="text-ink font-semibold">Before you start. </b>{docs.setup ?? SETUP_NOTE}</p>
                 </div>
                 <ol className="space-y-6">
                   <li>
@@ -166,7 +176,7 @@ const ComponentDetailPage: React.FC = () => {
             {entry.files && entry.files.length > 0 && (
               <section aria-labelledby="source">
                 <SectionTitle id="source">Full source</SectionTitle>
-                <p className="text-muted mb-5">The exact file this website uses, read straight from the project.</p>
+                <p className="text-muted mb-5">{entry.download ? "The same files as in the zip." : "The exact file this website uses, read straight from the project."}</p>
                 <div className="space-y-4">
                   {entry.files.map(f => <CodeBlock key={f.path} path={f.path} source={f.source} />)}
                 </div>

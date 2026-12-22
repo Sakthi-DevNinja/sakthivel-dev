@@ -1,0 +1,3 @@
+# The demos are shown inside the component pages. Search engines should list the pages, not the frames.
+/demos/*
+  X-Robots-Tag: noindex

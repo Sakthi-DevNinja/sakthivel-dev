@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build && vite build --ssr entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "publish-reel": "node scripts/publish-reel.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.18",
