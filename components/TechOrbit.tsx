@@ -155,6 +155,7 @@ export const TechOrbit: React.FC = () => {
               key={key}
               ref={(el) => { itemRefs.current[idx] = el; }}
               title={tech.label}
+              style={{ opacity: 0 }} // hidden until the script places it on its orbit
               className="absolute left-0 top-0 w-11 h-11 rounded-xl grid place-items-center bg-neutral-950/80 border border-white/10 backdrop-blur-sm shadow-lg shadow-black/50 will-change-transform"
             >
               <span className="w-7 h-7 grid place-items-center">{tech.node}</span>

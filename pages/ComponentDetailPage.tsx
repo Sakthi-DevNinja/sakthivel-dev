@@ -8,7 +8,11 @@ import { LIBRARY, LIBRARY_GROUPS } from "../library/registry";
 import { DOCS, SETUP_NOTE } from "../library/docs";
 import { CodeBlock } from "../library/CodeBlock";
 
-const formatDate = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+const formatDate = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+
+/** Whole sentences only, up to the 160 characters a search result shows */
+const shortDescription = (text: string) =>
+  text.split(/(?<=\.) /).reduce((out, s) => (out && `${out} ${s}`.length > 160 ? out : `${out} ${s}`.trim()), "");
 
 const SectionTitle: React.FC<{ id: string; children: React.ReactNode }> = ({ id, children }) => (
   <h2 id={id} className="scroll-mt-28 text-2xl md:text-3xl font-semibold tracking-tight mb-5">{children}</h2>
@@ -22,8 +26,8 @@ const ComponentDetailPage: React.FC = () => {
   const docs = entry ? DOCS[entry.id] : undefined;
 
   usePageMeta({
-    title: entry ? `${entry.name}: code and usage | Sakthivel S` : "Component Library | Sakthivel S",
-    description: entry ? `${entry.description} Live preview, props, usage tips and the full React and Tailwind source.` : "",
+    title: entry ? `Sakthivel S | ${entry.name}: code and usage` : "Sakthivel S | Component Library",
+    description: entry ? shortDescription(`${entry.description} Live preview, props, tips and full React source.`) : "",
     path: entry ? `/components/${entry.id}/` : "/components/",
   });
 

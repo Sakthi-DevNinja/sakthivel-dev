@@ -2,20 +2,22 @@ import React from 'react';
 
 type Theme = 'dark' | 'light';
 
-const readTheme = (): Theme =>
-  typeof document !== 'undefined' && document.documentElement.classList.contains('light') ? 'light' : 'dark';
+const readTheme = (): Theme => (document.documentElement.classList.contains('light') ? 'light' : 'dark');
+
+// Two switches can be on screen (bar and phone menu): both follow the <html> class
+const subscribe = (onChange: () => void) => {
+  const mo = new MutationObserver(onChange);
+  mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  return () => mo.disconnect();
+};
 
 /** Round glass button that switches the whole site between dark (default) and light, and remembers the choice. */
 export const ThemeToggle: React.FC<{ className?: string; withLabel?: boolean; tabIndex?: number }> = ({ className = '', withLabel = false, tabIndex }) => {
-  const [theme, setTheme] = React.useState<Theme>(readTheme);
+  const theme = React.useSyncExternalStore<Theme>(subscribe, readTheme, () => 'dark');
 
-  // Two switches can be on screen (bar and phone menu): both follow the <html> class
   React.useEffect(() => {
     // Browser bar colour matches a theme saved on an earlier visit
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', readTheme() === 'light' ? '#f4f6f9' : '#000000');
-    const mo = new MutationObserver(() => setTheme(readTheme()));
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
-    return () => mo.disconnect();
   }, []);
 
   const toggle = () => {
@@ -29,7 +31,6 @@ export const ThemeToggle: React.FC<{ className?: string; withLabel?: boolean; ta
 
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'light' ? '#f4f6f9' : '#000000');
     try { localStorage.setItem('theme', next); } catch { /* private mode: the choice just isn't kept */ }
-    setTheme(next);
   };
 
   const toLight = theme === 'dark';

@@ -9,8 +9,8 @@
       try { if (localStorage.getItem('theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
     </script>
 
-    <title>Sakthivel S | Full Stack Developer | Frontend & UI/UX</title>
-    <meta name="description" content="Sakthivel S – Full Stack Developer with a Frontend & UI/UX focus. 3.8 years building ERP and SaaS products with JavaScript, React, PHP, MySQL and Figma. Explore my portfolio and projects." />
+    <title>Sakthivel S | Full Stack Developer | Frontend &amp; UI/UX</title>
+    <meta name="description" content="Sakthivel S is a Full Stack Developer from Krishnagiri, Tamil Nadu, building ERP and SaaS products with JavaScript, React, PHP, MySQL and Figma." />
     <meta name="robots" content="index, follow" />
     <meta name="author" content="Sakthivel S" />
     <link rel="canonical" href="https://iamsakthi.in/" />
@@ -25,45 +25,84 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
     <link rel="manifest" href="/favicons/site.webmanifest">
 
+    <!-- Titles, descriptions, canonical and share tags are rewritten for each page at build time (scripts/prerender.mjs) -->
     <!-- Open Graph -->
-    <meta property="og:title" content="Sakthivel S | Full Stack Developer | Frontend & UI/UX" />
-    <meta property="og:description" content="Full Stack Developer with a Frontend & UI/UX focus — JavaScript, React, PHP, MySQL and Figma." />
-    <meta property="og:image" content="https://iamsakthi.in/owner/profile.webp" />
+    <meta property="og:title" content="Sakthivel S | Full Stack Developer | Frontend &amp; UI/UX" />
+    <meta property="og:description" content="Sakthivel S is a Full Stack Developer from Krishnagiri, Tamil Nadu, building ERP and SaaS products with JavaScript, React, PHP, MySQL and Figma." />
+    <meta property="og:image" content="https://iamsakthi.in/owner/sakthivel-s-share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Sakthivel S, Full Stack Developer" />
     <meta property="og:url" content="https://iamsakthi.in/" />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Sakthivel S" />
     <meta property="og:locale" content="en_IN" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Sakthivel S | Full Stack Developer" />
-    <meta name="twitter:description" content="I design it. I build it. Full stack web apps for ERP & SaaS products." />
-    <meta name="twitter:image" content="https://iamsakthi.in/owner/profile.webp" />
+    <meta name="twitter:title" content="Sakthivel S | Full Stack Developer | Frontend &amp; UI/UX" />
+    <meta name="twitter:description" content="Sakthivel S is a Full Stack Developer from Krishnagiri, Tamil Nadu, building ERP and SaaS products with JavaScript, React, PHP, MySQL and Figma." />
+    <meta name="twitter:image" content="https://iamsakthi.in/owner/sakthivel-s-share.jpg" />
+    <meta name="twitter:image:alt" content="Sakthivel S, Full Stack Developer" />
 
-    <!-- Structured Data -->
+    <!-- home-only:start -->
+    <!-- Structured data -->
     <script type="application/ld+json">
     {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Sakthivel S",
-    "url": "https://iamsakthi.in/",
-    "jobTitle": "Full Stack Developer",
-    "description": "Full Stack Developer with a Frontend & UI/UX focus, building ERP and SaaS web applications.",
-    "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Bengaluru",
-        "addressRegion": "Karnataka",
-        "addressCountry": "India"
-    },
-    "sameAs": [
-        "https://www.linkedin.com/in/sakthivel-dev",
-        "https://github.com/Sakthi-DevNinja",
-        "https://www.instagram.com/i_am_sakthi_dev/"
-        ]
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://iamsakthi.in/#website",
+          "url": "https://iamsakthi.in/",
+          "name": "Sakthivel S",
+          "inLanguage": "en",
+          "publisher": { "@id": "https://iamsakthi.in/#person" }
+        },
+        {
+          "@type": "ProfilePage",
+          "@id": "https://iamsakthi.in/#profilepage",
+          "url": "https://iamsakthi.in/",
+          "name": "Sakthivel S | Full Stack Developer",
+          "isPartOf": { "@id": "https://iamsakthi.in/#website" },
+          "mainEntity": { "@id": "https://iamsakthi.in/#person" }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://iamsakthi.in/#person",
+          "name": "Sakthivel S",
+          "alternateName": ["Sakthivel", "Sakthi"],
+          "jobTitle": "Full Stack Developer",
+          "description": "Sakthivel S is a Full Stack Developer from Krishnagiri, Tamil Nadu, with 3.8 years of experience building ERP and SaaS products.",
+          "url": "https://iamsakthi.in/",
+          "image": "https://iamsakthi.in/owner/sakthivel-s-full-stack-developer.webp",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Krishnagiri",
+            "addressRegion": "Tamil Nadu",
+            "addressCountry": "IN"
+          },
+          "alumniOf": [
+            { "@type": "CollegeOrUniversity", "name": "Hindusthan College of Engineering & Technology" },
+            { "@type": "CollegeOrUniversity", "name": "Government Arts College, Dharmapuri" }
+          ],
+          "hasCredential": [
+            { "@type": "EducationalOccupationalCredential", "credentialCategory": "degree", "name": "Master of Computer Applications (MCA)" },
+            { "@type": "EducationalOccupationalCredential", "credentialCategory": "degree", "name": "Bachelor of Computer Applications (BCA)" }
+          ],
+          "knowsAbout": ["JavaScript", "React", "PHP", "MySQL", "REST APIs", "jQuery", "HTML", "CSS", "Tailwind CSS", "Bootstrap", "Figma", "UI/UX design", "Progressive web apps", "ERP software"],
+          "sameAs": [
+            "https://www.linkedin.com/in/sakthivel-dev",
+            "https://github.com/Sakthi-DevNinja"
+          ]
+        }
+      ]
     }
     </script>
 
     <!-- Hero photo: start downloading it right away, it is the largest thing on the first screen -->
-    <link rel="preload" as="image" href="/owner/sakthi.webp" type="image/webp" fetchpriority="high">
+    <link rel="preload" as="image" href="/owner/sakthivel-s-full-stack-developer.webp" type="image/webp" fetchpriority="high">
+    <!-- home-only:end -->
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

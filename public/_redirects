@@ -1,4 +1,10 @@
 https://iamsakthi.netlify.app/* https://iamsakthi.in/:splat 301!
 http://iamsakthi.in/* https://iamsakthi.in/:splat 301!
+https://www.iamsakthi.in/* https://iamsakthi.in/:splat 301!
 
-/* /index.html 200
+# Old photo address
+/owner/sakthi.webp /owner/sakthivel-s-full-stack-developer.webp 301
+
+# Every page has its own HTML file, which wins over these rules. Pages that are gone go to their section.
+/product-lab/* /product-lab/ 301
+/components/* /components/ 301

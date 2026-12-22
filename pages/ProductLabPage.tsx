@@ -7,7 +7,7 @@ import { usePageMeta } from "../components/usePageMeta";
 
 const ProductLabPage: React.FC = () => {
   usePageMeta({
-    title: "Product Lab | Sakthivel S",
+    title: "Sakthivel S | Product Lab",
     description: "Tools and products Sakthivel S designs and builds end to end, to try new ideas. The first build is coming soon.",
     path: "/product-lab/",
   });

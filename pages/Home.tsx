@@ -28,7 +28,7 @@ import {
 import { SocialMedia } from "../components/SocialMedia";
 import { Footer } from "../components/Footer";
 
-const PROFILE_IMAGE = "/owner/sakthi.webp";
+const PROFILE_IMAGE = "/owner/sakthivel-s-full-stack-developer.webp";
 
 const EMAIL = "iamsakthi.dev@gmail.com";
 const LINKEDIN_URL = "https://linkedin.com/in/sakthivel-dev";
@@ -48,7 +48,7 @@ const Home: React.FC = () => {
   const navigate = useNavigate();
   usePageMeta({
     title: "Sakthivel S | Full Stack Developer | Frontend & UI/UX",
-    description: "Sakthivel S \u2013 Full Stack Developer with a Frontend & UI/UX focus. 3.8 years building ERP and SaaS products with JavaScript, React, PHP, MySQL and Figma. Explore my portfolio and projects.",
+    description: "Sakthivel S is a Full Stack Developer from Krishnagiri, Tamil Nadu, building ERP and SaaS products with JavaScript, React, PHP, MySQL and Figma.",
     path: '/',
   });
 
@@ -134,9 +134,14 @@ const Home: React.FC = () => {
           <div className="relative max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] gap-10 items-center">
             <div>
               <StatusPill className="enter-rise">Open to new roles</StatusPill>
-              <p className="enter-rise mt-7 mono text-sm text-accent-soft tracking-wide">Full Stack Developer · Frontend &amp; UI/UX</p>
-              <h1 className="enter-rise mt-3 text-[3.4rem] min-[400px]:text-7xl md:text-8xl lg:text-[7.4rem] font-bold leading-[0.92] tracking-[-0.045em] metallic-text pb-2">
-                {PERSON_NAME}
+              {/* One heading for search and screen readers, "Sakthivel S – Full Stack Developer": the role line sits above the name */}
+              <h1 className="enter-rise mt-7 flex flex-col-reverse">
+                <span className="mt-3 block text-[3.4rem] min-[400px]:text-7xl md:text-8xl lg:text-[7.4rem] font-bold leading-[0.92] tracking-[-0.045em] metallic-text pb-2">
+                  {PERSON_NAME}
+                </span>
+                <span className="mono text-sm font-normal text-accent-soft tracking-wide after:content-['_·_Frontend_&_UI/UX']">
+                  <span className="sr-only"> – </span>Full Stack Developer
+                </span>
               </h1>
               <p className="enter-rise mt-6 max-w-[40ch] text-lg md:text-xl text-neutral-300 leading-relaxed">
                 I design the screens and build them for real: the interface, the APIs and the database behind it.
@@ -220,11 +225,12 @@ const Home: React.FC = () => {
             </p>
 
             <div className="flex flex-col gap-8">
-              {ORDERED_SYSTEMS
-                .slice(0, expanded ? ORDERED_SYSTEMS.length : INITIAL_COUNT)
-                .map((system, idx) => (
-                  <ProjectCard key={system.id} project={system} flip={idx % 2 === 1} />
-                ))}
+              {/* All projects are in the page's HTML; the later ones stay hidden until "Show all" */}
+              {ORDERED_SYSTEMS.map((system, idx) => (
+                <div key={system.id} hidden={!expanded && idx >= INITIAL_COUNT}>
+                  <ProjectCard project={system} flip={idx % 2 === 1} />
+                </div>
+              ))}
             </div>
 
             {ORDERED_SYSTEMS.length > INITIAL_COUNT && (
@@ -272,7 +278,7 @@ const Home: React.FC = () => {
                   {/* Same cut-out photo as the hero, on a soft blue glow */}
                   <img
                     src={PROFILE_IMAGE}
-                    alt={PERSON_NAME}
+                    alt={`${PERSON_NAME}, Full Stack Developer`}
                     loading="lazy"
                     width={791}
                     height={1215}
@@ -483,6 +489,7 @@ const Home: React.FC = () => {
                 <span>Or write to</span>
                 <a href={`mailto:${EMAIL}`} className="mono text-accent-soft underline decoration-accent/40 underline-offset-4 hover:decoration-accent-soft">{EMAIL}</a>
               </p>
+              <p className="mt-2 text-muted">Krishnagiri, Tamil Nadu, India · Open to work in Bengaluru</p>
             </div>
           </div>
         </section>

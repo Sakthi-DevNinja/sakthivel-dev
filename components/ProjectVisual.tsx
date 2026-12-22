@@ -213,6 +213,24 @@ const Community = () => (
   </div>
 );
 
+/** What each picture shows, for screen readers and search */
+const SHOWS: Record<string, string> = {
+  'restaurant-website': 'restaurant home page with its menu admin',
+  'mirabella-ministry': 'phone app home screen and a song screen',
+  'ticket-management': 'ticket board with open, in progress, review and closed columns',
+  'time-tracking': 'running timer and hours by type of work',
+  'in-ticket-chat': 'phone chat inside a support ticket',
+  'field-service-app': "phone list of a technician's jobs for the day",
+  'customer-verification': 'phone screen for entering a verification code',
+  'b2b-order-app': 'phone product catalogue with a new order',
+  'service-agreement-dashboard': 'dashboard of service agreements and planned visits',
+  'lead-follow-up-dashboard': 'dashboard of leads, calls and follow-ups',
+  'management-dashboards': 'business overview dashboard with key numbers and a chart',
+};
+
+export const visualAlt = (id: string, name: string) =>
+  SHOWS[id] ? `${name}: ${SHOWS[id]} (recreated design)` : name;
+
 export const ProjectVisual: React.FC<{ id: string; name: string }> = ({ id, name }) => {
   switch (id) {
     case 'restaurant-website':

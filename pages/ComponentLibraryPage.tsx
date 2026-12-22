@@ -5,12 +5,14 @@ import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
 import { LIBRARY, LIBRARY_GROUPS, LibraryEntry, LibraryGroup } from "../library/registry";
 import { usePageMeta } from "../components/usePageMeta";
+import { useHydrated } from "../components/useHydrated";
 
 const isNew = (iso: string) => Date.now() - new Date(iso).getTime() < 30 * 24 * 60 * 60 * 1000;
-const formatDate = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+const formatDate = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 
 const EntryCard: React.FC<{ entry: LibraryEntry }> = ({ entry }) => {
   const stamp = entry.updated ?? entry.added;
+  const hydrated = useHydrated();
 
   return (
     <article
@@ -23,7 +25,7 @@ const EntryCard: React.FC<{ entry: LibraryEntry }> = ({ entry }) => {
       <div className="p-6 flex flex-col gap-3 grow">
         <div className="flex flex-wrap items-center gap-2">
           <h3 className="text-xl font-semibold text-ink">{entry.name}</h3>
-          {isNew(stamp) && (
+          {hydrated && isNew(stamp) && (
             <span className="rounded-full bg-accent/15 text-accent-soft px-2.5 py-0.5 text-xs font-semibold">
               {entry.updated ? "Updated" : "New"}
             </span>
@@ -52,14 +54,15 @@ const EntryCard: React.FC<{ entry: LibraryEntry }> = ({ entry }) => {
 const ComponentLibraryPage: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  const hydrated = useHydrated();
   usePageMeta({
-    title: "Component Library | Sakthivel S",
-    description: "Live UI components by Sakthivel S: the components behind this portfolio, glassmorphism, experiments and more, each with its full React and Tailwind source code.",
+    title: "Sakthivel S | Component Library",
+    description: "Live UI components by Sakthivel S: the ones behind this portfolio, glassmorphism and experiments, each with its full React and Tailwind source.",
     path: "/components/",
   });
 
   const counts = Object.fromEntries(LIBRARY_GROUPS.map(g => [g.id, LIBRARY.filter(e => e.group === g.id).length])) as Record<LibraryGroup, number>;
-  const fromHash = location.hash.slice(1) as LibraryGroup;
+  const fromHash = (hydrated ? location.hash.slice(1) : "") as LibraryGroup;
   const firstFilled = LIBRARY_GROUPS.find(g => counts[g.id] > 0)?.id ?? LIBRARY_GROUPS[0].id;
   const active = LIBRARY_GROUPS.some(g => g.id === fromHash) ? fromHash : firstFilled;
   const group = LIBRARY_GROUPS.find(g => g.id === active)!;

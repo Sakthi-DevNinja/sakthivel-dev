@@ -14,7 +14,7 @@ const ProductDetailPage: React.FC = () => {
   const product = PRODUCTS.find(p => p.id === id && !p.teaser);
 
   usePageMeta({
-    title: product ? `${product.name} case study | Sakthivel S` : "Product Lab | Sakthivel S",
+    title: product ? `Sakthivel S | ${product.name} case study` : "Sakthivel S | Product Lab",
     description: product ? `${product.tagline} ${product.description}` : "",
     path: product ? `/product-lab/${product.id}/` : "/product-lab/",
   });

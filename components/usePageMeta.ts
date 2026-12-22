@@ -12,11 +12,18 @@ const setMeta = (attr: 'name' | 'property', key: string, value: string) => {
   el.setAttribute('content', value);
 };
 
+export interface PageMeta { title: string; description: string; path: string }
+
+/** Filled while a page is pre-rendered, so the build can write its head tags (entry-server.tsx) */
+export const pageMeta: { current: PageMeta | null } = { current: null };
+
 /**
  * Per-page SEO for this single-page app: title, description, canonical and share tags.
  * `path` is the page's own URL path, e.g. "/components/".
  */
-export const usePageMeta = ({ title, description, path }: { title: string; description: string; path: string }) => {
+export const usePageMeta = ({ title, description, path }: PageMeta) => {
+  if (typeof window === 'undefined') pageMeta.current = { title, description, path };
+
   useEffect(() => {
     const url = `${SITE}${path}`;
     document.title = title;

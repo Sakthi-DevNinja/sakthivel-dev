@@ -2,7 +2,7 @@ import React from 'react';
 import { FeaturesDisclosure } from './ui/FeaturesDisclosure';
 import { TechTags } from './ui/TechTags';
 import { SystemWork } from '../types';
-import { ProjectVisual } from './ProjectVisual';
+import { ProjectVisual, visualAlt } from './ProjectVisual';
 
 /**
  * One project as a case-study row: a visual on one side, the story on the other.
@@ -16,6 +16,8 @@ export const ProjectCard: React.FC<{ project: SystemWork; flip?: boolean }> = ({
       }`}
     >
       <div
+        role="img"
+        aria-label={visualAlt(project.id, project.name)}
         className={`relative min-h-72 lg:min-h-full flex items-center justify-center overflow-hidden px-6 py-10 bg-[radial-gradient(90%_80%_at_30%_20%,rgba(37,99,235,0.22),transparent_60%),#050505] ${
           flip ? 'lg:order-2' : ''
         }`}

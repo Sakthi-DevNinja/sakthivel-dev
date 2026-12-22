@@ -4,7 +4,7 @@ import { SystemWork, ExperienceItem, CapabilityGroup, Product } from './types';
 export const PERSON_NAME = "Sakthivel S";
 export const HEADLINE = "Full Stack Developer | Frontend & UI/UX Engineer | JavaScript, React, PHP, MySQL, REST APIs | Figma | 3.7 Years in ERP & SaaS Products";
 
-export const ABOUT_TEXT = `I am a Full Stack Developer with a strong UI/UX and frontend focus, and 3 years 8 months of experience building real-world ERP and SaaS products. I design it, and I build it — from the first layout sketch to production interfaces, backed by clean APIs and optimized SQL.
+export const ABOUT_TEXT = `Sakthivel S is a Full Stack Developer from Krishnagiri, Tamil Nadu, with 3.8 years of experience building ERP and SaaS products. I have a strong UI/UX and frontend focus. I design it, and I build it — from the first layout sketch to production interfaces, backed by clean APIs and optimized SQL.
 
 At EssEmm Technologies, a product-based company in Coimbatore, I worked on an enterprise ERP platform used by 25+ companies for presales, service management, reporting and internal workflows. I was the only UI developer on the team, and I grew from UI/UX into full stack development — designing every screen and building most of the tools I worked on end to end.
 
