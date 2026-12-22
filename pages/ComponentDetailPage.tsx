@@ -1,8 +1,9 @@
 import React from "react";
-import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { PERSON_NAME } from "../constants";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
+import NotFoundPage from "./NotFoundPage";
 import { usePageMeta } from "../components/usePageMeta";
 import { LIBRARY, LIBRARY_GROUPS } from "../library/registry";
 import { DOCS, SETUP_NOTE } from "../library/docs";
@@ -25,15 +26,15 @@ const ComponentDetailPage: React.FC = () => {
   const entry = LIBRARY.find(e => e.id === id);
   const docs = entry ? DOCS[entry.id] : undefined;
 
-  usePageMeta({
-    title: entry ? `Sakthivel S | ${entry.name}: code and usage` : "Sakthivel S | Component Library",
-    description: entry ? shortDescription(`${entry.description} Live preview, props, tips and full React source.`) : "",
-    path: entry ? `/components/${entry.id}/` : "/components/",
-  });
+  usePageMeta(entry ? {
+    title: `Sakthivel S | ${entry.name}: code and usage`,
+    description: shortDescription(`${entry.description} Live preview, props, tips and full React source.`),
+    path: `/components/${entry.id}/`,
+  } : null);
 
   React.useEffect(() => { window.scrollTo(0, 0); }, [id]);
 
-  if (!entry) return <Navigate to="/components/" replace />;
+  if (!entry) return <NotFoundPage />;
 
   const group = LIBRARY_GROUPS.find(g => g.id === entry.group)!;
   const siblings = LIBRARY.filter(e => e.group === entry.group);

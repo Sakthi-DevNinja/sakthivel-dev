@@ -19,12 +19,15 @@ export const pageMeta: { current: PageMeta | null } = { current: null };
 
 /**
  * Per-page SEO for this single-page app: title, description, canonical and share tags.
+ * Pass null when the address has no page (the not-found page sets its own title).
  * `path` is the page's own URL path, e.g. "/components/".
  */
-export const usePageMeta = ({ title, description, path }: PageMeta) => {
-  if (typeof window === 'undefined') pageMeta.current = { title, description, path };
+export const usePageMeta = (meta: PageMeta | null) => {
+  const { title, description, path } = meta ?? { title: '', description: '', path: '' };
+  if (meta && typeof window === 'undefined') pageMeta.current = { title, description, path };
 
   useEffect(() => {
+    if (!path) return;
     const url = `${SITE}${path}`;
     document.title = title;
     setMeta('name', 'description', description);

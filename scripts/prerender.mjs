@@ -8,7 +8,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
 const SITE = 'https://iamsakthi.in';
 
-const { ROUTES, render } = await import(pathToFileURL(path.join(root, 'dist-ssr/entry-server.js')).href);
+const { ROUTES, render, renderNotFound } = await import(pathToFileURL(path.join(root, 'dist-ssr/entry-server.js')).href);
 const template = await readFile(path.join(dist, 'index.html'), 'utf8');
 
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -41,9 +41,13 @@ for (const route of ROUTES) {
   await writeFile(file, html);
 }
 
-// Unknown addresses: an empty shell with a real 404 status; the app then opens the home page
+// Unknown addresses: Netlify serves 404.html with a real 404 status
 let notFound = dropHomeOnly(template);
 notFound = swap(notFound, /<link rel="canonical"[^>]*>\s*/, '');
+notFound = swap(notFound, /<meta property="og:url"[^>]*>\s*/, '');
+notFound = swap(notFound, /<title>[^<]*<\/title>/, '<title>Page not found | Sakthivel S</title>');
+for (const key of ['og:title', 'twitter:title']) notFound = setMeta(notFound, key, 'Page not found | Sakthivel S');
+notFound = swap(notFound, /<div id="root"><\/div>/, `<div id="root">${renderNotFound()}</div>`);
 for (const key of ['robots', 'googlebot']) notFound = setMeta(notFound, key, 'noindex');
 await writeFile(path.join(dist, '404.html'), notFound);
 

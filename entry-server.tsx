@@ -19,13 +19,19 @@ export const ROUTES = [
   ...LIBRARY.map(e => `/components/${e.id}/`),
 ];
 
-export const render = (url: string): { html: string; meta: PageMeta } => {
-  pageMeta.current = null;
-  const html = renderToString(
+const renderAt = (url: string) =>
+  renderToString(
     <StaticRouter location={url}>
       <AppRoutes pages={{ ProductLabPage, ProductDetailPage, ComponentLibraryPage, ComponentDetailPage }} />
     </StaticRouter>
   );
+
+/** Any address outside ROUTES shows the not-found page */
+export const renderNotFound = () => renderAt('/404');
+
+export const render = (url: string): { html: string; meta: PageMeta } => {
+  pageMeta.current = null;
+  const html = renderAt(url);
   if (!pageMeta.current) throw new Error(`${url} does not call usePageMeta`);
   return { html, meta: pageMeta.current };
 };

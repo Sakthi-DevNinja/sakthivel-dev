@@ -1,9 +1,10 @@
 import React from "react";
-import { useParams, useNavigate, Navigate } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import { PRODUCTS, PERSON_NAME } from "../constants";
 import { ProductDetailView } from "../components/ProductDetailView";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
+import NotFoundPage from "./NotFoundPage";
 import { usePageMeta } from "../components/usePageMeta";
 
 const ProductDetailPage: React.FC = () => {
@@ -13,14 +14,14 @@ const ProductDetailPage: React.FC = () => {
 
   const product = PRODUCTS.find(p => p.id === id && !p.teaser);
 
-  usePageMeta({
-    title: product ? `Sakthivel S | ${product.name} case study` : "Sakthivel S | Product Lab",
-    description: product ? `${product.tagline} ${product.description}` : "",
-    path: product ? `/product-lab/${product.id}/` : "/product-lab/",
-  });
+  usePageMeta(product ? {
+    title: `Sakthivel S | ${product.name} case study`,
+    description: `${product.tagline} ${product.description}`,
+    path: `/product-lab/${product.id}/`,
+  } : null);
 
   if (!product) {
-    return <Navigate to="/product-lab/" replace />;
+    return <NotFoundPage />;
   }
 
   return (
