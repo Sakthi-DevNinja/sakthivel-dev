@@ -77,12 +77,19 @@ const ComponentDetailPage: React.FC = () => {
             {USAGE_LABEL[entry.usage]} · {entry.updated ? "Updated" : "Added"} {formatDate(entry.updated ?? entry.added)}
           </p>
           {entry.download && (
-            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <div className="mt-6 flex flex-wrap items-center gap-3">
               <ButtonLink href={entry.download.href} download>
                 <svg className="mr-2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14" /></svg>
                 Download zip
               </ButtonLink>
-              <p className="text-sm text-muted">{entry.download.note}</p>
+              {entry.github && (
+                <ButtonLink variant="glass" href={entry.github} target="_blank" rel="noopener noreferrer">
+                  <svg className="mr-2" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-3.16 19.5c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34a2.65 2.65 0 00-1.11-1.46c-.9-.62.07-.6.07-.6a2.1 2.1 0 011.53 1.03 2.13 2.13 0 002.9.83 2.13 2.13 0 01.63-1.34c-2.22-.25-4.55-1.11-4.55-4.95a3.87 3.87 0 011.03-2.69 3.6 3.6 0 01.1-2.65s.84-.27 2.75 1.02a9.5 9.5 0 015 0c1.9-1.29 2.74-1.02 2.74-1.02a3.6 3.6 0 01.1 2.65 3.87 3.87 0 011.02 2.69c0 3.85-2.34 4.7-4.57 4.94a2.38 2.38 0 01.67 1.85v2.75c0 .27.18.58.69.48A10 10 0 0012 2z" /></svg>
+                  View on GitHub
+                  <span className="sr-only">(opens in a new tab)</span>
+                </ButtonLink>
+              )}
+              <p className="basis-full text-sm text-muted">{entry.download.note}</p>
             </div>
           )}
         </header>

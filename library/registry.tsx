@@ -61,6 +61,8 @@ export interface LibraryEntry {
   cover?: React.ReactNode;
   /** A ready-to-run project in public/downloads/ */
   download?: { href: string; note: string };
+  /** The component's folder on GitHub */
+  github?: string;
   /** Full source files shown on the component page. Leave out when there is a download: the zip has them. */
   files?: { path: string; source: string }[];
   /** How it came about, shown as USAGE_LABEL */
@@ -263,5 +265,6 @@ export const LIBRARY: LibraryEntry[] = [
       />
     ),
     download: { href: '/downloads/delete-with-undo.zip', note: 'Free, MIT licence. Open open-me.html to try it without installing.' },
+    github: 'https://github.com/iamsakthi-in/ui-components/tree/main/delete-with-undo',
   },
 ];
