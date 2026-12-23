@@ -81,12 +81,13 @@ export interface LibraryEntry {
 const PORTFOLIO_DATE = '2026-12-16';
 
 /** A component from reels/, running in its own frame so its styles never mix with the site's */
-const ReelDemo: React.FC<{ id: string; name: string }> = ({ id, name }) => (
+/** height: set it when the demo needs more room than usual */
+const ReelDemo: React.FC<{ id: string; name: string; height?: string }> = ({ id, name, height = 'h-[46rem]' }) => (
   <iframe
     src={`/demos/${id}/index.html`}
     title={`${name}, live demo`}
     loading="lazy"
-    className="block -mx-4 w-[calc(100%+2rem)] sm:mx-0 sm:w-full h-[46rem] rounded-2xl border-0 bg-white"
+    className={`block -mx-4 w-[calc(100%+2rem)] sm:mx-0 sm:w-full ${height} rounded-2xl border-0 bg-white`}
   />
 );
 
@@ -334,5 +335,27 @@ export const LIBRARY: LibraryEntry[] = [
     ),
     download: { href: '/downloads/coupon-apply.zip', note: 'Free, MIT licence. Open open-me.html to try it without installing.' },
     github: 'https://github.com/iamsakthi-in/ui-components/tree/main/coupon-apply',
+  },
+  {
+    id: 'file-upload',
+    name: 'File upload',
+    group: 'animated',
+    description: 'A glass files dashboard for phones, tablets and desktops. When the internet goes off, each file waits where it stopped. When it is back, the upload continues from the same place.',
+    usage: 'ai-assisted',
+    added: '2027-01-14',
+    scheduled: true,
+    preview: <ReelDemo id="file-upload" name="File upload" height="h-[71.5rem] sm:h-[74.5rem] md:h-[66.5rem]" />,
+    cover: (
+      <img
+        src="/demos/covers/file-upload.jpg"
+        alt="An orange glass folder with a photo, a house plan and a video in it"
+        width={577}
+        height={328}
+        loading="lazy"
+        className="w-full rounded-2xl"
+      />
+    ),
+    download: { href: '/downloads/file-upload.zip', note: 'Free, MIT licence. Open open-me.html to try it without installing.' },
+    github: 'https://github.com/iamsakthi-in/ui-components/tree/main/file-upload',
   },
 ];

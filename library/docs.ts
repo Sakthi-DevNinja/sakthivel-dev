@@ -392,6 +392,53 @@ async function checkCoupon(code) {
       'Every style name starts with cpn-, so it does not change the rest of your page.',
     ],
   },
+  'file-upload': {
+    setup: 'You need React and one package: npm install gsap. Then copy the component folder from the zip into your project. The styles load by themselves, and you do not need Tailwind.',
+    importLine: `import FileUpload from './component/FileUpload.jsx';`,
+    example: `// Before a file starts, and again after every break
+async function onStart({ file, id, signal }) {
+  const answer = await fetch('/api/uploads', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ id, name: file.name, size: file.size }),
+    signal,
+  });
+  if (!answer.ok) throw new Error('No answer');
+  return answer.json(); // { id: 'a1b2', received: 0 }
+}
+
+// One small part of the file at a time
+async function onPart({ id, part, start, signal }) {
+  const answer = await fetch(\`/api/uploads/\${id}?start=\${start}\`, { method: 'PUT', body: part, signal });
+  if (answer.status === 413) return { problem: 'Your storage is full' };
+  if (!answer.ok) throw new Error('No answer');
+}
+
+<FileUpload onStart={onStart} onPart={onPart} />`,
+    props: [
+      { name: 'onStart', type: '({ file, id, signal }) => Promise', default: 'required', note: 'Runs before a file starts and after every break. Return { id, received }, where received is the number of bytes your server already has. Return { problem } to refuse the file.' },
+      { name: 'onPart', type: '({ id, file, part, start, signal }) => Promise', default: 'required', note: 'Sends one part of the file. Return { problem } to stop the file and show the reason.' },
+      { name: 'onDone', type: '({ id, file }) => void', default: 'none', note: 'Called when a file is complete.' },
+      { name: 'onRemove', type: '({ id, file }) => void', default: 'none', note: 'Called when someone removes a file, so your server can delete it.' },
+      { name: 'saved', type: '{ id, name, type, size, date, url }[]', default: 'none', note: 'Files that were uploaded before. The url is a small picture.' },
+      { name: 'storage', type: 'number', default: 'none', note: 'Your storage in bytes. Shows how full it is.' },
+      { name: 'accept', type: 'string', default: 'all files', note: "The allowed file types, for example 'image/*,.pdf'." },
+      { name: 'maxSize', type: 'number', default: '2 GB', note: 'The biggest file allowed, in bytes.' },
+      { name: 'maxFiles', type: 'number', default: '12', note: 'The most files at one time.' },
+      { name: 'partSize', type: 'number', default: '1 MB', note: 'The size of one part, in bytes.' },
+      { name: 'sound', type: 'boolean', default: 'true', note: 'Small sounds.' },
+      { name: 'vibration', type: 'boolean', default: 'true', note: 'Small vibrations on Android phones.' },
+    ],
+    tips: [
+      'Your server saves each part at the position start and remembers how many bytes it has. That number is why nothing starts from zero.',
+      'Check the file type and the size on your server too. The component only checks them in the browser.',
+      'The layout follows the space you give it, so it also fits in a sidebar or a dialog. The full dashboard needs 940 px.',
+      'To change the colours, edit the list at the top of FileUpload.css. To change the words, the sounds or the vibrations, edit settings.js.',
+      'If onStart or onPart throws an error, the file waits and tries again by itself.',
+      "In Next.js, add 'use client' at the top of FileUpload.jsx.",
+      'Every style name starts with upl-, so it does not change the rest of your page.',
+    ],
+  },
 };
 
 /** Shown on every component page */

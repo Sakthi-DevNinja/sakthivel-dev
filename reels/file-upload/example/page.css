@@ -1,0 +1,39 @@
+/* Only for this example page. The component does not need it. */
+@font-face {
+  font-family: 'Inter';
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+
+body { margin: 0; background: #ff7a55; }
+
+#page { position: relative; overflow: clip; font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+
+/* Here the component fills the whole page */
+#page .upl { --upl-round: 0; display: grid; align-content: center; min-height: 100dvh; padding-bottom: 92px; }
+
+/* The two buttons under the component, only for trying it */
+.try { position: absolute; right: 0; bottom: 22px; left: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.try button { min-height: 48px; padding: 0 20px; border: 0; border-radius: 24px; background: #241026; color: #fff; font: 600 16px/1 'Inter', system-ui, sans-serif; letter-spacing: -0.015em; cursor: pointer; }
+.try button:focus-visible { outline: 3px solid #241026; outline-offset: 3px; }
+.try .net { display: inline-flex; align-items: center; gap: 12px; }
+.try .net i { position: relative; width: 44px; height: 26px; border-radius: 13px; background: #27b566; transition: background 200ms; }
+.try .net i::after { content: ''; position: absolute; top: 3px; left: 21px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: left 200ms; }
+.try .net[aria-checked='false'] i { background: #6b7280; }
+.try .net[aria-checked='false'] i::after { left: 3px; }
+
+.pointer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  width: 34px;
+  margin: -3px 0 0 -5px;
+  transform-origin: 5px 3px;
+  filter: drop-shadow(0 4px 5px rgb(20 10 30 / 0.35));
+  pointer-events: none;
+}
+
+@media (max-width: 359px) { .try { gap: 6px; } .try button { padding: 0 13px; font-size: 14px; } }
