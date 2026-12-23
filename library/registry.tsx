@@ -275,7 +275,7 @@ export const LIBRARY: LibraryEntry[] = [
     group: 'animated',
     description: 'People choose PDF, Excel or CSV, and a small printer prints the report while it is being made. On a computer, the finished file flies to the browser downloads.',
     usage: 'ai-assisted',
-    added: '2027-01-07',
+    added: '2027-01-05',
     scheduled: true,
     preview: <ReelDemo id="export-report" name="Export report" />,
     cover: (
@@ -297,7 +297,7 @@ export const LIBRARY: LibraryEntry[] = [
     group: 'animated',
     description: 'People choose a day and a free time on a desk calendar, and a rubber stamp books it. If someone else was faster, the nearest free time is offered.',
     usage: 'ai-assisted',
-    added: '2027-01-12',
+    added: '2027-01-07',
     scheduled: true,
     preview: <ReelDemo id="appointment-booking" name="Appointment booking" />,
     cover: (
@@ -319,7 +319,7 @@ export const LIBRARY: LibraryEntry[] = [
     group: 'animated',
     description: 'People type a code or pick a ticket. When it works, the end of the ticket tears off and lands on the bill, and the total goes down. When it does not, the ticket says why.',
     usage: 'ai-assisted',
-    added: '2027-01-14',
+    added: '2027-01-12',
     scheduled: true,
     preview: <ReelDemo id="coupon-apply" name="Coupon apply" />,
     cover: (
