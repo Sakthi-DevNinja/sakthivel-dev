@@ -439,6 +439,48 @@ async function onPart({ id, part, start, signal }) {
       'Every style name starts with upl-, so it does not change the rest of your page.',
     ],
   },
+  'otp-input': {
+    setup: 'You need React and one package: npm install gsap. Then copy the component folder from the zip into your project. The styles load by themselves, and you do not need Tailwind.',
+    importLine: `import OtpInput from './component/OtpInput.jsx';`,
+    example: `// Runs by itself when the last digit is in
+async function onCheck(code) {
+  const answer = await fetch('/api/code/check', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ code }),
+  });
+  if (!answer.ok) throw new Error('No answer');
+  return answer.json(); // {} when it is right, { problem: '2 tries left' } when it is wrong
+}
+
+<OtpInput
+  sentTo="+91 98••• ••210"
+  onCheck={onCheck}
+  onResend={() => fetch('/api/code/send', { method: 'POST' })}
+  onDone={() => openTheAccount()}
+/>`,
+    props: [
+      { name: 'onCheck', type: '(code, { signal }) => Promise', default: 'required', note: 'Gets the code. Return { problem } when it is wrong, or { problem, wait: 30 } to stop new tries for 30 seconds.' },
+      { name: 'onResend', type: '() => Promise', default: 'none', note: 'Sends a new code. Throw an error if it was not sent.' },
+      { name: 'onDone', type: '() => void', default: 'none', note: 'Called after the envelope is closed, for example to go on.' },
+      { name: 'sentTo', type: 'string', default: 'none', note: 'The phone number or email. Hide a part of it.' },
+      { name: 'onChangeAddress', type: '() => void', default: 'none', note: 'Shows a "Change" link on the letter.' },
+      { name: 'length', type: 'number', default: '6', note: 'How many digits, from 4 to 8.' },
+      { name: 'resendAfter', type: 'number', default: '30', note: 'Seconds until people can ask for a new code.' },
+      { name: 'autoFill', type: 'boolean', default: 'true', note: 'Android Chrome can read the code from the message.' },
+      { name: 'sound', type: 'boolean', default: 'true', note: 'Small sounds.' },
+      { name: 'vibration', type: 'boolean', default: 'true', note: 'Small vibrations on Android phones.' },
+    ],
+    tips: [
+      'Make the code and check it on your server, and stop after a few wrong tries. Never send the right code to the browser.',
+      'For automatic filling in Android Chrome, your site needs https and the last line of the message must be your address and the code: @example.com #482913. iPhones suggest the code above the keyboard.',
+      'If onCheck throws an error, the code stays in the boxes and people can check it again.',
+      'The layout follows the space you give it. The envelope moves beside the code from 900 px.',
+      'To change the colours, edit the list at the top of OtpInput.css. To change the words, the sounds or the vibrations, edit settings.js.',
+      "In Next.js, add 'use client' at the top of OtpInput.jsx.",
+      'Every style name starts with otp-, so it does not change the rest of your page.',
+    ],
+  },
 };
 
 /** Shown on every component page */

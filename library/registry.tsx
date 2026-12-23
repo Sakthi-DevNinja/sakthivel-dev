@@ -358,4 +358,26 @@ export const LIBRARY: LibraryEntry[] = [
     download: { href: '/downloads/file-upload.zip', note: 'Free, MIT licence. Open open-me.html to try it without installing.' },
     github: 'https://github.com/iamsakthi-in/ui-components/tree/main/file-upload',
   },
+  {
+    id: 'otp-input',
+    name: 'OTP input',
+    group: 'animated',
+    description: 'Paste the code and the numbers jump out of an envelope into the boxes. A wrong code falls out again and says how many tries are left. The right code closes the envelope with a green seal.',
+    usage: 'ai-assisted',
+    added: '2027-01-19',
+    scheduled: true,
+    preview: <ReelDemo id="otp-input" name="OTP input" height="h-[46rem] sm:h-[58.5rem]" />,
+    cover: (
+      <img
+        src="/demos/covers/otp-input.jpg"
+        alt="Six yellow number tiles jumping out of a paper envelope with a red wax seal"
+        width={577}
+        height={328}
+        loading="lazy"
+        className="w-full rounded-2xl"
+      />
+    ),
+    download: { href: '/downloads/otp-input.zip', note: 'Free, MIT licence. Open open-me.html to try it without installing.' },
+    github: 'https://github.com/iamsakthi-in/ui-components/tree/main/otp-input',
+  },
 ];
