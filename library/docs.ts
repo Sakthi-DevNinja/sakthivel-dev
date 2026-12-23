@@ -481,6 +481,44 @@ async function onCheck(code) {
       'Every style name starts with otp-, so it does not change the rest of your page.',
     ],
   },
+  'order-tracking': {
+    setup: 'You need React and one package: npm install gsap. Then copy the component folder from the zip into your project. The styles load by themselves, and you do not need Tailwind.',
+    importLine: `import OrderTracking from './component/OrderTracking.jsx';`,
+    example: `// The newest state of the order, from your server
+const order = {
+  step: 'onTheWay', // packed, onTheWay, near or delivered
+  progress: 0.4, // how far it is to the next stop
+  promisedAt: '2027-01-21T19:40:00+05:30',
+  arrivesAt: '2027-01-21T19:48:00+05:30',
+  reason: 'Heavy rain on the road',
+  times: { packed: '2027-01-21T19:12:00+05:30', onTheWay: '2027-01-21T19:25:00+05:30' },
+  rider: { name: 'Arun', phone: '+910000000000' },
+  updatedAt: '2027-01-21T19:30:00+05:30',
+};
+
+// Give it a new order and it plays what changed
+<OrderTracking
+  order={order}
+  onLeaveAtDoor={(wanted) => saveDoorChoice(wanted)}
+/>`,
+    props: [
+      { name: 'order', type: 'object', default: 'required', note: 'The newest state of the order. Only step and arrivesAt are needed.' },
+      { name: 'onLeaveAtDoor', type: '(wanted) => Promise', default: 'none', note: 'Shows "Leave at my door". Gets true or false. Throw an error if it was not saved.' },
+      { name: 'locale', type: 'string', default: "the browser's", note: 'How the time is written, for example en-IN.' },
+      { name: 'sound', type: 'boolean', default: 'true', note: 'Small sounds.' },
+      { name: 'vibration', type: 'boolean', default: 'true', note: 'Small vibrations on Android phones.' },
+    ],
+    tips: [
+      'Ask your server for the order every 15 seconds or so. The README has the code for it.',
+      'Keep promisedAt the same for the whole order. When arrivesAt is two minutes later or more, the component shows it as late.',
+      'Send updatedAt with every order. When there is no news for two minutes, people see how old the last update is.',
+      'Without a phone number for the rider, there is no Call button.',
+      'The layout follows the space you give it. The time moves beside the scooter from 900 px.',
+      'To change the colours, edit the list at the top of OrderTracking.css. To change the words, the sounds or the vibrations, edit settings.js.',
+      "In Next.js, add 'use client' at the top of OrderTracking.jsx.",
+      'Every style name starts with trk-, so it does not change the rest of your page.',
+    ],
+  },
 };
 
 /** Shown on every component page */

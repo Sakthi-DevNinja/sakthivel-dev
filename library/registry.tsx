@@ -380,4 +380,26 @@ export const LIBRARY: LibraryEntry[] = [
     download: { href: '/downloads/otp-input.zip', note: 'Free, MIT licence. Open open-me.html to try it without installing.' },
     github: 'https://github.com/iamsakthi-in/ui-components/tree/main/otp-input',
   },
+  {
+    id: 'order-tracking',
+    name: 'Order tracking',
+    group: 'animated',
+    description: 'A scooter rides through the city, and the road below it is the progress line. When the order is late, it rains and the new time shows next to the old one. At the end the parcel jumps out at the door.',
+    usage: 'ai-assisted',
+    added: '2027-01-21',
+    scheduled: true,
+    preview: <ReelDemo id="order-tracking" name="Order tracking" height="h-[48.5rem] sm:h-[62.5rem]" />,
+    cover: (
+      <img
+        src="/demos/covers/order-tracking.jpg"
+        alt="A delivery rider on a red scooter in a yellow city, 12 minutes away"
+        width={577}
+        height={328}
+        loading="lazy"
+        className="w-full rounded-2xl"
+      />
+    ),
+    download: { href: '/downloads/order-tracking.zip', note: 'Free, MIT licence. Open open-me.html to try it without installing.' },
+    github: 'https://github.com/iamsakthi-in/ui-components/tree/main/order-tracking',
+  },
 ];

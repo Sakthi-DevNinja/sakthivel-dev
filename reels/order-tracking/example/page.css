@@ -1,0 +1,24 @@
+/* Only for this example page. The component does not need it. */
+@font-face {
+  font-family: 'Inter';
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+body { margin: 0; background: #27242e; }
+
+#page { position: relative; overflow: clip; font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+
+/* Here the component fills the whole page */
+#page .trk { --trk-round: 0; min-height: 100dvh; padding-bottom: 76px; }
+
+/* The two buttons under the component, only for trying it */
+.try { position: absolute; right: 0; bottom: 16px; left: 0; z-index: 3; display: flex; justify-content: center; gap: 10px; }
+.try button { min-height: 48px; padding: 0 20px; border: 1.500px solid #6f6a7e; border-radius: 24px; background: transparent; color: #fff; font: 600 15px/1.2 'Inter', system-ui, sans-serif; letter-spacing: -0.015em; cursor: pointer; }
+.try button:disabled { opacity: 0.45; cursor: default; }
+.try button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+@media (max-height: 760px) and (max-width: 599px) { #page .trk { padding-bottom: 62px; } .try { bottom: 8px; } }
+
+.pointer { position: absolute; top: 0; left: 0; z-index: 5; width: 34px; margin: -3px 0 0 -5px; transform-origin: 5px 3px; filter: drop-shadow(0 4px 5px rgb(20 10 30 / 0.35)); pointer-events: none; }
