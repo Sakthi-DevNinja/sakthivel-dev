@@ -1,0 +1,182 @@
+/* Every class starts with cpn- (coupon), so nothing here changes the rest of your site.
+   The font comes from your page. */
+
+.cpn {
+  /* Change the colours here */
+  --cpn-ticket: #ff8a1e;                  /* the front ticket */
+  --cpn-ticket-done: #35cf85;             /* the same, when the coupon works */
+  --cpn-ticket-refused: #ffb3a8;          /* the same, when it does not */
+  --cpn-offer-1: #ffd23f;                 /* the tickets behind, from front to back */
+  --cpn-offer-2: #ff9cc0;
+  --cpn-offer-3: #8fd2ff;
+  --cpn-ink: #2a1203;
+  --cpn-bill: #fffdf8;
+  --cpn-bill-ink: #1d1a17;
+  --cpn-bill-soft: #69625a;
+  --cpn-green: #0c7a46;
+
+  --cpn-end: 104px;                       /* width of the end that tears off */
+  --cpn-high: 146px;                      /* height of the ticket */
+}
+
+/* Lets the browser fade the ticket from one colour to the other */
+@property --cpn-ticket { syntax: '<color>'; inherits: true; initial-value: #ff8a1e; }
+
+.cpn {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 392px);
+  color: var(--cpn-ink);
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+  transition: --cpn-ticket 350ms;
+}
+.cpn[data-step='applied'] { --cpn-ticket: var(--cpn-ticket-done); }
+.cpn[data-step='refused'] { --cpn-ticket: var(--cpn-ticket-refused); }
+.cpn, .cpn * { box-sizing: border-box; }
+:where(.cpn) :is(ul, dl, dd, p) { margin: 0; padding: 0; list-style: none; }
+:where(.cpn) :is(button, input) { margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; }
+.cpn button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.cpn button:disabled { cursor: default; }
+
+/* ---------- The tickets behind ---------- */
+
+.cpn-offers { position: relative; z-index: 1; }
+.cpn-offers li { position: relative; height: 48px; padding: 0 calc(var(--cpn-back) * 9px); filter: drop-shadow(0 -3px 6px rgb(0 0 0 / 0.16)); }
+.cpn-offer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 80px;
+  padding: 0 18px 32px !important;
+  border-radius: 18px !important;
+  background: linear-gradient(rgb(255 255 255 / 0.45), transparent 20px) var(--cpn-offer-1) !important;
+}
+.cpn-offers li:nth-last-child(2) .cpn-offer { background-color: var(--cpn-offer-2) !important; }
+.cpn-offers li:nth-last-child(3) .cpn-offer { background-color: var(--cpn-offer-3) !important; }
+.cpn-offer strong { overflow: hidden; font-size: 16px; font-weight: 700; letter-spacing: -0.02em; text-overflow: ellipsis; white-space: nowrap; }
+.cpn-offer span { flex: none; padding: 3px 8px; border: 1.5px dashed rgb(42 18 3 / 0.45); border-radius: 7px; font-size: 13px; font-weight: 700; }
+
+/* ---------- The front ticket ---------- */
+
+.cpn-ticket { position: relative; z-index: 3; display: flex; height: var(--cpn-high); filter: drop-shadow(0 1px 0 rgb(0 0 0 / 0.18)) drop-shadow(0 14px 16px rgb(0 0 0 / 0.28)); }
+.cpn-body, .cpn-stub { --cpn-notch: 11px; background: linear-gradient(rgb(255 255 255 / 0.38), transparent 26%, transparent 76%, rgb(0 0 0 / 0.07)) var(--cpn-ticket); }
+
+/* A large, faint percent sign printed on the paper */
+.cpn-body::after { content: '%'; position: absolute; right: calc(var(--cpn-end) - 4px); top: 50%; translate: 0 -52%; z-index: -1; font-size: 176px; font-weight: 900; line-height: 1; opacity: 0.065; pointer-events: none; }
+
+/* Round bites at the corners and a row of holes: the paper is really cut there */
+.cpn-body {
+  flex: 1;
+  isolation: isolate;
+  min-width: 0;
+  padding: 17px 16px 0 26px;
+  border-radius: 20px 0 0 20px;
+  -webkit-mask:
+    radial-gradient(circle var(--cpn-notch) at 0 50%, #0000 97%, #000),
+    radial-gradient(circle var(--cpn-notch) at 100% 0, #0000 97%, #000),
+    radial-gradient(circle var(--cpn-notch) at 100% 100%, #0000 97%, #000),
+    radial-gradient(circle 3px at 100% 50%, #0000 92%, #000) 0 50% / 100% 10px;
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+.cpn-place { flex: none; width: var(--cpn-end); }
+.cpn-apply { box-shadow: inset 0 0 0 99px rgb(120 40 0 / 0.1); }
+.cpn-stub {
+  width: var(--cpn-end);
+  height: var(--cpn-high);
+  border-radius: 0 20px 20px 0;
+  -webkit-mask:
+    radial-gradient(circle var(--cpn-notch) at 0 0, #0000 97%, #000),
+    radial-gradient(circle var(--cpn-notch) at 0 100%, #0000 97%, #000),
+    radial-gradient(circle 3px at 0 50%, #0000 92%, #000) 0 50% / 100% 10px;
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+.cpn-label { display: block; font-size: 14px; font-weight: 600; }
+.cpn .cpn-code {
+  display: block;
+  width: 100%;
+  height: 48px;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  border-bottom: 2px dashed rgb(42 18 3 / 0.4);
+  outline: none;
+  caret-color: currentColor;
+}
+.cpn .cpn-code[data-long='true'] { font-size: 21px; }
+.cpn .cpn-code:focus { border-bottom: 2px solid var(--cpn-ink); }
+.cpn[data-step='applied'] .cpn-code { border-color: transparent; }
+.cpn-under { display: flex; justify-content: space-between; align-items: center; gap: 10px; height: 46px; }
+.cpn-note { font-size: 14px; font-weight: 500; line-height: 1.25; text-wrap: balance; }
+.cpn[data-step='refused'] .cpn-note { font-weight: 700; color: #8a0f10; }
+.cpn .cpn-remove { flex: none; height: 44px; padding: 0 6px; font-size: 14px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+.cpn .cpn-apply { display: grid; place-items: center; width: 100%; height: 100%; font-size: 20px; font-weight: 800; letter-spacing: -0.03em; transition: background 160ms; }
+.cpn .cpn-apply:disabled { color: rgb(42 18 3 / 0.62); }
+.cpn-spinner { width: 24px; height: 24px; border: 3px solid rgb(42 18 3 / 0.22); border-top-color: var(--cpn-ink); border-radius: 50%; animation: cpn-spin 700ms linear infinite; }
+@keyframes cpn-spin { to { rotate: 360deg; } }
+
+/* ---------- The bill ---------- */
+
+.cpn-bill { position: relative; margin: calc(14px - var(--cpn-high)) 18px 0; padding: calc(var(--cpn-high) + 6px) 22px 36px; color: var(--cpn-bill-ink); }
+.cpn-paper { position: absolute; inset: 0; z-index: 0; filter: drop-shadow(0 22px 24px rgb(0 0 0 / 0.24)); }
+.cpn-paper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--cpn-bill);
+  /* The torn lower edge */
+  mask: linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 8.5px) no-repeat, conic-gradient(from -45deg at 50% 100%, #000 90deg, #0000 0) 50% 100% / 18px 9px repeat-x;
+}
+.cpn-lines, .cpn-sum { position: relative; z-index: 1; }
+.cpn-lines { display: grid; gap: 9px; padding-bottom: 15px !important; border-bottom: 2px dashed rgb(29 26 23 / 0.2); font-size: 15px; }
+.cpn-lines > div, .cpn-discount { display: flex; justify-content: space-between; gap: 14px; }
+.cpn-lines dd { font-weight: 600; }
+
+.cpn-end { display: flex; justify-content: space-between; gap: 14px; padding-top: 15px; }
+.cpn-sum { flex: 1; min-width: 0; font-size: 15px; }
+.cpn-discount { justify-content: flex-start; gap: 8px; color: var(--cpn-bill-soft); }
+.cpn[data-step='applied'] .cpn-discount { color: var(--cpn-green); font-weight: 700; }
+.cpn-total { margin-top: 14px; }
+.cpn-total dt { font-weight: 600; }
+.cpn-total dd { display: flex; flex-direction: column; }
+.cpn-amount { font-size: 42px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.1; }
+.cpn-before { height: 20px; color: var(--cpn-bill-soft); font-size: 15px; visibility: hidden; }
+.cpn[data-step='applied'] .cpn-before { visibility: visible; }
+
+/* Where the torn end lands */
+.cpn-slot { position: relative; z-index: 4; flex: none; display: grid; place-items: center; width: 92px; height: 126px; filter: drop-shadow(0 1px 0 rgb(0 0 0 / 0.16)) drop-shadow(0 7px 7px rgb(40 20 5 / 0.24)); }
+.cpn-slot::before { content: ''; position: absolute; inset: 3px; border: 2px dashed rgb(29 26 23 / 0.17); border-radius: 12px; rotate: -7deg; }
+.cpn-slot .cpn-stub { position: absolute; left: calc(50% - var(--cpn-end) / 2); top: calc(50% - var(--cpn-high) / 2); }
+.cpn-saved { display: grid; align-content: center; justify-items: center; height: 100%; padding-left: 5px; font-size: 15px; font-weight: 600; }
+.cpn-saved strong { font-size: 25px; font-weight: 800; letter-spacing: -0.05em; }
+
+.cpn-spoken { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.cpn :is(button):focus-visible { outline: 3px solid var(--cpn-ink); outline-offset: -7px; border-radius: 12px; }
+
+@media (hover: hover) {
+  .cpn-offers li { transition: translate 180ms; }
+  .cpn-offers li:hover { translate: 0 -5px; }
+  .cpn .cpn-apply:enabled:hover { background: rgb(255 255 255 / 0.2); }
+}
+.cpn .cpn-apply:enabled:active { background: rgb(0 0 0 / 0.08); }
+
+@media (max-width: 359px) {
+  .cpn { --cpn-end: 86px; }
+  .cpn-bill { margin-inline: 8px; padding-inline: 16px; }
+  .cpn .cpn-code { font-size: 24px; }
+  .cpn-body { padding-left: 22px; padding-right: 10px; }
+  .cpn-amount { font-size: 34px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cpn, .cpn-offers li { transition: none; }
+  .cpn-spinner { animation-duration: 2s; }
+}

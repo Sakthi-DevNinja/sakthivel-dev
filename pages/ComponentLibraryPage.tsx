@@ -4,6 +4,7 @@ import { PERSON_NAME } from "../constants";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
 import { LIBRARY, LIBRARY_GROUPS, USAGE_LABEL, LibraryEntry, LibraryGroup } from "../library/registry";
+import { useOpenEntries } from "../library/schedule";
 import { usePageMeta } from "../components/usePageMeta";
 import { useHydrated } from "../components/useHydrated";
 
@@ -61,12 +62,13 @@ const ComponentLibraryPage: React.FC = () => {
     path: "/components/",
   });
 
-  const counts = Object.fromEntries(LIBRARY_GROUPS.map(g => [g.id, LIBRARY.filter(e => e.group === g.id).length])) as Record<LibraryGroup, number>;
+  const open = useOpenEntries(LIBRARY);
+  const counts = Object.fromEntries(LIBRARY_GROUPS.map(g => [g.id, open.filter(e => e.group === g.id).length])) as Record<LibraryGroup, number>;
   const fromHash = (hydrated ? location.hash.slice(1) : "") as LibraryGroup;
   const firstFilled = LIBRARY_GROUPS.find(g => counts[g.id] > 0)?.id ?? LIBRARY_GROUPS[0].id;
   const active = LIBRARY_GROUPS.some(g => g.id === fromHash) ? fromHash : firstFilled;
   const group = LIBRARY_GROUPS.find(g => g.id === active)!;
-  const items = LIBRARY.filter(e => e.group === active);
+  const items = open.filter(e => e.group === active);
 
   React.useEffect(() => { window.scrollTo(0, 0); }, []);
 

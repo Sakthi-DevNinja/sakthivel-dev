@@ -5,7 +5,9 @@ import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
 import NotFoundPage from "./NotFoundPage";
 import { usePageMeta } from "../components/usePageMeta";
+import { useHydrated } from "../components/useHydrated";
 import { LIBRARY, LIBRARY_GROUPS, USAGE_LABEL } from "../library/registry";
+import { useOpenEntries } from "../library/schedule";
 import { DOCS, SETUP_NOTE } from "../library/docs";
 import { CodeBlock } from "../library/CodeBlock";
 import { ButtonLink } from "../components/ui/Button";
@@ -24,7 +26,9 @@ const SectionTitle: React.FC<{ id: string; children: React.ReactNode }> = ({ id,
 const ComponentDetailPage: React.FC = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-  const entry = LIBRARY.find(e => e.id === id);
+  const hydrated = useHydrated();
+  const open = useOpenEntries(LIBRARY);
+  const entry = open.find(e => e.id === id);
   const docs = entry ? DOCS[entry.id] : undefined;
 
   usePageMeta(entry ? {
@@ -35,10 +39,12 @@ const ComponentDetailPage: React.FC = () => {
 
   React.useEffect(() => { window.scrollTo(0, 0); }, [id]);
 
+  // A scheduled page stays empty for the moment it takes to check the date
+  if (!entry && !hydrated && LIBRARY.some(e => e.id === id)) return <div className="min-h-screen bg-black" />;
   if (!entry) return <NotFoundPage />;
 
   const group = LIBRARY_GROUPS.find(g => g.id === entry.group)!;
-  const siblings = LIBRARY.filter(e => e.group === entry.group);
+  const siblings = open.filter(e => e.group === entry.group);
   const at = siblings.findIndex(e => e.id === entry.id);
   const prev = siblings[at - 1];
   const next = siblings[at + 1];

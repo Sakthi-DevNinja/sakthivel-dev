@@ -69,6 +69,8 @@ export interface LibraryEntry {
   usage: 'real-work' | 'experiment' | 'ai-assisted';
   /** ISO date, e.g. 2026-12-16 */
   added: string;
+  /** Hidden until the `added` date. Delete this line after the reel is posted (see schedule.ts) */
+  scheduled?: true;
   updated?: string;
   /** Spans both columns on wide screens */
   wide?: boolean;
@@ -266,5 +268,71 @@ export const LIBRARY: LibraryEntry[] = [
     ),
     download: { href: '/downloads/delete-with-undo.zip', note: 'Free, MIT licence. Open open-me.html to try it without installing.' },
     github: 'https://github.com/iamsakthi-in/ui-components/tree/main/delete-with-undo',
+  },
+  {
+    id: 'export-report',
+    name: 'Export report',
+    group: 'animated',
+    description: 'People choose PDF, Excel or CSV, and a small printer prints the report while it is being made. On a computer, the finished file flies to the browser downloads.',
+    usage: 'ai-assisted',
+    added: '2027-01-07',
+    scheduled: true,
+    preview: <ReelDemo id="export-report" name="Export report" />,
+    cover: (
+      <img
+        src="/demos/covers/export-report.jpg"
+        alt="A blue printer printing a sales report"
+        width={577}
+        height={328}
+        loading="lazy"
+        className="w-full rounded-2xl"
+      />
+    ),
+    download: { href: '/downloads/export-report.zip', note: 'Free, MIT licence. Open open-me.html to try it without installing.' },
+    github: 'https://github.com/iamsakthi-in/ui-components/tree/main/export-report',
+  },
+  {
+    id: 'appointment-booking',
+    name: 'Appointment booking',
+    group: 'animated',
+    description: 'People choose a day and a free time on a desk calendar, and a rubber stamp books it. If someone else was faster, the nearest free time is offered.',
+    usage: 'ai-assisted',
+    added: '2027-01-12',
+    scheduled: true,
+    preview: <ReelDemo id="appointment-booking" name="Appointment booking" />,
+    cover: (
+      <img
+        src="/demos/covers/appointment-booking.jpg"
+        alt="A violet desk calendar with a rubber stamp above it"
+        width={577}
+        height={328}
+        loading="lazy"
+        className="w-full rounded-2xl"
+      />
+    ),
+    download: { href: '/downloads/appointment-booking.zip', note: 'Free, MIT licence. Open open-me.html to try it without installing.' },
+    github: 'https://github.com/iamsakthi-in/ui-components/tree/main/appointment-booking',
+  },
+  {
+    id: 'coupon-apply',
+    name: 'Coupon apply',
+    group: 'animated',
+    description: 'People type a code or pick a ticket. When it works, the end of the ticket tears off and lands on the bill, and the total goes down. When it does not, the ticket says why.',
+    usage: 'ai-assisted',
+    added: '2027-01-14',
+    scheduled: true,
+    preview: <ReelDemo id="coupon-apply" name="Coupon apply" />,
+    cover: (
+      <img
+        src="/demos/covers/coupon-apply.jpg"
+        alt="An orange coupon ticket with its end torn off, in front of a pink and a yellow ticket"
+        width={577}
+        height={328}
+        loading="lazy"
+        className="w-full rounded-2xl"
+      />
+    ),
+    download: { href: '/downloads/coupon-apply.zip', note: 'Free, MIT licence. Open open-me.html to try it without installing.' },
+    github: 'https://github.com/iamsakthi-in/ui-components/tree/main/coupon-apply',
   },
 ];

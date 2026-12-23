@@ -1,0 +1,35 @@
+/* Only for this example page. The component does not need it. */
+@font-face {
+  font-family: 'Inter';
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+body { margin: 0; background: #0a3439; }
+
+#page {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  box-sizing: border-box;
+  min-height: 100dvh;
+  padding: 16px;
+  overflow: hidden;
+  background: radial-gradient(75% 55% at 50% 42%, #1b7378, transparent 100%), #0a3439;
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.pointer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  width: 34px;
+  margin: -3px 0 0 -5px;
+  transform-origin: 5px 3px;
+  filter: drop-shadow(0 4px 5px rgb(20 10 30 / 0.35));
+  pointer-events: none;
+}

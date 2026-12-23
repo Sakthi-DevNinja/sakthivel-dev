@@ -8,7 +8,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
 const SITE = 'https://iamsakthi.in';
 
-const { ROUTES, render, renderNotFound } = await import(pathToFileURL(path.join(root, 'dist-ssr/entry-server.js')).href);
+const { ROUTES, SCHEDULED, render, renderNotFound, renderScheduled } = await import(pathToFileURL(path.join(root, 'dist-ssr/entry-server.js')).href);
 const template = await readFile(path.join(dist, 'index.html'), 'utf8');
 
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -41,6 +41,19 @@ for (const route of ROUTES) {
   await writeFile(file, html);
 }
 
+// Scheduled pages: an address that works on its date, says nothing before it, and stays out of search results
+for (const route of SCHEDULED) {
+  let html = dropHomeOnly(template);
+  html = swap(html, /<link rel="canonical"[^>]*>\s*/, '');
+  html = swap(html, /<meta property="og:url"[^>]*>\s*/, '');
+  html = swap(html, /<title>[^<]*<\/title>/, '<title>Sakthivel S | Component Library</title>');
+  for (const key of ['og:title', 'twitter:title']) html = setMeta(html, key, 'Sakthivel S | Component Library');
+  for (const key of ['robots', 'googlebot']) html = setMeta(html, key, 'noindex');
+  html = swap(html, /<div id="root"><\/div>/, `<div id="root">${renderScheduled(route)}</div>`);
+  await mkdir(path.join(dist, route), { recursive: true });
+  await writeFile(path.join(dist, route, 'index.html'), html);
+}
+
 // Unknown addresses: Netlify serves 404.html with a real 404 status
 let notFound = dropHomeOnly(template);
 notFound = swap(notFound, /<link rel="canonical"[^>]*>\s*/, '');
@@ -57,4 +70,4 @@ const listed = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1].repla
 if (listed.join() !== [...ROUTES].sort().join()) throw new Error('prerender: public/sitemap.xml does not match the routes');
 
 await rm(path.join(root, 'dist-ssr'), { recursive: true, force: true });
-console.log(`pre-rendered ${ROUTES.length} pages + 404.html`);
+console.log(`pre-rendered ${ROUTES.length} pages, ${SCHEDULED.length} scheduled + 404.html`);

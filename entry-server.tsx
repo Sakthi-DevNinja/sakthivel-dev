@@ -16,8 +16,11 @@ export const ROUTES = [
   '/product-lab/',
   ...PRODUCTS.filter(p => !p.teaser).map(p => `/product-lab/${p.id}/`),
   '/components/',
-  ...LIBRARY.map(e => `/components/${e.id}/`),
+  ...LIBRARY.filter(e => !e.scheduled).map(e => `/components/${e.id}/`),
 ];
+
+/** Pages that open on a later date (library/schedule.ts) */
+export const SCHEDULED = LIBRARY.filter(e => e.scheduled).map(e => `/components/${e.id}/`);
 
 const renderAt = (url: string) =>
   renderToString(
@@ -28,6 +31,9 @@ const renderAt = (url: string) =>
 
 /** Any address outside ROUTES shows the not-found page */
 export const renderNotFound = () => renderAt('/404');
+
+/** The empty page that waits for the visitor's browser to check the date */
+export const renderScheduled = (url: string) => renderAt(url);
 
 export const render = (url: string): { html: string; meta: PageMeta } => {
   pageMeta.current = null;

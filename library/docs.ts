@@ -281,6 +281,117 @@ export const DOCS: Record<string, ComponentDocs> = {
       'With reduced motion turned on, the files move straight to their place without the flight.',
     ],
   },
+
+  'export-report': {
+    setup: 'You need React and one package: npm install gsap. Then copy the component folder from the zip into your project. The styles load by themselves, and you do not need Tailwind.',
+    importLine: `import ExportReport from './component/ExportReport.jsx';`,
+    example: `const periods = [
+  { id: 'week', label: 'This week' },
+  { id: 'month', label: 'This month' },
+];
+
+async function exportReport({ type, period, signal }) {
+  const answer = await fetch(\`/api/report?type=\${type}&period=\${period}\`, { signal });
+  if (!answer.ok) throw new Error('Export failed');
+  const ending = { pdf: 'pdf', excel: 'xlsx', csv: 'csv' }[type];
+  return new File([await answer.blob()], \`report.\${ending}\`);
+}
+
+<ExportReport periods={periods} onExport={exportReport} />`,
+    props: [
+      { name: 'onExport', type: '(options) => Promise<File>', default: 'required', note: 'Makes the report, usually on your server, and returns the file. The options are type (pdf, excel or csv), period, onProgress and signal.' },
+      { name: 'periods', type: '{ id, label }[]', default: 'required', note: 'The periods people can choose from. The first one is selected at the start.' },
+      { name: 'report', type: 'string', default: "'Sales report'", note: 'The name on the card and on the printed paper.' },
+      { name: 'title', type: 'string', default: "'Export report'", note: 'The heading of the card.' },
+      { name: 'vibration', type: 'boolean', default: 'true', note: 'Small vibrations on Android phones while it prints and when it is ready.' },
+    ],
+    tips: [
+      'To change the colours, edit the list at the top of ExportReport.css.',
+      'To change the words, the file types, the sounds or the vibrations, edit settings.js.',
+      'If your server knows how far it is, call onProgress(0.5) at half way. Without it, the printer moves slowly by itself and finishes when the file arrives.',
+      'Pass signal to fetch, so Cancel stops the request as well as the printer.',
+      'If onExport throws an error, the printer turns red and shows a Try again button.',
+      'Websites cannot see where the browser keeps its download icon. The paper flies near the top right corner, and CORNER in animations.js moves that point.',
+      'Phones have no download icon there, so the paper drops into the Download button instead.',
+      'Every style name starts with exr-, so it does not change the rest of your page.',
+    ],
+  },
+
+  'appointment-booking': {
+    setup: 'You need React and one package: npm install gsap. Then copy the component folder from the zip into your project. The styles load by themselves, and you do not need Tailwind.',
+    importLine: `import AppointmentBooking from './component/AppointmentBooking.jsx';`,
+    example: `const days = [
+  {
+    date: '2027-01-12',
+    slots: [{ time: '09:30', free: true }, { time: '10:00', free: false }],
+  },
+  { date: '2027-01-13', slots: [{ time: '11:00', free: true }] },
+];
+
+async function bookVisit({ date, time }) {
+  const answer = await fetch('/api/visits', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ date, time }),
+  });
+  if (answer.status === 409) return 'taken'; // someone else was faster
+  if (!answer.ok) throw new Error('Booking failed');
+  return 'booked';
+}
+
+<AppointmentBooking days={days} onBook={bookVisit} />`,
+    props: [
+      { name: 'days', type: '{ date, slots }[]', default: 'required', note: 'The days people can choose. Each slot has a time and says if it is free.' },
+      { name: 'onBook', type: "(choice) => Promise", default: 'required', note: 'Books the chosen date and time, usually on your server. Return \'booked\', or \'taken\' when someone else was faster.' },
+      { name: 'service', type: 'string', default: "'Dental check-up'", note: 'What people book.' },
+      { name: 'minutes', type: 'number', default: '30', note: 'How long the visit takes. It is also used in the calendar file.' },
+      { name: 'title', type: 'string', default: "'Book a visit'", note: 'The heading of the card.' },
+      { name: 'vibration', type: 'boolean', default: 'true', note: 'Small vibrations on Android phones.' },
+    ],
+    tips: [
+      'To change the colours, edit the list at the top of AppointmentBooking.css.',
+      'To change the words, the language, the sounds or the vibrations, edit settings.js.',
+      'Your server must check that the time is still free. The component only shows the answer.',
+      'Dates and times are shown exactly as you give them, without changing the time zone.',
+      "In Next.js, add 'use client' at the top of AppointmentBooking.jsx.",
+      'Every style name starts with bok-, so it does not change the rest of your page.',
+    ],
+  },
+
+  'coupon-apply': {
+    setup: 'You need React and one package: npm install gsap. Then copy the component folder from the zip into your project. The styles load by themselves, and you do not need Tailwind.',
+    importLine: `import CouponApply from './component/CouponApply.jsx';`,
+    example: `const lines = [
+  { label: 'Canvas sneakers', amount: 1899 },
+  { label: 'Delivery', amount: 99 },
+];
+const offers = [{ code: 'SAVE20', title: '20% off your order' }];
+
+async function checkCoupon(code) {
+  const answer = await fetch(\`/api/coupons/\${encodeURIComponent(code)}\`);
+  if (!answer.ok) throw new Error('Could not check the coupon');
+  return answer.json(); // { saves: 380 } or { problem: 'Add ₹302 more to use this' }
+}
+
+<CouponApply lines={lines} offers={offers} onApply={checkCoupon} />`,
+    props: [
+      { name: 'lines', type: '{ label, amount }[]', default: 'required', note: 'The lines of the bill. The total is their sum.' },
+      { name: 'onApply', type: '(code) => Promise', default: 'required', note: 'Checks a code, usually on your server. Return { saves } when it works, or { problem } with the reason when it does not.' },
+      { name: 'offers', type: '{ code, title }[]', default: '[]', note: 'Tickets people can pick without typing. Two or three look best.' },
+      { name: 'onChange', type: '({ code, saves, total }) => void', default: 'none', note: 'Called after a coupon is applied or removed.' },
+      { name: 'sound', type: 'boolean', default: 'true', note: 'Small sounds.' },
+      { name: 'vibration', type: 'boolean', default: 'true', note: 'Small vibrations on Android phones.' },
+    ],
+    tips: [
+      'To change the colours, edit the list at the top of CouponApply.css.',
+      'To change the words, the currency, the sounds or the vibrations, edit settings.js.',
+      'Your server must check the coupon again when the order is paid. The component only shows the answer.',
+      'Write the problem as a next step, for example "Add ₹302 more to use this". It is shown on the ticket.',
+      'If onApply throws an error, the ticket says there is no connection and people can try again.',
+      "In Next.js, add 'use client' at the top of CouponApply.jsx.",
+      'Every style name starts with cpn-, so it does not change the rest of your page.',
+    ],
+  },
 };
 
 /** Shown on every component page */
